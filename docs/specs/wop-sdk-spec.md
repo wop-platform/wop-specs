@@ -505,7 +505,7 @@ O6 覆盖的类型在 O4 的标准 JSON 编码器之上按本节输出；其余�
 
 #### O6.6 TypeScript 整数边界
 
-仅 TypeScript：`bigint`（原始值与装箱值，任意嵌套位置，含跨 realm 与 `toJSON` 返回值）抛配置类错误（§2.2 `configuration`）；JS `Number` 超过 2^53 的整数在进入 SDK 前已失真。
+仅 TypeScript：`bigint`（原始值与装箱值，任意嵌套位置，含跨 realm 与 `toJSON` 返回值）抛配置类错误（§2.2 `configuration`）；JS `Number` 精确表示整数的范围为 ±(2^53−1)，该范围外不能精确表示的整数在进入 SDK 前已失真。
 
 #### O6.7 各语言覆盖类型与逃生口
 
@@ -530,7 +530,7 @@ O6 覆盖的类型在 O4 的标准 JSON 编码器之上按本节输出；其余�
 - **TypeScript**
   - **覆盖类型 → 输出**：`Date` 按 O6.4 输出，与进程时区无关，跨 realm 与未改写 `toJSON` 的子类同样处理。null、boolean、string 与有限 number 按 `JSON.stringify` 输出，number 为最短往返（可带指数，`-0` 输出 `0`）。普通对象、class 实例、null 原型对象与自有 `__proto__` 键的对象取自有可枚举字符串键。`toJSON` 按返回值编码，装箱 Number / String / Boolean 拆箱输出。`Map`、`Set`、`RegExp`、`Error` 输出 `{}`，TypedArray、`Buffer` 按自有可枚举属性输出。`undefined` 保持 `JSON.stringify` 既有行为：对象成员省略，数组元素与空洞输出 `null`。空对象、空 `Map`、空 `Set` 输出 `{}`，空数组输出 `[]`。
   - **报错**：`NaN` / `+Infinity` / `-Infinity`（任意位置，含装箱值与 `toJSON` 返回值）；`bigint`（O6.6）；函数与 `symbol` 出现在任意嵌套位置；循环引用（对象、数组、经 `toJSON` 构成的环；共享引用不是环）；无效 `Date`（`getTime()` 为 `NaN`）；换算到 +08:00 后年份不在 0001–9999；getter 或 `toJSON` 抛异常，或返回值不可编码；嵌套超过运行时栈上限。
-  - **逃生口/有损**：自定义 `toJSON` 接管该对象的编码。`Map`、`Set` 内容全部丢失。不可枚举属性、继承属性、数组非下标属性丢弃。自定义 `toJSON` 返回 `Date` 时输出 `{}`。`Number` 超过 2^53 的整数在进入 SDK 前已丢精度，固定小数位与尾零失真（`1.10` → `1.1`），须以 string 传入。`Date` 只有毫秒精度，没有纯日期类型与不带时区的类型。
+  - **逃生口/有损**：自定义 `toJSON` 接管该对象的编码。`Map`、`Set` 内容全部丢失。不可枚举属性、继承属性、数组非下标属性丢弃。自定义 `toJSON` 返回 `Date` 时输出 `{}`。`Number` 精确表示整数的范围为 ±(2^53−1)，该范围外不能精确表示的整数在进入 SDK 前已失真；固定小数位与尾零失真（`1.10` → `1.1`），须以 string 传入。`Date` 只有毫秒精度，没有纯日期类型与不带时区的类型。
 - **.NET**
   - **覆盖类型 → 输出**：`DateTime` / `DateTimeOffset` 按 O6.4 输出，`DateOnly` 输出 `yyyy-MM-dd`。`decimal` 输出十进制数字串，无指数，尾零保留，最多 29 位。整数类型、`Int128`、`UInt128`、`BigInteger` 输出 JSON number。double / float / `Half` 按最短往返输出，可带指数，`-0.0` 保留。公开字段与公开属性同样参与编码（`IncludeFields = true`），含匿名类型、`[JsonPropertyName]`、各容器、`KeyValuePair`、`Tuple`、`Nullable<T>`。`JsonDocument`、`JsonElement`、`JsonObject` 原始文本逐字保留。字典键为枚举名、`Guid`、整数时转成字符串。
   - **报错**：非有限 double / float / `Half`（任意位置，含字典键）；`TimeSpan`、`TimeOnly`（net8.0 与 netstandard2.0，后者经反射判定）；委托、`System.Type`、反射对象、`IntPtr` / `UIntPtr`、多维数组；引用环与嵌套超过 64 层（`System.Text.Json` 默认上限），`XElement`、`FileInfo`、`CultureInfo`、`HttpClient`、`Stopwatch`、`Regex` 因此被拒绝；时间换算到 +08:00 后越界；属性 getter 或自定义转换器抛错；字典键为 `Func`、`Type`、`BigInteger` 等不支持的类型；原生异常一律包装成配置类错误。
@@ -559,5 +559,5 @@ O6 覆盖的类型在 O4 的标准 JSON 编码器之上按本节输出；其余�
 
 向量断言对应类型值的编码字节；标量值可位于 O4 允许的 value body 字段内，O4 请求体入参类型不变。V11 的 PHP 适用性以 64 位运行时为准（32 位 `int` 放不下该值）。
 
-适用语言按该语言是否具备对应类型判定：TypeScript 无十进制类型（V8–V10 不适用）且 `Number` 超过 2^53 的整数已失真（V11 不适用，O6.6）；Go / PHP / TypeScript 无纯日期类型（V7 不适用，O6.7）；V3 的 9 位亚秒输入仅 Java（纳秒精度）与 Go（纳秒精度）可承载，Python / PHP（微秒）与 TypeScript（毫秒）精度不足，.NET（100ns tick）不能承载 9 位亚秒（毫秒截断由 V2 覆盖）。
+适用语言按该语言是否具备对应类型判定：TypeScript 无十进制类型（V8–V10 不适用）且 `Number` 无法精确表示 V11 的整数（V11 不适用，O6.6）；Go / PHP / TypeScript 无纯日期类型（V7 不适用，O6.7）；V3 的 9 位亚秒输入仅 Java（纳秒精度）与 Go（纳秒精度）可承载，Python / PHP（微秒）与 TypeScript（毫秒）精度不足，.NET（100ns tick）不能承载 9 位亚秒（毫秒截断由 V2 覆盖）。
 
