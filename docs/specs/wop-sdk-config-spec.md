@@ -594,7 +594,7 @@ finalUrl = trimTrailingSlash(serverRoot) + "/" + trimLeadingSlash(path)
 
 **编码器 SPI**：`BodyEncoder` 与 `TransportFactory` 同为 core 定义、适配器 `META-INF/services` 注册的 SPI，经 `java.util.ServiceLoader` 加载；恰一个即用，零个或多个编码器时 `WopError.configuration`（多个须经 `WopClient.Builder.bodyEncoder` 显式指定；`null` / `byte[]` / `String` body 不触发发现）。
 
-**默认编码与接管边界**：`wop-sdk-jackson` 默认 mapper 按 sdk-spec 附录 O6 编码——`BigDecimal` 输出原 digits 无指数；默认覆盖 `LocalDateTime` / `LocalDate` / `Instant` / `OffsetDateTime` / `ZonedDateTime` / `java.util.Date`，固定输出 O6.4 形态（`java.util.Date` 上的 `@JsonFormat` 按 Jackson 既有行为生效）；`NaN` / `±Inf` 与无法编码的类型在签名与网络 IO 之前抛 `WopError.configuration`；`null`、空对象、空数组保持原样。`WopClient.Builder.bodyEncoder` 显式指定的编码器或自定义 `ObjectMapper` 完全接管 value body 编码，SDK 不再叠加 O6 默认类型处理。
+**默认编码与接管边界**：`wop-sdk-jackson` 默认 mapper 按 sdk-spec 附录 O6 编码——`BigDecimal` 输出原 digits 无指数；默认覆盖 `LocalDateTime` / `LocalDate` / `Instant` / `OffsetDateTime` / `ZonedDateTime` / `java.util.Date`，固定输出 O6.4 形态（`java.util.Date` 上的 `@JsonFormat` 按 Jackson 既有行为生效，覆盖 O6.4 固定输出）；`NaN` / `±Inf` 与无法编码的类型在签名与网络 IO 之前抛 `WopError.configuration`；value 编码内的 `null`、空对象、空数组保持原样。`WopClient.Builder.bodyEncoder` 显式指定的编码器或自定义 `ObjectMapper` 完全接管 value body 编码，SDK 不再叠加 O6 默认类型处理。
 
 **配置路径覆盖（优先级 1）**：JVM 系统属性 `wop.sdk.config.file`（`WopSdkConfigLoader.CONFIG_FILE_PROPERTY`）。
 
