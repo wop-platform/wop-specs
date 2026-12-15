@@ -51,13 +51,14 @@
 | F9 | 防重放辅助 | CSPRNG nonce 生成、毫秒时间戳、expiredSeconds 组装 | §7 |
 | F10 | 商户请求标识透传 | `x-wop-request-id` 可选透传头：商户传值或缺省 UUID 自生成；恒不入签；出向日志必打值 | 附录 I |
 | F11 | 子商户身份头 | `x-wop-sub-mch-id`（ISV）：请求级 `subMchId`（= 子商户 `plf_co_id`）在签名前写入并自动入签；未设置头缺席、签名字节零回归（AC-20）；值校验见附录 J | 附录 J、ISV D-13 |
+| F12 | 请求体输入归一 | body 三态 none/raw/value：`null`/省略/空字节/空串按无 body（D2）；字节与字符串直传，字符串按 UTF-8 原文、不引号包裹；其余对象用本语言标准 JSON 编码为 wire body，编码失败为本地错误 | 附录 O（O1–O4） |
 
 ## 2. 概念 API（各语言惯用映射）
 
 ```
 WopClient / WopConfig
   ├─ config: appKey, suite(securityReq), merchantPrivateKey, platformPublicKey, [serverRoot]
-  ├─ buildRequest(method, path, body?, level=L0/L2) → RequestDraft{headers, wireBody}
+  ├─ buildRequest(method, path, body?, level=L0/L2) → RequestDraft{headers, wireBody}   # body 三态 none/raw/value（附录 O）；execute 同
   ├─ verifyResponse(headers, body, requestPath) → VerifyResult{ok, plaintext?, reason?}   # 模糊 reason（I7）；requestPath 用于重建 canonical
   ├─ verifyCallback(headers, body, callbackPath) → VerifyResult              # URI 取回调 path
   └─ errors: 配置/协议类错误明确；验签/解密失败对外模糊（I7 纪律）
@@ -147,6 +148,7 @@ WopClient / WopConfig
 | A7 | 构建 | 语言标准构建零警告级错误，CI 绿 |
 | A8 | 请求标识透传 | 附录 I 全项：恒不入签（带/不带 `x-wop-request-id` 签名字节同值）、缺省 UUID（去连字符 32 hex）、控制字符拒（trim 前原值扫描）与超长拒（trim 后 UTF-8 字节 > 128，构造即拒 `configuration`）、出向日志含最终头值 |
 | A9 | 子商户身份头 | 附录 J 全项：带 `subMchId` 时 `x-wop-sub-mch-id` 入 signedHeaders 且签名可验证；不设置（或空白）时出向头集合与 `x-wop-sign` 与旧版逐字节一致（AC-20）；控制字符/非 ASCII/内部空白/超长（trim 后 > 128）构造即拒 `configuration` |
+| A10 | 请求体输入契约 | 附录 O 全项：三态归一正确（none 时 digest 头缺席；字符串不引号包裹；value 经本语言标准 JSON 编码）；既有字节与字符串调用方线上字节与签名不变；value 的 digest 与 L2 覆盖编码后字节；编码失败在签名与网络 IO 之前抛该语言既有本地错误类型 |
 
 ## 6. 决策记录
 
@@ -414,4 +416,37 @@ canonicalRequest := authString "\n" httpRequestMethod "\n" canonicalURI
 - `app_type` 缺失/未知且携带该头 → `OP_GW_1101`。
 - LEGACY 固定密钥链携带该头 → `OP_GW_1101`。
 - `app_type=20` 继续判定：未归属 → `OP_GW_1102`；已停用 → `OP_GW_1104`；未授权 API → `OP_GW_1106`。
+
+---
+
+## 附录 O：请求体输入契约（body 三态 none/raw/value，2026-12-15 增补）
+
+> 背景：六语言 SDK 的请求体入参目前只收原始字节或字符串；商户直传 DTO/Map/record 时须自行序列化再取字节。本附录把「body 可传对象」确立为统一契约：SDK 在本地归一为 wire 字节，之后进入既有签名/摘要/加密链路。§1.3 功能面（F12）与 §5 验收（A10）已同步；零协议行为变更——canonicalRequest、digest、签名与 L2 信封语义均不变。
+
+### O1. 三类输入与本地归一（F12 执行细则）
+
+请求 body 参数接受三类输入。SDK 在本地归一为 wire 字节，然后进入既有签名/摘要/加密链路：
+
+- **none（无 body）**：`null` / `nil` / `None` / `undefined` / 省略；空字节与空字符串 `""` 也按无 body 处理（与现状一致：`x-wop-content-digest` 头缺席，D2）。
+- **raw（原文）**：字节数组与字符串直接作为 wire body。字符串按 UTF-8 原文发送，绝不做 JSON 引号包裹（不得改变现有调用方的线上字节）。
+- **value（DTO/对象）**：其余对象（DTO、Map/dict、List/数组、record 等）用本语言的标准 JSON 编码器序列化为 UTF-8 JSON，序列化结果作为 wire body。digest 覆盖编码后的字节；L2 加密的是编码后的字节。之后与 raw 走完全相同的链路。
+
+### O2. 编码失败是本地错误
+
+编码失败（循环引用、不可序列化类型等）是本地错误：在签名与任何网络 IO 之前，用该 SDK 既有的本地配置/参数错误类型抛出；错误消息点名失败原因。
+
+### O3. 兼容边界
+
+- 不承诺跨语言 JSON 字节一致（字段顺序、浮点格式、Unicode 转义因编码器而异）；不新增跨语言黄金向量。
+- 响应方向（`verifyResponse` / `verifyCallback`）签名与行为不变，仍只接收原始字节/字符串。
+- 既有字节与字符串调用方的线上字节、头、签名结果保持不变。
+
+### O4. 各语言交付形态
+
+- **Java**：`wop-sdk-core` 新增 `BodyEncoder` SPI（ServiceLoader 发现 + `WopClient.Builder` 显式覆盖），`WopClient.execute` / `buildRequest` 增加 `Object` 重载；新增适配器模块 `wop-sdk-jackson`（jackson-databind 为 provided peer 依赖），核心模块保持零第三方运行时依赖。
+- **Go**：`BuildRequest` / `Do` / `Execute` 的 body 参数由 `[]byte` 放宽为 `any`，标准库 `encoding/json` 编码。
+- **Python**：`_normalize_body` 接受 `bytes` / `str` / dataclass / `dict` / `list` 等，标准库 `json` 紧凑编码。
+- **PHP**：`buildRequest` / `execute` 的 body 参数放宽为 `string|array|object|null`，ext-json 编码。
+- **TypeScript**：body 参数放宽为 `string | object`，平台 `JSON.stringify` 编码。
+- **.NET**：新增 `object?` body 重载，`System.Text.Json` 编码。
 
