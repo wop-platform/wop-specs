@@ -148,7 +148,7 @@ WopClient / WopConfig
 | A7 | 构建 | 语言标准构建零警告级错误，CI 绿 |
 | A8 | 请求标识透传 | 附录 I 全项：恒不入签（带/不带 `x-wop-request-id` 签名字节同值）、缺省 UUID（去连字符 32 hex）、控制字符拒（trim 前原值扫描）与超长拒（trim 后 UTF-8 字节 > 128，构造即拒 `configuration`）、出向日志含最终头值 |
 | A9 | 子商户身份头 | 附录 J 全项：带 `subMchId` 时 `x-wop-sub-mch-id` 入 signedHeaders 且签名可验证；不设置（或空白）时出向头集合与 `x-wop-sign` 与旧版逐字节一致（AC-20）；控制字符/非 ASCII/内部空白/超长（trim 后 > 128）构造即拒 `configuration` |
-| A10 | 请求体输入契约 | 附录 O 全项：三态归一正确（none 时 digest 头缺席；字符串不引号包裹；value 经本语言标准 JSON 编码）；既有字节与字符串调用方线上字节与签名不变；value 的 digest 与 L2 覆盖编码后字节；编码失败在签名与网络 IO 之前抛该语言既有本地错误类型 |
+| A10 | 请求体输入契约 | 附录 O 全项：三态归一正确（none 时 digest 头缺席；字符串不引号包裹；value 经本语言标准 JSON 编码）；既有字节与字符串调用方线上字节与签名不变；value 的 digest 与 L2 覆盖编码后字节；编码失败在签名与网络 IO 之前抛该语言配置类错误（§2.2 `configuration`） |
 
 ## 6. 决策记录
 
@@ -429,7 +429,7 @@ canonicalRequest := authString "\n" httpRequestMethod "\n" canonicalURI
 
 - **none（无 body）**：`null` / `nil` / `None` / `undefined` / 省略；空字节与空字符串 `""` 也按无 body 处理（与现状一致：`x-wop-content-digest` 头缺席，D2）。
 - **raw（原文）**：字节数组与字符串直接作为 wire body。字符串按 UTF-8 原文发送，绝不做 JSON 引号包裹（不得改变现有调用方的线上字节）。
-- **value（DTO/对象）**：其余对象（DTO、Map/dict、List/数组、record 等）用本语言的标准 JSON 编码器序列化为 UTF-8 JSON，序列化结果作为 wire body。digest 覆盖编码后的字节；L2 加密的是编码后的字节。之后与 raw 走完全相同的链路。
+- **value（DTO/对象）**：其余对象（DTO、Map/dict、List/数组、record 等）用本语言的标准 JSON 编码器序列化为 UTF-8 JSON，序列化结果作为 wire body。digest 覆盖编码后的字节；L2 加密的是编码后的字节。之后与 raw 走完全相同的链路。各语言只接受本语言惯用对象集合（以 O4 为准），不在其列的输入类型按 O2 以本地错误拒绝。
 
 ### O2. 编码失败是本地错误
 

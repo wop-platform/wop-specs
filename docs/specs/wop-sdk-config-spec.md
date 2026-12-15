@@ -496,7 +496,7 @@ finalUrl = trimTrailingSlash(serverRoot) + "/" + trimLeadingSlash(path)
 
 ## 11. 验收标准（每仓通用，配置层增量）
 
-在 [wop-sdk-spec.md](./wop-sdk-spec.md) §5 A1–A7 基础上，配置层合入须额外满足：
+在 [wop-sdk-spec.md](./wop-sdk-spec.md) §5 A1–A10 基础上，配置层合入须额外满足：
 
 | # | 验收项 | 判定 |
 |---|--------|------|
@@ -574,8 +574,9 @@ finalUrl = trimTrailingSlash(serverRoot) + "/" + trimLeadingSlash(path)
 | `wop-sdk-jdkhttp` | `HttpURLConnection` 传输〔现状〕 + SPI 注册〔目标 P0〕 | Java 8+ |
 | `wop-sdk-okhttp` | OkHttp 传输〔现状〕 + SPI 注册〔目标 P0〕 | Java 8+ |
 | `wop-sdk-unirest` | Kong Unirest 4.x 传输〔现状〕 + SPI 注册〔目标 P0〕 | **运行时 Java 11+** |
+| `wop-sdk-jackson` | DTO body 的 Jackson 编码适配器（`BodyEncoder` SPI 注册；jackson-databind 为 provided peer 依赖） | Java 8+ |
 
-商户 `pom` 引入 `wop-sdk-core` + 传输模块之一（通常 `wop-sdk-jdkhttp`）。
+商户 `pom` 引入 `wop-sdk-core` + 传输模块之一（通常 `wop-sdk-jdkhttp`）；需 DTO body 编码时再引入 `wop-sdk-jackson` 并自带 jackson-databind。
 
 **K8（Java）**：配置解析使用 core 内置极简 JSON 读取器（§4.4，含重复键检测 K21），不引入 jackson-databind 运行时依赖。
 
@@ -590,6 +591,8 @@ finalUrl = trimTrailingSlash(serverRoot) + "/" + trimLeadingSlash(path)
 | 多个（P2） | 含 jdkhttp → 默认 jdkhttp；不含 → 须 `-Dwop.transport=` 显式指定 |
 
 `wop.transport` 值无匹配 → `WopError.configuration`，列出全部可用 factory 名（K12）。
+
+**编码器 SPI**：`BodyEncoder` 与 `TransportFactory` 同为 core 定义、适配器 `META-INF/services` 注册的 SPI，经 `java.util.ServiceLoader` 加载；恰一个即用，零个或多个编码器时 `WopError.configuration`（多个须经 `WopClient.Builder.bodyEncoder` 显式指定；`null` / `byte[]` / `String` body 不触发发现）。
 
 **配置路径覆盖（优先级 1）**：JVM 系统属性 `wop.sdk.config.file`（`WopSdkConfigLoader.CONFIG_FILE_PROPERTY`）。
 
@@ -615,8 +618,14 @@ public final class WopClient {
     public RequestDraft buildRequest(String method, String path, byte[] body, SecurityLevel level);
     public RequestDraft buildRequest(String method, String path, byte[] body,
                                      SecurityLevel level, WopRequestOptions options);
+    public RequestDraft buildRequest(String method, String path, Object body, SecurityLevel level);
+    public RequestDraft buildRequest(String method, String path, Object body,
+                                     SecurityLevel level, WopRequestOptions options);
     public VerifyResult execute(String method, String path, byte[] body, SecurityLevel level);
     public VerifyResult execute(String method, String path, byte[] body,
+                                SecurityLevel level, WopRequestOptions options);
+    public VerifyResult execute(String method, String path, Object body, SecurityLevel level);
+    public VerifyResult execute(String method, String path, Object body,
                                 SecurityLevel level, WopRequestOptions options);
     public VerifyResult verifyResponse(java.util.Map<String, String> headers, byte[] body,
                                        String requestPath);
@@ -632,7 +641,7 @@ public final class WopClient {
 
 Classpath 读取：`Thread.currentThread().getContextClassLoader()` 优先，回退 Loader 类 ClassLoader。
 
-**K11（Java）**：`Builder` 扩展 `serverRoot` / `backupServerRoots` / `httpClient` / 可选 `transport`；`build()` 与 JSON 加载路径校验等价。
+**K11（Java）**：`Builder` 扩展 `serverRoot` / `backupServerRoots` / `httpClient` / 可选 `transport` / 可选 `bodyEncoder`；`build()` 与 JSON 加载路径校验等价。
 
 ### A.5 适配器矩阵
 
