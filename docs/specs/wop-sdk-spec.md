@@ -51,7 +51,7 @@
 | F9 | 防重放辅助 | CSPRNG nonce 生成、毫秒时间戳、expiredSeconds 组装 | §7 |
 | F10 | 商户请求标识透传 | `x-wop-request-id` 可选透传头：商户传值或缺省 UUID 自生成；恒不入签；出向日志必打值 | 附录 I |
 | F11 | 子商户身份头 | `x-wop-sub-mch-id`（ISV）：请求级 `subMchId`（= 子商户 `plf_co_id`）在签名前写入并自动入签；未设置头缺席、签名字节零回归（AC-20）；值校验见附录 J | 附录 J、ISV D-13 |
-| F12 | 请求体输入归一 | body 三态 none/raw/value：`null`/省略/空字节/空串按无 body（D2）；字节与字符串直传，字符串按 UTF-8 原文、不引号包裹；其余对象用本语言标准 JSON 编码为 wire body，编码失败为本地错误 | 附录 O（O1–O4） |
+| F12 | 请求体输入归一 | body 三态 none/raw/value：`null`/省略/空字节/空串按无 body（D2）；字节与字符串直传，字符串按 UTF-8 原文、不引号包裹；其余对象用本语言标准 JSON 编码为 wire body，编码失败为本地错误 | 附录 O（O1–O5） |
 
 ## 2. 概念 API（各语言惯用映射）
 
@@ -148,7 +148,7 @@ WopClient / WopConfig
 | A7 | 构建 | 语言标准构建零警告级错误，CI 绿 |
 | A8 | 请求标识透传 | 附录 I 全项：恒不入签（带/不带 `x-wop-request-id` 签名字节同值）、缺省 UUID（去连字符 32 hex）、控制字符拒（trim 前原值扫描）与超长拒（trim 后 UTF-8 字节 > 128，构造即拒 `configuration`）、出向日志含最终头值 |
 | A9 | 子商户身份头 | 附录 J 全项：带 `subMchId` 时 `x-wop-sub-mch-id` 入 signedHeaders 且签名可验证；不设置（或空白）时出向头集合与 `x-wop-sign` 与旧版逐字节一致（AC-20）；控制字符/非 ASCII/内部空白/超长（trim 后 > 128）构造即拒 `configuration` |
-| A10 | 请求体输入契约 | 附录 O 全项：三态归一正确（none 时 digest 头缺席；字符串不引号包裹；value 经本语言标准 JSON 编码）；既有字节与字符串调用方线上字节与签名不变；value 的 digest 与 L2 覆盖编码后字节；编码失败在签名与网络 IO 之前抛该语言配置类错误（§2.2 `configuration`） |
+| A10 | 请求体输入契约 | 附录 O 全项：三态归一正确（none 时 digest 头缺席；字符串不引号包裹；value 经本语言标准 JSON 编码）；既有字节与字符串调用方线上字节与签名不变；value 的 digest 与 L2 覆盖编码后字节；编码失败在签名与网络 IO 之前抛该语言配置类错误（§2.2 `configuration`）；L2 与 none 组合构造即拒 `configuration` |
 
 ## 6. 决策记录
 
@@ -449,4 +449,10 @@ canonicalRequest := authString "\n" httpRequestMethod "\n" canonicalURI
 - **PHP**：`buildRequest` / `execute` 的 body 参数放宽为 `string|array|object|null`，ext-json 编码。
 - **TypeScript**：body 参数放宽为 `string | object`，平台 `JSON.stringify` 编码。
 - **.NET**：新增 `object?` body 重载，`System.Text.Json` 编码。
+
+### O5. L2 与 none 的组合
+
+- L2 请求必须携带非空 body。body 归一为 none 时（`null` / 省略 / 空字节 / 空串），构造即拒，抛该语言配置类错误（§2.2 `configuration`）。
+- 依据：L2 是商户显式要求的加密级别。降级为明文直传会让商户以为自己发了密文而实际发了明文，属于不可观测的静默降级；加密空明文则产生一个语义上不存在的请求体。两种都不可接受。
+- O4 各语言交付形态不变；本条是既有实现向契约收敛（PHP 与 Go 各需一处实现变更，另仓处理，本仓只落文字）。
 
