@@ -52,6 +52,7 @@
 | F10 | 商户请求标识透传 | `x-wop-request-id` 可选透传头：商户传值或缺省 UUID 自生成；恒不入签；出向日志必打值 | 附录 I |
 | F11 | 子商户身份头 | `x-wop-sub-mch-id`（ISV）：请求级 `subMchId`（= 子商户 `plf_co_id`）在签名前写入并自动入签；未设置头缺席、签名字节零回归（AC-20）；值校验见附录 J | 附录 J、ISV D-13 |
 | F12 | 请求体输入归一 | body 三态 none/raw/value：`null`/省略/空字节/空串按无 body（D2）；字节与字符串直传，字符串按 UTF-8 原文、不引号包裹；其余对象用本语言标准 JSON 编码为 wire body，编码失败为本地错误 | 附录 O（O1–O5） |
+| F13 | 请求体编码保真 | value body 按类型保真：十进制输出原 digits 无指数（JSON number）；二进制浮点保持标准库最短往返表示；日期时间输出 `yyyy-MM-dd HH:mm:ss`（亚秒非零追加 `.SSS`，更细部分截断，+08:00 墙钟）；纯日期输出 `yyyy-MM-dd`；`NaN`/`±Inf` 与无法编码的类型构造期抛配置类错误 | 附录 O（O6） |
 
 ## 2. 概念 API（各语言惯用映射）
 
@@ -148,7 +149,8 @@ WopClient / WopConfig
 | A7 | 构建 | 语言标准构建零警告级错误，CI 绿 |
 | A8 | 请求标识透传 | 附录 I 全项：恒不入签（带/不带 `x-wop-request-id` 签名字节同值）、缺省 UUID（去连字符 32 hex）、控制字符拒（trim 前原值扫描）与超长拒（trim 后 UTF-8 字节 > 128，构造即拒 `configuration`）、出向日志含最终头值 |
 | A9 | 子商户身份头 | 附录 J 全项：带 `subMchId` 时 `x-wop-sub-mch-id` 入 signedHeaders 且签名可验证；不设置（或空白）时出向头集合与 `x-wop-sign` 与旧版逐字节一致（AC-20）；控制字符/非 ASCII/内部空白/超长（trim 后 > 128）构造即拒 `configuration` |
-| A10 | 请求体输入契约 | 附录 O 全项：三态归一正确（none 时 digest 头缺席；字符串不引号包裹；value 经本语言标准 JSON 编码）；既有字节与字符串调用方线上字节与签名不变；value 的 digest 与 L2 覆盖编码后字节；编码失败在签名与网络 IO 之前抛该语言配置类错误（§2.2 `configuration`）；L2 与 none 组合构造即拒 `configuration` |
+| A10 | 请求体输入契约 | 附录 O（O1–O5）全项：三态归一正确（none 时 digest 头缺席；字符串不引号包裹；value 经本语言标准 JSON 编码）；既有字节与字符串调用方线上字节与签名不变；value 的 digest 与 L2 覆盖编码后字节；编码失败在签名与网络 IO 之前抛该语言配置类错误（§2.2 `configuration`）；L2 与 none 组合构造即拒 `configuration` |
+| A11 | 请求体编码保真 | 附录 O6 全项与验收向量 V1–V14：十进制输出原 digits 无指数；二进制浮点保持最短往返表示；日期时间与纯日期按 O6.4 输出；`NaN`/`±Inf` 与无法编码的类型在签名与网络 IO 之前抛 `configuration`；`null`、空对象、空数组保持原样；各语言覆盖类型按 O6.7 |
 
 ## 6. 决策记录
 
@@ -421,7 +423,7 @@ canonicalRequest := authString "\n" httpRequestMethod "\n" canonicalURI
 
 ## 附录 O：请求体输入契约（body 三态 none/raw/value，2026-12-15 增补）
 
-> 背景：六语言 SDK 的请求体入参目前只收原始字节或字符串；商户直传 DTO/Map/record 时须自行序列化再取字节。本附录把「body 可传对象」确立为统一契约：SDK 在本地归一为 wire 字节，之后进入既有签名/摘要/加密链路。§1.3 功能面（F12）与 §5 验收（A10）已同步；零协议行为变更——canonicalRequest、digest、签名与 L2 信封语义均不变。
+> 背景：六语言 SDK 的请求体入参目前只收原始字节或字符串；商户直传 DTO/Map/record 时须自行序列化再取字节。本附录把「body 可传对象」确立为统一契约：SDK 在本地归一为 wire 字节，之后进入既有签名/摘要/加密链路。§1.3 功能面（F12、F13）与 §5 验收（A10、A11）已同步；零协议行为变更——canonicalRequest、digest、签名与 L2 信封语义均不变。
 
 ### O1. 三类输入与本地归一（F12 执行细则）
 
@@ -455,4 +457,64 @@ canonicalRequest := authString "\n" httpRequestMethod "\n" canonicalURI
 - L2 请求必须携带非空 body。body 归一为 none 时（`null` / 省略 / 空字节 / 空串），构造即拒，抛该语言配置类错误（§2.2 `configuration`）。
 - 依据：L2 是商户显式要求的加密级别。降级为明文直传会让商户以为自己发了密文而实际发了明文，属于不可观测的静默降级；加密空明文则产生一个语义上不存在的请求体。两种都不可接受。
 - O4 各语言交付形态不变；本条是既有实现向契约收敛（PHP 与 Go 各需一处实现变更，另仓处理，本仓只落文字）。
+
+### O6. 编码保真（2026-12-15 增补）
+
+> 对齐依据：平台既有契约——`gtsp-wop-service` 的 `FlexibleLocalDateTimeDeserializer`（契约 v2.23 冻结主形态 `yyyy-MM-dd HH:mm:ss`，空格分隔、秒级、+08:00 墙钟；兼容 `yyyy-MM-dd HH:mm:ss.SSS` 与 ISO-8601 带偏移）与 `DateUtils`（`DASH_DATETIME_MS` = `yyyy-MM-dd HH:mm:ss.SSS`，网关请求时间格式）；`gtsp-wop-gateway` 的 `DownstreamResponseNormalizer`（`USE_BIG_DECIMAL_FOR_FLOATS` + `withExactBigDecimals(true)`，响应侧要求精确十进制）。§1.3 功能面（F13）与 §5 验收（A11）已同步。
+
+#### O6.1 十进制类型
+
+十进制类型输出原 digits，不带指数，作为 JSON number（不引号包裹）：Java `BigDecimal`、Go `json.Number`、Python `Decimal`、.NET `decimal`；PHP 与 TypeScript 无十进制类型，字符串保持字符串。
+
+#### O6.2 二进制浮点
+
+二进制浮点（`float` / `double`）保持语言标准库最短往返表示，SDK 不改写，可以带指数；单精度在字段类型处已失真。
+
+#### O6.3 非有限浮点
+
+`NaN`、`+Inf`、`-Inf` 在构造期抛配置类错误（§2.2 `configuration`），发生在签名与网络 IO 之前。
+
+#### O6.4 日期时间
+
+日期时间输出 `yyyy-MM-dd HH:mm:ss`（JSON 字符串）。亚秒非零时追加 `.SSS`（毫秒，更细部分截断）。带时区的值换算到 +08:00 墙钟。不带时区的值按 +08:00 墙钟原样输出。纯日期输出 `yyyy-MM-dd`。
+
+#### O6.5 无法编码的类型
+
+无法编码的类型在构造期抛配置类错误（§2.2 `configuration`）。禁止静默输出 `null`、`{}` 或变形对象。
+
+「无法编码」指没有忠实的 JSON 表示：`NaN` / `±Inf`、闭包与资源、循环引用、编码器表示不了的类型。`null`、空对象、空数组是合法的忠实表示，保持原样。
+
+#### O6.6 TypeScript 整数边界
+
+仅 TypeScript：`bigint` 抛配置类错误（§2.2 `configuration`）；JS `Number` 超过 2^53 的整数在进入 SDK 前已失真。
+
+#### O6.7 各语言覆盖类型与逃生口
+
+- **Java**：默认 mapper 覆盖 `LocalDateTime` / `LocalDate` / `Instant` / `OffsetDateTime` / `ZonedDateTime` / `java.util.Date`，输出固定为 O6.4；`java.util.Date` 上的 `@JsonFormat` 按 Jackson 既有行为生效；自定义 `ObjectMapper` 完全接管。
+- **Go**：`time.Time` 按 O6.4 编码；实现 `json.Marshaler` / `TextMarshaler` 的类型不进入（由类型自身的编码方法接管）。
+- **Python**：`Decimal` / `datetime` / `date` 按 O6.1、O6.4 编码。
+- **PHP**：`DateTimeInterface` 按 O6.4 编码。
+- **TypeScript**：`Date` 按 O6.4 编码。
+- **.NET**：`DateTime` / `DateTimeOffset` / `DateOnly` 按 O6.4 编码。
+
+#### 验收向量（V1–V14）
+
+| 编号 | 输入 | 期望线上字节 | 适用语言 |
+|------|------|--------------|----------|
+| V1 | `2026-12-15 17:00:00.000 +08:00` | `"2026-12-15 17:00:00"` | 六语言 |
+| V2 | `2026-12-15 17:00:00.123 +08:00` | `"2026-12-15 17:00:00.123"` | 六语言 |
+| V3 | `2026-12-15 17:00:00.123456789 +08:00` | `"2026-12-15 17:00:00.123"` | Java / Go |
+| V4 | `2026-12-15 09:00:00Z` | `"2026-12-15 17:00:00"` | 六语言 |
+| V5 | `2026-12-15 04:00:00-05:00` | `"2026-12-15 17:00:00"` | 六语言 |
+| V6 | `2026-12-15 20:00:00Z` | `"2026-12-16 04:00:00"` | 六语言 |
+| V7 | 纯日期 `2026-12-15` | `"2026-12-15"` | Java / Python / .NET |
+| V8 | 十进制 `1.10` | `1.10` | Java / Go / Python / .NET |
+| V9 | 十进制 `0.0000001` | `0.0000001` | Java / Go / Python / .NET |
+| V10 | 十进制 `1E+21` | `1000000000000000000000` | Java / Go / Python / .NET |
+| V11 | 整数 `1234567890123456789` | `1234567890123456789` | Java / Go / Python / PHP / .NET |
+| V12 | `NaN` / `+Inf` / `-Inf` | 配置类错误（§2.2 `configuration`） | 六语言 |
+| V13 | 二进制浮点 `0.1` | 往返相等（不断言字节） | 六语言 |
+| V14 | 无法编码的类型（O6.5） | 配置类错误（§2.2 `configuration`） | 六语言 |
+
+适用语言按该语言是否具备对应类型判定：TypeScript 无十进制类型（V8–V10 不适用）且 `Number` 超过 2^53 的整数已失真（V11 不适用，O6.6）；Go / PHP / TypeScript 无纯日期类型（V7 不适用，O6.7）；V3 的 9 位亚秒输入仅 Java（纳秒精度）与 Go（纳秒精度）可承载，Python / PHP（微秒）与 TypeScript（毫秒）精度不足，.NET（100ns tick）不能承载 9 位亚秒（毫秒截断由 V2 覆盖）。
 
