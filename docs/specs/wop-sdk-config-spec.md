@@ -371,7 +371,7 @@ JSON 字段名与各语言配置模型均使用 **camelCase**。
 
 - 既有 `send(draft)` 签名/语义不变；新增 `send(draft, call)` 为 default 方法或等价扩展（K2）。
 - Failover 候选迭代位于 core 内部，**不修改** public `Transport` 既有单参签名。
-- 商户自定义 Transport 仅实现单参 → `execute` 可用（走 default：适配器默认行为、无 Failover、无请求级超时），README 须披露。
+- 商户自定义 Transport 仅实现单参 → `execute` 可用（走降级：只打适配器构造期地址、不切备用、无请求级超时），**不报错**，README 须披露。
 
 ### 7.2 传输发现（K12/K18，语义）
 
@@ -383,7 +383,7 @@ JSON 字段名与各语言配置模型均使用 **camelCase**。
 
 各语言发现机制（SPI / 显式 import / 构造注入）见 §10 与附录；**显式指定传输**的 override 名见各语言附录（如 Java `wop.transport`）。
 
-### 7.3 Failover（P2）
+### 7.3 Failover
 
 ```
 本笔候选 = serverRoot 被覆盖 ? [options.serverRoot]
@@ -395,6 +395,9 @@ JSON 字段名与各语言配置模型均使用 **camelCase**。
 | 可重试（仅 pre-send） | 连接阶段失败：DNS 不可达、连接拒绝、路由不可达、**连接**超时（K4：须能判别连接 vs 读超时，无法判别一律不重试） |
 | 不可重试 | 读超时（body 已发出，重复提交风险）、任何 HTTP 状态码、协议类 `WopError`、其他 SDK 异常 |
 | 上限 | `min(maxRetryCount, 候选数 - 1)` |
+| 传输能力不足 | 底层 Transport 不支持按请求指定网关 → 降级为单次投递（只打构造期地址），不切换、不报错 |
+
+签名覆盖的是 canonical URI（业务 path），**不含 host**，故同一份已签名请求可投递到任一候选网关，切换不改变签名语义。
 
 Failover 耗尽 → SDK 异常（cause = 最后一次异常），消息须区分两种情形（K22）：
 
@@ -557,7 +560,7 @@ finalUrl = trimTrailingSlash(serverRoot) + "/" + trimLeadingSlash(path)
 |------|------|
 | `WopClient` 公开面：`builder()` / `buildRequest` / `verifyResponse` ×2 / `verifyCallback`；无 `execute`，无 Transport 字段 | wop-sdk-core `WopClient.java` |
 | `Transport.send(RequestDraft)` 单参公开接口；jdkhttp / okhttp / unirest 三适配器已交付 | `Transport.java` + 三适配器模块 |
-| 配置层（`WopSdkConfigLoader`、`WopRequestOptions`、`WopRequestContext`、Failover、SPI）零实现 | git 全历史无门面提交 |
+| 配置层（`WopSdkConfigLoader`、`WopRequestOptions`、`WopRequestContext`）、`FailoverTransport`、传输 SPI 均已交付 | `wop-sdk-core` 对应类 |
 | D4 响应体 11MB 流式上限三适配器均已实现 | 各适配器 `MAX_RESPONSE_BYTES = 11 << 20` |
 | jdkhttp：连接超时硬编码 10s，**未设读超时**；拒绝扩展方法（PATCH 等） | `JdkHttpTransport` |
 | okhttp：使用 OkHttp 默认（**跟随重定向**）；超时属商户注入实例 | `OkHttpTransport` |
@@ -570,7 +573,7 @@ finalUrl = trimTrailingSlash(serverRoot) + "/" + trimLeadingSlash(path)
 
 | 模块 | 职责 | 运行时 |
 |------|------|--------|
-| `wop-sdk-core` | 配置加载〔目标〕、`WopClient`（+ `execute` 与静态入口）、`WopRequestOptions`〔目标〕、`Transport` + `TransportFactory`（SPI）〔目标 P0〕、Failover〔目标〕 | Java 8+ |
+| `wop-sdk-core` | 配置加载、`WopClient`（+ `execute` 与静态入口）、`WopRequestOptions`、`Transport` + `TransportFactory`（SPI）、Failover（`FailoverTransport`） | Java 8+ |
 | `wop-sdk-jdkhttp` | `HttpURLConnection` 传输〔现状〕 + SPI 注册〔目标 P0〕 | Java 8+ |
 | `wop-sdk-okhttp` | OkHttp 传输〔现状〕 + SPI 注册〔目标 P0〕 | Java 8+ |
 | `wop-sdk-unirest` | Kong Unirest 4.x 传输〔现状〕 + SPI 注册〔目标 P0〕 | **运行时 Java 11+** |
@@ -709,7 +712,7 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 | 并发 / 重置 | `sync.Once` 保护 `DefaultClient()`；轮换须先 `config.ClearCache()` 再 `ResetDefault()`——Reset 仅丢弃默认实例与初始化状态，**不在 Reset 内加载**；下次 `DefaultClient()` 懒加载新配置（§5 K26；Once 容器须可替换或 mutex 全路径重置） |
 | 重定向 | `http.Client.CheckRedirect → http.ErrUseLastResponse`（§7.4.1） |
 | 网关响应异常 | `*wop.GatewayResponseError`（`StatusCode` / `Body`） |
-| Failover | P2；`httptrace.ClientTrace` 标记请求阶段，**仅请求体未写出**且连接阶段失败可重试（K4；禁止 `net.Error.Timeout()`/`Temporary()`） |
+| Failover | `RequestDraft.BaseURL` 指定本次投递目标；候选集由 `NewClient` 装配。判定用 `errors.Is(err, syscall.ECONNREFUSED/EHOSTUNREACH/ENETUNREACH)` 与 `*net.DNSError`；`net.Error.Timeout()` 一律不重试（K4） |
 
 ---
 
@@ -728,6 +731,7 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 | 并发 / 重置 | 模块级同步缓存（K15）；`resetDefault()` 须清空缓存实例（K26） |
 | 重定向 | fetch：`redirect: 'manual'`；axios：`maxRedirects: 0`（§7.4.1） |
 | 网关响应异常 | `WopGatewayResponseError` |
+| Failover | 候选集在 `execute`/`send` 内按 §7.3 迭代；判定沿 `cause` 链取 `ECONNREFUSED`/`ENOTFOUND`/`EAI_AGAIN`/`EHOSTUNREACH`/`ENETUNREACH`；`TimeoutError`/`AbortError` 一律不重试（浏览器无错误码 → 不重试） |
 
 ---
 
@@ -745,6 +749,7 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 | 并发 / 重置 | `threading.Lock` 保护 `default_client()`；轮换须先 `clear_cache()` 再 `reset_default()`——Reset 仅丢弃默认实例与初始化状态，**不在 Reset 内加载**；下次 `default_client()` 懒加载新配置（K26） |
 | 重定向 | urllib：禁用 `HTTPRedirectHandler`；httpx/requests：`allow_redirects=False`（§7.4.1） |
 | 网关响应异常 | `WopGatewayResponseError` |
+| Failover | 候选集在 `execute` 内按 §7.3 迭代；传输层把原生异常归一为 `TransportFailure(phase)`（urllib `URLError.reason` / httpx `ConnectError` / requests `ConnectTimeout` → connect，其余 → sent，读超时不重试） |
 
 ---
 
@@ -761,6 +766,7 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 | 程序化配置 | `fromConfig()` / Builder 构造（§2.1 K11） |
 | 重定向 | curl：`CURLOPT_FOLLOWLOCATION=false`；Guzzle：`allow_redirects=false`（§7.4.1） |
 | 网关响应异常 | `WopGatewayResponseException` |
+| Failover | 候选集在 `WopClient::execute` 内按 §7.3 迭代；cURL errno 5/6/7 → connect，28 及其他 → sent（不重试）；Guzzle `ConnectException` → connect，其余 → sent |
 
 ---
 
@@ -779,5 +785,6 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 | 重定向 | `HttpClientHandler.AllowAutoRedirect = false`（§7.4.1） |
 | 网关响应异常 | `WopGatewayResponseException` |
 | HttpClient | 响应体流式 11MB 限额（§7.6） |
+| Failover | `IWopRetargetableTransport.WithBaseUrl` 换绑目标；候选集在 `Execute` 内按 §7.3 迭代；`SocketException` 的 ConnectionRefused/HostNotFound/HostUnreachable/NetworkUnreachable/TryAgain → connect，`TaskCanceledException` 等超时不重试 |
 
 ---
