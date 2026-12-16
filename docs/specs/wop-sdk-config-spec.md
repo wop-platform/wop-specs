@@ -226,6 +226,7 @@ JSON 字段名与各语言配置模型均使用 **camelCase**。
 | 密钥格式/长度非法 | `密钥解析失败: ...` |
 | `expiredSeconds` ≤ 0 | `expiredSeconds 须为正整数` |
 | `expiredSeconds` > 86400 | `expiredSeconds 须在 (0, 86400] 秒内`（网关签名窗口上限） |
+| `httpClient.maxRetryCount` < 0 或非整数 | `配置字段 httpClient 类型非法: 超时须为正整数，maxRetryCount 须非负` |
 
 ---
 
@@ -393,11 +394,12 @@ JSON 字段名与各语言配置模型均使用 **camelCase**。
 | 规则 | 说明 |
 |------|------|
 | 可重试（仅 pre-send） | 连接阶段失败：DNS 不可达、连接拒绝、路由不可达、**连接**超时（K4：须能判别连接 vs 读超时，无法判别一律不重试） |
-| 不可重试 | 读超时（body 已发出，重复提交风险）、任何 HTTP 状态码、协议类 `WopError`、其他 SDK 异常 |
-| 上限 | 额外重试 `min(maxRetryCount, 候选数 - 1)` 次，即总尝试 `1 + min(maxRetryCount, 候选数 - 1)` 次 |
-| 传输能力不足 | 底层 Transport 不支持按请求指定网关 → 降级为单次投递（只打构造期地址），不切换、不报错 |
+| 不可重试 | 读超时（body 已发出，重复提交风险）、写请求体超时（与连接超时无法判别时）、任何 HTTP 状态码、协议类 `WopError`、其他 SDK 异常 |
+| 候选去重 | 归一后比对：host 小写、去显式默认端口（`https://gw:443/x` ≡ `https://gw/x`）、去尾斜杠——同一台网关的等价写法只占一个候选 |
+| 上限 | 额外重试 `min(maxRetryCount, 候选数 - 1)` 次，即总尝试 `1 + min(maxRetryCount, 候选数 - 1)` 次；`maxRetryCount` 须为非负整数（负值或小数在加载/构造期即拒） |
+| 传输能力不足 | 底层 Transport 不支持按请求指定网关 → 降级为单次投递，不切换、不报错；能按请求下发地址时下发主候选地址 |
 | 未配备用网关 | 候选集仅 1 个 → 单次投递且**显式下发该地址**（不依赖 Transport 构造期 baseUrl，否则注入 Transport 未设 baseUrl 时纯路径无法拼接）；**底层异常原样上抛**（本笔不发生 Failover，故不产生 K22 消息） |
-| 连接超时的语言差异 | Java（`Phase.CONNECT`）/ Go（`net.OpError.Op=="dial"`）/ Python（`URLError(reason=TimeoutError)`）可判别并重试；TS（`AbortSignal.timeout` 为总超时，无阶段信息）/ PHP（cURL errno 28 两阶段同码）/ .NET（`TaskCanceledException` 两阶段同类型）不可判别，按 K4 fail-safe 一律不重试 |
+| 连接超时的语言差异 | Java（`Phase.CONNECT`）/ Go（`net.OpError.Op=="dial"`）可判别并重试；Python（urllib 连接超时与写请求体超时同为 `URLError(reason=TimeoutError)`）/ TS（`AbortSignal.timeout` 为总超时，无阶段信息）/ PHP（cURL errno 28 两阶段同码）/ .NET（`TaskCanceledException` 两阶段同类型）不可判别，按 K4 fail-safe 一律不重试 |
 
 签名覆盖的是 canonical URI（业务 path），**不含 host**，故同一份已签名请求可投递到任一候选网关，切换不改变签名语义。
 
@@ -725,7 +727,7 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 | 并发 / 重置 | `sync.Once` 保护 `DefaultClient()`；轮换须先 `config.ClearCache()` 再 `ResetDefault()`——Reset 仅丢弃默认实例与初始化状态，**不在 Reset 内加载**；下次 `DefaultClient()` 懒加载新配置（§5 K26；Once 容器须可替换或 mutex 全路径重置） |
 | 重定向 | `http.Client.CheckRedirect → http.ErrUseLastResponse`（§7.4.1） |
 | 网关响应异常 | `*wop.GatewayResponseError`（`StatusCode` / `Body`） |
-| Failover | `RequestDraft.BaseURL` 指定本次投递目标；候选集由 `NewClient` 装配。判定用 `errors.Is(err, syscall.ECONNREFUSED/EHOSTUNREACH/ENETUNREACH)` 与 `*net.DNSError`；`net.Error.Timeout()` 一律不重试（K4） |
+| Failover | `RequestDraft.BaseURL` 指定本次投递目标；候选集由 `NewClient` 装配。判定按阶段：`*net.OpError` 存在时只认 `Op=="dial"`（write/read 阶段即使 errno 属白名单也不重试）；无阶段信息时 `*net.DNSError` 与 `ECONNREFUSED/EHOSTUNREACH/ENETUNREACH` 视为 pre-send，`net.Error.Timeout()` 不重试（K4） |
 
 ---
 
@@ -762,7 +764,7 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 | 并发 / 重置 | `threading.Lock` 保护 `default_client()`；轮换须先 `clear_cache()` 再 `reset_default()`——Reset 仅丢弃默认实例与初始化状态，**不在 Reset 内加载**；下次 `default_client()` 懒加载新配置（K26） |
 | 重定向 | urllib：禁用 `HTTPRedirectHandler`；httpx/requests：`allow_redirects=False`（§7.4.1） |
 | 网关响应异常 | `WopGatewayResponseError` |
-| Failover | 候选集在 `execute` 内按 §7.3 迭代；传输层把原生异常归一为 `TransportFailure(phase)`（urllib `URLError.reason` / httpx `ConnectError` / requests `ConnectTimeout` → connect，其余 → sent，读超时不重试） |
+| Failover | 候选集在 `execute` 内按 §7.3 迭代；传输层把原生异常归一为 `TransportFailure(phase)`：urllib 连接拒绝/DNS/`ENETUNREACH`/`EHOSTUNREACH` → connect（超时与写请求体超时同型，归 sent），httpx `ConnectError`/`ConnectTimeout`、requests `ConnectTimeout`/内层 `NewConnectionError`/`NameResolutionError` → connect，其余（读超时、读响应体失败）→ sent |
 
 ---
 
@@ -798,6 +800,6 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 | 重定向 | `HttpClientHandler.AllowAutoRedirect = false`（§7.4.1） |
 | 网关响应异常 | `WopGatewayResponseException` |
 | HttpClient | 响应体流式 11MB 限额（§7.6） |
-| Failover | `IWopRetargetableTransport.WithBaseUrl` 换绑目标；候选集在 `Execute` 内按 §7.3 迭代；`SocketException` 的 ConnectionRefused/HostNotFound/HostUnreachable/NetworkUnreachable/TryAgain → connect，`TaskCanceledException` 等超时不重试 |
+| Failover | `IWopRetargetableTransport.WithBaseUrl` 换绑目标；候选集在 `Execute` 内按 §7.3 迭代；`SocketException` 的 ConnectionRefused/HostNotFound/TryAgain → connect（HostUnreachable/NetworkUnreachable 无法判别阶段，归不可重试），`TaskCanceledException` 等超时不重试 |
 
 ---
