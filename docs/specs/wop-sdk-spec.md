@@ -52,6 +52,7 @@
 | F10 | 商户请求标识透传 | `x-wop-request-id` 可选透传头：商户传值或缺省 UUID 自生成；恒不入签；出向日志必打值 | 附录 I |
 | F11 | 子商户身份头 | `x-wop-sub-mch-id`（ISV）：请求级 `subMchId`（= 子商户 `plf_co_id`）在签名前写入并自动入签；未设置头缺席、签名字节零回归（AC-20）；值校验见附录 J | 附录 J、ISV D-13 |
 | F12 | 请求体输入归一 | body 三态 none/raw/value：`null`/省略/空字节/空串按无 body（D2）；字节与字符串直传，字符串按 UTF-8 原文、不引号包裹；其余对象用本语言标准 JSON 编码为 wire body，编码失败为本地错误 | 附录 O（O1–O5） |
+| F13 | 请求体编码保真 | value body 按类型保真：十进制输出原 digits 无指数（JSON number）；二进制浮点保持标准库最短往返表示；日期时间输出 `yyyy-MM-dd HH:mm:ss`（亚秒非零追加 `.SSS`，更细部分截断，+08:00 墙钟）；纯日期输出 `yyyy-MM-dd`；`NaN`/`±Inf` 与无法编码的类型构造期抛配置类错误 | 附录 O（O6） |
 
 ## 2. 概念 API（各语言惯用映射）
 
@@ -148,7 +149,8 @@ WopClient / WopConfig
 | A7 | 构建 | 语言标准构建零警告级错误，CI 绿 |
 | A8 | 请求标识透传 | 附录 I 全项：恒不入签（带/不带 `x-wop-request-id` 签名字节同值）、缺省 UUID（去连字符 32 hex）、控制字符拒（trim 前原值扫描）与超长拒（trim 后 UTF-8 字节 > 128，构造即拒 `configuration`）、出向日志含最终头值 |
 | A9 | 子商户身份头 | 附录 J 全项：带 `subMchId` 时 `x-wop-sub-mch-id` 入 signedHeaders 且签名可验证；不设置（或空白）时出向头集合与 `x-wop-sign` 与旧版逐字节一致（AC-20）；控制字符/非 ASCII/内部空白/超长（trim 后 > 128）构造即拒 `configuration` |
-| A10 | 请求体输入契约 | 附录 O 全项：三态归一正确（none 时 digest 头缺席；字符串不引号包裹；value 经本语言标准 JSON 编码）；既有字节与字符串调用方线上字节与签名不变；value 的 digest 与 L2 覆盖编码后字节；编码失败在签名与网络 IO 之前抛该语言配置类错误（§2.2 `configuration`）；L2 与 none 组合构造即拒 `configuration` |
+| A10 | 请求体输入契约 | 附录 O（O1–O5）全项：三态归一正确（none 时 digest 头缺席；字符串不引号包裹；value 经本语言标准 JSON 编码）；既有字节与字符串调用方线上字节与签名不变；value 的 digest 与 L2 覆盖编码后字节；编码失败在签名与网络 IO 之前抛该语言配置类错误（§2.2 `configuration`）；L2 与 none 组合构造即拒 `configuration` |
+| A11 | 请求体编码保真 | 附录 O6 全项与验收向量 V1–V14：十进制输出原 digits 无指数；二进制浮点保持最短往返表示；日期时间与纯日期按 O6.4 输出；`NaN`/`±Inf` 与无法编码的类型在签名与网络 IO 之前抛 `configuration`；value 内的 `null`、空对象、空数组保持原样（顶层 `null` body 按 O1 归类 none）；各语言覆盖类型按 O6.7 |
 
 ## 6. 决策记录
 
@@ -421,7 +423,7 @@ canonicalRequest := authString "\n" httpRequestMethod "\n" canonicalURI
 
 ## 附录 O：请求体输入契约（body 三态 none/raw/value，2026-12-15 增补）
 
-> 背景：六语言 SDK 的请求体入参目前只收原始字节或字符串；商户直传 DTO/Map/record 时须自行序列化再取字节。本附录把「body 可传对象」确立为统一契约：SDK 在本地归一为 wire 字节，之后进入既有签名/摘要/加密链路。§1.3 功能面（F12）与 §5 验收（A10）已同步；零协议行为变更——canonicalRequest、digest、签名与 L2 信封语义均不变。
+> 背景：六语言 SDK 的请求体入参目前只收原始字节或字符串；商户直传 DTO/Map/record 时须自行序列化再取字节。本附录把「body 可传对象」确立为统一契约：SDK 在本地归一为 wire 字节，之后进入既有签名/摘要/加密链路。§1.3 功能面（F12、F13）与 §5 验收（A10、A11）已同步；零协议行为变更——canonicalRequest、digest、签名与 L2 信封语义均不变。
 
 ### O1. 三类输入与本地归一（F12 执行细则）
 
@@ -455,4 +457,107 @@ canonicalRequest := authString "\n" httpRequestMethod "\n" canonicalURI
 - L2 请求必须携带非空 body。body 归一为 none 时（`null` / 省略 / 空字节 / 空串），构造即拒，抛该语言配置类错误（§2.2 `configuration`）。
 - 依据：L2 是商户显式要求的加密级别。降级为明文直传会让商户以为自己发了密文而实际发了明文，属于不可观测的静默降级；加密空明文则产生一个语义上不存在的请求体。两种都不可接受。
 - O4 各语言交付形态不变；本条是既有实现向契约收敛（PHP 与 Go 各需一处实现变更，另仓处理，本仓只落文字）。
+
+### O6. 编码保真（2026-12-15 增补）
+
+> 对齐依据：平台既有契约——`gtsp-wop-service` 的 `FlexibleLocalDateTimeDeserializer`（契约 v2.23 冻结主形态 `yyyy-MM-dd HH:mm:ss`，空格分隔、秒级、+08:00 墙钟；兼容 `yyyy-MM-dd HH:mm:ss.SSS` 与 ISO-8601 带偏移）与 `DateUtils`（`DASH_DATETIME_MS` = `yyyy-MM-dd HH:mm:ss.SSS`，网关请求时间格式）；`gtsp-wop-gateway` 的 `DownstreamResponseNormalizer`（`USE_BIG_DECIMAL_FOR_FLOATS` + `withExactBigDecimals(true)`，响应侧要求精确十进制）。§1.3 功能面（F13）与 §5 验收（A11）已同步。
+
+O6 覆盖的类型在 O4 的标准 JSON 编码器之上按本节输出；其余类型保持 O4 的标准编码器行为。
+
+#### O6.1 十进制类型
+
+十进制类型输出原 digits，不带指数，作为 JSON number（不引号包裹）：Java `BigDecimal`、Go `json.Number`、Python `Decimal`、.NET `decimal`；PHP 与 TypeScript 无十进制类型，字符串保持字符串。
+
+任意精度十进制与整数的展开设上限，超限抛配置类错误（§2.2 `configuration`）：
+
+- Java `BigDecimal`：Jackson 序列化要求结果 scale 在 [-9999, 9999]（Jackson 2.16+：`1E+9999` 可编码，`1E+10000` 报错）。
+- Python `Decimal`：指数绝对值不超过 9999；`int` 超过 4300 位在所有 Python 版本都抛配置类错误（不随 3.11+ 的 `sys.set_int_max_str_digits` 默认值变化）。
+- Go `json.Number`：指数不超过 6 位数字，且展开后不超过 4096 字符。
+- .NET `decimal`、TypeScript、PHP 无此上限问题。
+
+十进制负零：Java 与 .NET 输出 `0.00`，Go 与 Python 输出 `-0.00`；两种都是允许的表示。
+
+#### O6.2 二进制浮点
+
+二进制浮点（`float` / `double`，.NET 含 `Half`）保持语言标准库最短往返表示，SDK 不改写，可以带指数；单精度在字段类型处已失真。各语言表示允许不同（`-0.0`、最小次正规数、最大值、`1e-7` 等按各自标准库输出）。
+
+#### O6.3 非有限值
+
+`NaN`、`+Inf`、`-Inf`（含嵌套字段与数组元素）在构造期抛配置类错误（§2.2 `configuration`），发生在签名与网络 IO 之前。规则不限于 `float` / `double` 原始类型：任意 `Number` 派生或等价类型（如 Java `Number` 子类、.NET `Half`、Python `Decimal` 非有限值）与字典键位置的非有限值同样抛配置类错误；绝不输出非法 JSON。
+
+#### O6.4 日期时间
+
+日期时间输出 `yyyy-MM-dd HH:mm:ss`（JSON 字符串）。亚秒非零时追加 `.SSS`（毫秒，更细部分截断）。带时区的值换算到 +08:00 墙钟。不带时区的值按 +08:00 墙钟原样输出。纯日期输出 `yyyy-MM-dd`。
+
+年份取 0001–9999；日期时间与纯日期都适用。带时区的值换算到 +08:00 之后年份不在 0001–9999 内，抛配置类错误（§2.2 `configuration`）；输出纯日期的带时区值（如 `java.sql.Date`）换算后同样判定。Python 与 .NET 的日期类型本身限定 0001–9999；Java、Go、PHP、TypeScript 显式判定。
+
+#### O6.5 无法编码的类型
+
+无法编码的类型（含任意嵌套字段与数组元素）在构造期抛配置类错误（§2.2 `configuration`）。禁止静默输出 `null`、`{}` 或变形对象。
+
+「无法编码」指没有忠实的 JSON 表示：`NaN` / `±Inf`、闭包与资源、循环引用、编码器表示不了的类型。value 编码内的 `null`、空对象、空数组是合法的忠实表示，保持原样；顶层 body 为 `null` 时按 O1 归类为 none。
+
+字典键必须能编码为 JSON 字符串：字符串、整数、有限浮点、枚举名、`Guid` 与常见可转文本类型按各语言清单转成字符串；无法编码为键的类型抛配置类错误（§2.2 `configuration`）。键强转后重名输出重复键，由调用方负责（如 Python、.NET）。各语言键规则见 O6.7。
+
+没有任何属性（无实例字段、无公开属性、无属性声明）的对象输出 `{}`，不报错，六语言通用。有实例状态但没有任何可见属性的对象抛配置类错误（§2.2 `configuration`）；该句只约束能在语言层看到实例状态的语言：Java、PHP 报错，Python 更严（非 dataclass 的类实例一律报错）。Go、.NET、TypeScript 保持各自标准编码器的行为，无可序列化成员的对象输出 `{}`。
+
+嵌套超过该语言编码器上限抛配置类错误（§2.2 `configuration`）；各语言上限见 O6.7。
+
+#### O6.6 TypeScript 整数边界
+
+仅 TypeScript：`bigint`（原始值与装箱值，任意嵌套位置，含跨 realm 与 `toJSON` 返回值）抛配置类错误（§2.2 `configuration`）；JS `Number` 精确表示整数的范围为 ±(2^53−1)，该范围外不能精确表示的整数在进入 SDK 前已失真。
+
+#### O6.7 各语言覆盖类型与逃生口
+
+各语言边界按「覆盖类型 → 输出」「报错」「逃生口/有损」列出。报错均为配置类错误（§2.2 `configuration`），发生在签名与网络 IO 之前。「有损」项是该语言编码器的既有行为，记录为语言边界。
+
+- **Java**
+  - **覆盖类型 → 输出**：`LocalDateTime` / `Instant` / `OffsetDateTime` / `ZonedDateTime` / `java.util.Date`（含 `java.sql.Timestamp`）与 `Calendar` 按 O6.4 输出日期时间。`LocalDate` 与 `java.sql.Date` 输出纯日期 `yyyy-MM-dd`，其中 `java.sql.Date` 先按带时区的值换算到 +08:00。默认 mapper 忽略 `java.util.Date` 族上的 `@JsonFormat`。`BigDecimal` 按 O6.1 输出，`BigInteger` 输出 JSON number。float / double 按 JDK 最短往返，`-0.0` 保留。Map 键按文本编码，`BigDecimal` 与日期时间类型输出同一文本。其余沿用 Jackson 默认行为：`UUID`、`Locale` 等为字符串，`byte[]` 为 Base64，`JsonNode` 按树输出。
+  - **报错**：`java.sql.Time`；`NaN` / `±Inf`（double、float、装箱值、POJO 字段、Map、List、数组元素、根值、`JsonNode` 等非可见嵌套对象内，以及 `DoubleAdder` 等 `Number` 子类与 Map 键的非有限值）；lambda、方法引用、动态代理；实现 `AutoCloseable` / `Closeable` 的 bean；循环引用；`LocalTime` / `Duration` / `Period` / `Year` / `YearMonth` / `MonthDay` / `ZoneId` / `ZoneOffset` / `Optional` / `OptionalInt` / `OptionalLong` / `OptionalDouble`（值位置默认即报错，作 Map 键同样报错）；`BigDecimal` 的 scale 超出 ±9999（值位置与 Map 键位置同样报错）；换算到 +08:00 后年份不在 0001–9999；嵌套超过 Jackson 写约束上限（2.16+ `StreamWriteConstraints` 默认 1000）；继承链上存在非 static 非 synthetic 实例字段但没有任何可见属性的对象（如只有 private 字段且无 getter 的类）。
+  - **逃生口/有损**：零实例字段的类输出 `{}`，不报错；即使声明了 `@JsonIgnore` 方法、按名 `@JsonIgnoreProperties`（属性不存在）或有 `@JsonIgnore` getter，也输出 `{}`。Jackson 2.16 及以上满足完整契约（写约束默认 1000 层）；2.12–2.15 自引用数组 / List / Map 与超出 JVM 栈深的嵌套抛 `StackOverflowError`（不是配置类错误），没有 1000 层写约束；2.11 及以下不支持。自定义 `ObjectMapper` 完全接管，放行与报错由该 mapper 决定。
+- **Go**
+  - **覆盖类型 → 输出**：`time.Time` 按 O6.4 输出，作 map 键输出同一文本。`json.Number` 按 O6.1 输出无指数十进制，`1.10` 与 `-0.00` 原样保留，空 `json.Number("")` 按标准库零值语义输出 `0`。float32 / float64 按标准库最短往返（`float32(0.1)` → `0.1`，`-0.0` → `-0`），`uint64` 最大值原样输出数字。`nil` 指针、`nil` map、`nil` slice 输出 `null`，无可序列化成员的对象（如空 struct）输出 `{}`。map 键按 `encoding/json` 语义转成字符串：string、整数、有限浮点类键转成字符串，指针键解引用后转文本（`map[*int]` → `"0"`），`time.Time` 按 O6.4，`time.Duration` 键为整数纳秒文本。
+  - **报错**：值位置与 map 键位置的 `NaN` / `±Inf`；`json.Number` 的非法非空字面量（`NaN`、`+1`、`01`、`1.`、`.5`、`1e` 等）、指数数字位数超过 6 位（含前导零，如 `1e0000001`）、展开后超过 4096 字符；`complex128`、`chan`、`func`；循环引用；`time.Time` 换算到 +08:00 后年份不在 0001–9999；时间键格式化后与另一键的 JSON 名称重复（两个不同 `time.Time` 可格式化成同一文本）；JSON 容器层（struct、slice、array、map）超过 1000 层（指针与接口不计层）；`bool` 键、结构体键。
+  - **逃生口/有损**：实现 `json.Marshaler` / `TextMarshaler` 的类型不进入 SDK 编码，由类型自身的编码方法接管：`*big.Int` 输出 JSON number，`*big.Float` 输出 JSON 字符串，`time.Duration` 输出整数纳秒。自定义 `MarshalJSON` 与 `json.RawMessage` 的输出必须是合法 JSON，否则抛配置类错误；`TextMarshaler` 的输出是 JSON 字符串；两者输出的文本不经 O6 改写，含其中的时间文本。`encoding/json` 的 struct tag、`omitempty`、匿名字段提升语义原样沿用。未导出且非匿名的 struct 字段不编码。
+- **Python**
+  - **覆盖类型 → 输出**：顶层只接受 `bytes` / `str` / dataclass / `dict` / `list` / `tuple` / `Decimal` / `datetime` / `date`，其中 `bytes` / `str` 按 O1 原样直发。`None` 输出 `null`，`bool` 输出 JSON 布尔，`int` 输出十进制 digits，有限 float 输出 `repr` 最短往返（可带指数，`-0.0` 保留），`Decimal` 按 O6.1 输出并保留尾零与负号。`datetime` 按 O6.4 输出，`date` 输出 `yyyy-MM-dd`。`dict` 保持插入顺序，键只接受 `str` / `bool` / `None` / `int` / 有限 `float`，依次输出原文本、`true` / `false`、`null`、digits、`repr` 文本。`list` / `tuple`（含 namedtuple）输出数组，顶层 dataclass 输出 `asdict` 后的对象。
+  - **报错**：顶层 `int`、`float`、`bool`、普通类实例、`set` 等白名单之外的输入；值位置的非有限 float 与非有限 `Decimal`；dict 键类型不在上述集合内或键为非有限值；不支持的值类型：`bytes`、`set`、`complex`、`time`、`timedelta`、Enum 成员、普通类实例、函数、generator、锁、流，含 `dict` / `list` / `tuple` 内嵌的 dataclass 实例；循环引用；含孤立代理项的 `str`；带时区 `datetime` 换算到 +08:00 后超出 `datetime` 可表示范围；字段不可 deepcopy 或自引用的 dataclass；`int` 超过 4300 位或 `Decimal` 指数绝对值超过 9999（O6.1）；嵌套超过解释器栈上限；非 dataclass 的类实例一律报错，比 O6.5 的通用空对象规则更严。
+  - **逃生口/有损**：顶层 `bytes` / `str` 原样直发，不经 O6 规则。不带时区的 `datetime` 由调用方按 +08:00 墙钟负责。float 是最短往返，不是精确十进制。键强转后重名输出重复键（`{1: "a", "1": "b"}` 输出 `{"1":"a","1":"b"}`），由调用方负责。
+- **PHP**
+  - **覆盖类型 → 输出**：`DateTime` / `DateTimeImmutable` 及其子类按 O6.4 输出。PHP 没有不带时区的日期时间类型，未显式给时区的 `DateTime` 附着 `date.timezone`，按带时区的值换算到 +08:00。零属性对象输出 `{}`：空 `stdClass` 及其子类、空匿名类、没有属性的类、只有未初始化 typed 属性的对象、空 `ArrayObject`、空 `ArrayIterator`、空的 `SplStack` 与 `WeakMap`。`ArrayObject(['a' => 1])` 输出 `{"a":1}`。private 与 public 属性并存时只输出 public。`JsonSerializable` 的返回值同样归一后输出，返回值里的 `DateTimeInterface` 按 O6.4 输出。backed 枚举输出 backing 值。`DateTimeZone`、`DateInterval` 输出 `json_encode` 的专用形态，不归一。
+  - **报错**：闭包；有 private 或 protected 属性且没有任何公开属性的对象（公开属性全是未初始化 typed 属性、或只有 private 属性的 `stdClass` 子类同样报错）；没有任何公开属性且持有内容的对象（实现了 `Countable` 且 `count() > 0`，或是 `Generator`）；`JsonSerializable` 返回自身或含自身的结构，或返回值里有无法编码的值；对象环；数组引用环；嵌套超过 512 层（对象属性表、数组与 `JsonSerializable` 各计一层；`JsonSerializable` 返回的容器或标量沿用当前层，不额外计层；加载 xdebug 且 develop 模式开启时，实际上限受 `xdebug.max_nesting_level` 限制，低于 512）；纯枚举、`NAN`、`INF`、`-INF`、资源；value 编码内的非法 UTF-8 字节串；`DateTime` 换算到 +08:00 后年份不在 0001–9999。
+  - **逃生口/有损**：数组键受 PHP 语言层限定为 int / string，不属于 SDK 判定。顶层 `string` body 原样直发，不做 UTF-8 校验。`jsonSerialize()` 抛出的异常原样抛出。
+- **TypeScript**
+  - **覆盖类型 → 输出**：`Date` 按 O6.4 输出，与进程时区无关，跨 realm 与未改写 `toJSON` 的子类同样处理。null、boolean、string 与有限 number 按 `JSON.stringify` 输出，number 为最短往返（可带指数，`-0` 输出 `0`）。普通对象、class 实例、null 原型对象与自有 `__proto__` 键的对象取自有可枚举字符串键。`toJSON` 按返回值编码，返回 `Date` 时按 O6.4 输出。嵌套位置的 `toJSON` 返回 `undefined` 时，对象属性省略，数组元素输出 `null`。装箱 Number / String / Boolean 拆箱输出。TypedArray、`Buffer` 按自有可枚举属性输出。`undefined` 保持 `JSON.stringify` 既有行为：对象成员省略，数组元素与空洞输出 `null`。无可序列化成员的对象输出 `{}`，空的 `Map`、`Set`、零字节的 `ArrayBuffer` / `SharedArrayBuffer` / `DataView`、已分离的 `ArrayBuffer` 同样输出 `{}`，空数组输出 `[]`。
+  - **报错**：`NaN` / `+Infinity` / `-Infinity`（任意位置，含装箱值与 `toJSON` 返回值）；`bigint`（O6.6）；函数与 `symbol` 的值出现在任意嵌套位置（对象属性值、数组元素、`toJSON` 返回值、装箱值）。原始值不读 `toJSON`：`Number` / `String` / `Boolean` / `Symbol` / `BigInt` 原型上挂的 `toJSON` 不生效；与 `JSON.stringify` 的唯一差异是原始 `bigint` 仍报错（O6.6）。装箱对象带 `toJSON` 时按 `toJSON` 返回值编码。有内容却会被编成 `{}` 的内置类型：非空 `Map`、非空 `Set`、`WeakMap`、`WeakSet`、`RegExp`、`Error` 及其子类、`DOMException`、`Promise`、装箱 symbol、字节数非零的 `ArrayBuffer` / `SharedArrayBuffer` / `DataView`。原型未被改写的内置类型按内部槽判定，不读实例的公共属性：实例自有的 `size` / `byteLength` 影子与 `Symbol.toStringTag` 影子不改变判定。回退标签只从原型链读，实例与 Proxy 目标自有的 `Symbol.toStringTag` 不参与；`get`、`has`、`getOwnPropertyDescriptor`、`ownKeys`、`getPrototypeOf` 陷阱谎报的 Proxy 包装 `Map` / `Set` / `ArrayBuffer` 同样报错。内部槽读不到而标签为 `Map` / `Set` / `ArrayBuffer` / `SharedArrayBuffer` / `DataView` / `WeakMap` / `WeakSet` / `Promise` 的对象一律报错，含空容器：Proxy 包装的这些类型、只挂这些内置原型的对象、原型链上带这些标签的普通对象、已分离缓冲区上的 `DataView`。原型链上挂着任意 realm 的 `Error.prototype` 的对象按 `Error` 报错；循环引用（对象、数组、经 `toJSON` 构成的环；共享引用不是环）；无效 `Date`（`getTime()` 为 `NaN`）；换算到 +08:00 后年份不在 0001–9999；getter 或 `toJSON` 抛出任意值（含不是 Error 的值），或返回值不可编码；嵌套超过运行时栈上限；顶层 body 的 `toJSON` 返回 `undefined`。
+  - **逃生口/有损**：自定义 `toJSON` 接管该对象的编码。symbol 键按 `JSON.stringify` 省略，不报错。不可枚举属性、继承属性、数组非下标属性丢弃。`Number` 精确表示整数的范围为 ±(2^53−1)，该范围外不能精确表示的整数在进入 SDK 前已失真；固定小数位与尾零失真（`1.10` → `1.1`），须以 string 传入。`Date` 只有毫秒精度，没有纯日期类型与不带时区的类型。Proxy 主动谎报时识别不了，输出 `{}`：Proxy 包装的 `RegExp`；`getPrototypeOf` 陷阱隐藏内置原型的 Proxy 包装的 `RegExp` 或 `Error`。自带 `Symbol.toStringTag` 影子的普通对象不读标签，按普通对象编码。`Date` 实例改写的 `valueOf` / `toISOString` 不生效，时间点取内部槽。没有原生 `Date` 的 realm（如装了 polyfill 的 `vm` 上下文）产出的 Date 对象按其 `toJSON` 输出，不经 O6.4 改写。原型被换成普通原型且带自有可枚举属性的内置实例按普通对象编码，只输出这些属性（如原型换成 `{}` 的 `Map` 另带一个属性）；不带属性的仍报错。原型被换掉的 `Promise` 输出 `{}`。
+- **.NET**
+  - **覆盖类型 → 输出**：`DateTime` / `DateTimeOffset` 按 O6.4 输出，`DateOnly` 输出 `yyyy-MM-dd`。`decimal` 输出十进制数字串，无指数，尾零保留，最多 29 位。整数类型、`Int128`、`UInt128`、`BigInteger` 输出 JSON number。double / float / `Half` 按最短往返输出，可带指数，`-0.0` 保留。公开字段与公开属性同样参与编码（`IncludeFields = true`），含匿名类型、`[JsonPropertyName]`、各容器、`KeyValuePair`、`Tuple`、`Nullable<T>`。`JsonDocument`、`JsonElement`、`JsonObject` 原始文本逐字保留。字典键为枚举名、`Guid`、整数时转成字符串。
+  - **报错**：非有限 double / float / `Half`（任意位置，含字典键）；`TimeSpan`、`TimeOnly`（net8.0 与 netstandard2.0，后者经反射判定）；委托、`System.Type`、反射对象、`IntPtr` / `UIntPtr`、多维数组；引用环与嵌套超过 64 层（`System.Text.Json` 默认上限），`XElement`、`FileInfo`、`CultureInfo`、`HttpClient`、`Stopwatch`、`Regex` 因此被拒绝；时间换算到 +08:00 后越界；属性 getter 或自定义转换器抛错；字典键为 `Func`、`Type`、`BigInteger` 等不支持的类型；原生异常一律包装成配置类错误。
+  - **逃生口/有损**：非公开成员、static 成员、`[JsonIgnore]` 成员丢弃。声明类型多态时运行时类型的额外成员丢弃。枚举输出整数。`Kind=Local` 按主机时区换算。`decimal` 负零丢失（`-0.00` → `0.00`）。字典键转字符串后碰撞输出重复键（`1.0` 与 `"1"`、`0.1m` 与 `"0.1"`），由调用方负责。`StringBuilder`、`Task`、`Lazy<T>`、`Exception`、`HttpRequestMessage`、`UriBuilder`（含 `Password`）等框架类型拆成属性包。嵌套 `byte[]` 输出 Base64。无可序列化成员的对象（零字段结构体、`new object()`、空 class 与 record）输出 `{}`，空字典、空数组输出 `[]`，不报错，保持 `System.Text.Json` 行为。netstandard2.0 目标没有 `Int128` / `UInt128` 类型，经 `object` 字典键传入时键名不经 SDK 处理，由调用方转成字符串键；net7.0 及以上 `Int128` / `UInt128` 的值与字典键均按十进制数字串输出。
+
+字符串非 ASCII 是否转义属于 O4 既有行为（.NET 输出 `\uXXXX` 转义，Python 原样），不归 O6。
+
+#### 验收向量（V1–V14）
+
+| 编号 | 输入 | 期望线上字节 | 适用语言 |
+|------|------|--------------|----------|
+| V1 | `2026-12-15 17:00:00.000 +08:00` | `"2026-12-15 17:00:00"` | 六语言 |
+| V2 | `2026-12-15 17:00:00.123 +08:00` | `"2026-12-15 17:00:00.123"` | 六语言 |
+| V3 | `2026-12-15 17:00:00.123456789 +08:00` | `"2026-12-15 17:00:00.123"` | Java / Go |
+| V4 | `2026-12-15 09:00:00Z` | `"2026-12-15 17:00:00"` | 六语言 |
+| V5 | `2026-12-15 04:00:00-05:00` | `"2026-12-15 17:00:00"` | 六语言 |
+| V6 | `2026-12-15 20:00:00Z` | `"2026-12-16 04:00:00"` | 六语言 |
+| V7 | 纯日期 `2026-12-15` | `"2026-12-15"` | Java / Python / .NET |
+| V8 | 十进制 `1.10` | `1.10` | Java / Go / Python / .NET |
+| V9 | 十进制 `0.0000001` | `0.0000001` | Java / Go / Python / .NET |
+| V10 | 十进制 `1E+21` | `1000000000000000000000` | Java / Go / Python / .NET |
+| V11 | 整数 `1234567890123456789` | `1234567890123456789` | Java / Go / Python / PHP / .NET |
+| V12 | `NaN` / `+Inf` / `-Inf` | 配置类错误（§2.2 `configuration`） | 六语言 |
+| V13 | 二进制浮点 `0.1` | 往返相等（不断言字节） | 六语言 |
+| V14 | 无法编码的类型（O6.5） | 配置类错误（§2.2 `configuration`） | 六语言 |
+
+向量断言对应类型值的编码字节；标量值可位于 O4 允许的 value body 字段内，O4 请求体入参类型不变。V11 的 PHP 适用性以 64 位运行时为准（32 位 `int` 放不下该值）。
+
+适用语言按该语言是否具备对应类型判定：TypeScript 无十进制类型（V8–V10 不适用）且 `Number` 无法精确表示 V11 的整数（V11 不适用，O6.6）；Go / PHP / TypeScript 无纯日期类型（V7 不适用，O6.7）；V3 的 9 位亚秒输入仅 Java（纳秒精度）与 Go（纳秒精度）可承载，Python / PHP（微秒）与 TypeScript（毫秒）精度不足，.NET（100ns tick）不能承载 9 位亚秒（毫秒截断由 V2 覆盖）。
 

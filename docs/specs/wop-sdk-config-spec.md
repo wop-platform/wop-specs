@@ -496,7 +496,7 @@ finalUrl = trimTrailingSlash(serverRoot) + "/" + trimLeadingSlash(path)
 
 ## 11. 验收标准（每仓通用，配置层增量）
 
-在 [wop-sdk-spec.md](./wop-sdk-spec.md) §5 A1–A10 基础上，配置层合入须额外满足：
+在 [wop-sdk-spec.md](./wop-sdk-spec.md) §5 A1–A11 基础上，配置层合入须额外满足：
 
 | # | 验收项 | 判定 |
 |---|--------|------|
@@ -574,7 +574,7 @@ finalUrl = trimTrailingSlash(serverRoot) + "/" + trimLeadingSlash(path)
 | `wop-sdk-jdkhttp` | `HttpURLConnection` 传输〔现状〕 + SPI 注册〔目标 P0〕 | Java 8+ |
 | `wop-sdk-okhttp` | OkHttp 传输〔现状〕 + SPI 注册〔目标 P0〕 | Java 8+ |
 | `wop-sdk-unirest` | Kong Unirest 4.x 传输〔现状〕 + SPI 注册〔目标 P0〕 | **运行时 Java 11+** |
-| `wop-sdk-jackson` | DTO body 的 Jackson 编码适配器（`BodyEncoder` SPI 注册；jackson-databind 为 provided peer 依赖） | Java 8+ |
+| `wop-sdk-jackson` | DTO body 的 Jackson 编码适配器（`BodyEncoder` SPI 注册；jackson-databind 为 provided peer 依赖）；默认 mapper 按 sdk-spec 附录 O6 编码 | Java 8+ |
 
 商户 `pom` 引入 `wop-sdk-core` + 传输模块之一（通常 `wop-sdk-jdkhttp`）；需 DTO body 编码时再引入 `wop-sdk-jackson` 并自带 jackson-databind。
 
@@ -593,6 +593,8 @@ finalUrl = trimTrailingSlash(serverRoot) + "/" + trimLeadingSlash(path)
 `wop.transport` 值无匹配 → `WopError.configuration`，列出全部可用 factory 名（K12）。
 
 **编码器 SPI**：`BodyEncoder` 与 `TransportFactory` 同为 core 定义、适配器 `META-INF/services` 注册的 SPI，经 `java.util.ServiceLoader` 加载；恰一个即用，零个或多个编码器时 `WopError.configuration`（多个须经 `WopClient.Builder.bodyEncoder` 显式指定；`null` / `byte[]` / `String` body 不触发发现）。
+
+**默认编码与接管边界**：`wop-sdk-jackson` 默认 mapper 按 sdk-spec 附录 O6 编码——`BigDecimal` 输出原 digits 无指数；默认覆盖 `LocalDateTime` / `LocalDate` / `Instant` / `OffsetDateTime` / `ZonedDateTime` / `java.util.Date`，固定输出 O6.4 形态（默认 mapper 忽略 `java.util.Date` 族上的 `@JsonFormat`）；`NaN` / `±Inf` 与无法编码的类型在签名与网络 IO 之前抛 `WopError.configuration`；value 编码内的 `null`、空对象、空数组保持原样。`WopClient.Builder.bodyEncoder` 显式指定的编码器或自定义 `ObjectMapper` 完全接管 value body 编码，SDK 不再叠加 O6 默认类型处理。
 
 **配置路径覆盖（优先级 1）**：JVM 系统属性 `wop.sdk.config.file`（`WopSdkConfigLoader.CONFIG_FILE_PROPERTY`）。
 
