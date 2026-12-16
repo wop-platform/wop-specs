@@ -24,7 +24,6 @@ AI 工厂链在本仓的定位是**分诊与把关**：triage 对 issue 做二�
 `.factory/`
 `.github/`
 `.gitignore`
-`.sourcery.yaml`
 `crypto/`
 `docs/specs/`
 `docs/`

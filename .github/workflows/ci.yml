@@ -2,7 +2,6 @@ name: ci
 
 # specs 是五仓 SDK fixture 的向量真源，坏数据合入即污染全部黄金向量测试。
 # 本仓纯数据+工具链，无运行时测试面；CI 门禁=结构完整性（scripts/check_vectors.py）。
-# 兄弟仓的 sourcery-review-gate 属后续增项（需先在本仓配 SOURCERY_TOKEN secret）。
 on:
   pull_request:
   push:
