@@ -394,9 +394,10 @@ JSON 字段名与各语言配置模型均使用 **camelCase**。
 |------|------|
 | 可重试（仅 pre-send） | 连接阶段失败：DNS 不可达、连接拒绝、路由不可达、**连接**超时（K4：须能判别连接 vs 读超时，无法判别一律不重试） |
 | 不可重试 | 读超时（body 已发出，重复提交风险）、任何 HTTP 状态码、协议类 `WopError`、其他 SDK 异常 |
-| 上限 | `min(maxRetryCount, 候选数 - 1)` |
+| 上限 | 额外重试 `min(maxRetryCount, 候选数 - 1)` 次，即总尝试 `1 + min(maxRetryCount, 候选数 - 1)` 次 |
 | 传输能力不足 | 底层 Transport 不支持按请求指定网关 → 降级为单次投递（只打构造期地址），不切换、不报错 |
-| 未配备用网关 | 候选集仅 1 个 → 不接管地址、直接单次投递；**底层异常原样上抛**（本笔不发生 Failover，故不产生 K22 消息） |
+| 未配备用网关 | 候选集仅 1 个 → 单次投递且**显式下发该地址**（不依赖 Transport 构造期 baseUrl，否则注入 Transport 未设 baseUrl 时纯路径无法拼接）；**底层异常原样上抛**（本笔不发生 Failover，故不产生 K22 消息） |
+| 连接超时的语言差异 | Java（`Phase.CONNECT`）/ Go（`net.OpError.Op=="dial"`）/ Python（`URLError(reason=TimeoutError)`）可判别并重试；TS（`AbortSignal.timeout` 为总超时，无阶段信息）/ PHP（cURL errno 28 两阶段同码）/ .NET（`TaskCanceledException` 两阶段同类型）不可判别，按 K4 fail-safe 一律不重试 |
 
 签名覆盖的是 canonical URI（业务 path），**不含 host**，故同一份已签名请求可投递到任一候选网关，切换不改变签名语义。
 
