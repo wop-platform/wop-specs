@@ -399,7 +399,7 @@ JSON 字段名与各语言配置模型均使用 **camelCase**。
 | 上限 | 额外重试 `min(maxRetryCount, 候选数 - 1)` 次，即总尝试 `1 + min(maxRetryCount, 候选数 - 1)` 次；`maxRetryCount` 须为非负整数（负值或小数在加载/构造期即拒） |
 | 传输能力不足 | 底层 Transport 不支持按请求指定网关 → 降级为单次投递，不切换、不报错；能按请求下发地址时下发主候选地址 |
 | 未配备用网关 | 候选集仅 1 个 → 单次投递且**显式下发该地址**（不依赖 Transport 构造期 baseUrl，否则注入 Transport 未设 baseUrl 时纯路径无法拼接）；**底层异常原样上抛**（本笔不发生 Failover，故不产生 K22 消息） |
-| 连接超时的语言差异 | Java（`Phase.CONNECT`）/ Go（`net.OpError.Op=="dial"`）可判别并重试；Python（urllib 连接超时与写请求体超时同为 `URLError(reason=TimeoutError)`）/ TS（`AbortSignal.timeout` 为总超时，无阶段信息）/ PHP（cURL errno 28 两阶段同码）/ .NET（`TaskCanceledException` 两阶段同类型）不可判别，按 K4 fail-safe 一律不重试 |
+| 连接超时的语言差异 | Java（`Phase.CONNECT`）/ Go（`net.OpError.Op=="dial"`）/ Python（httpx/requests 的 `ConnectTimeout` 仅在连接阶段抛出，请求未发出）/ PHP（StreamHandler 路径的 Guzzle `ConnectException` 无 errno，仅建连阶段抛出）可判别并重试；Python urllib（连接超时与写请求体超时同为 `URLError(reason=TimeoutError)`，两阶段同形）/ PHP curl（errno 28 两阶段同码）/ TS（`AbortSignal.timeout` 为总超时，无阶段信息）/ .NET（`TaskCanceledException` 两阶段同类型）不可判别，按 K4 fail-safe 一律不重试 |
 
 签名覆盖的是 canonical URI（业务 path），**不含 host**，故同一份已签名请求可投递到任一候选网关，切换不改变签名语义。
 
@@ -764,7 +764,7 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 | 并发 / 重置 | `threading.Lock` 保护 `default_client()`；轮换须先 `clear_cache()` 再 `reset_default()`——Reset 仅丢弃默认实例与初始化状态，**不在 Reset 内加载**；下次 `default_client()` 懒加载新配置（K26） |
 | 重定向 | urllib：禁用 `HTTPRedirectHandler`；httpx/requests：`allow_redirects=False`（§7.4.1） |
 | 网关响应异常 | `WopGatewayResponseError` |
-| Failover | 候选集在 `execute` 内按 §7.3 迭代；传输层把原生异常归一为 `TransportFailure(phase)`：urllib 连接拒绝/DNS/`ENETUNREACH`/`EHOSTUNREACH` → connect（超时与写请求体超时同型，归 sent），httpx `ConnectError`/`ConnectTimeout`、requests `ConnectTimeout`/内层 `NewConnectionError`/`NameResolutionError` → connect，其余（读超时、读响应体失败）→ sent |
+| Failover | 候选集在 `execute` 内按 §7.3 迭代；传输层把原生异常归一为 `TransportFailure(phase)`：urllib 连接拒绝/DNS/`ENETUNREACH`/`EHOSTUNREACH` → connect（连接超时与写请求体超时同为 `URLError(reason=TimeoutError)`，两阶段同形，归 sent），httpx `ConnectError`/`ConnectTimeout`、requests `ConnectTimeout`/内层 `NewConnectionError`/`NameResolutionError` → connect，其余（读超时、读响应体失败）→ sent |
 
 ---
 
@@ -781,7 +781,7 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 | 程序化配置 | `fromConfig()` / Builder 构造（§2.1 K11） |
 | 重定向 | curl：`CURLOPT_FOLLOWLOCATION=false`；Guzzle：`allow_redirects=false`（§7.4.1） |
 | 网关响应异常 | `WopGatewayResponseException` |
-| Failover | 候选集在 `WopClient::execute` 内按 §7.3 迭代；cURL errno 5/6/7 → connect，28 及其他 → sent（不重试）；Guzzle `ConnectException` → connect，其余 → sent |
+| Failover | 候选集在 `WopClient::execute` 内按 §7.3 迭代；cURL errno 5/6/7 → connect，28 及其他 → sent（不重试）；Guzzle：`ConnectException` 无 errno（StreamHandler 路径，仅建连阶段抛出）→ connect；有 errno（CurlHandler 路径）5/6/7 → connect、28/52/其他 → sent；`RequestException` → sent |
 
 ---
 
