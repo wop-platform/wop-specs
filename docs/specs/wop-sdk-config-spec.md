@@ -491,11 +491,11 @@ finalUrl = trimTrailingSlash(serverRoot) + "/" + trimLeadingSlash(path)
 | 语言 | 仓库 | 客户端 / ConfigLoader | 默认传输适配器（sdk-spec §1.1） | 配置路径覆盖（优先级 1） | 传输显式指定 | 实现状态 |
 |------|------|----------------------|--------------------------------|-------------------------|--------------|----------|
 | Java | wop-java-sdk | `WopClient` / `WopSdkConfigLoader` | jdkhttp / okhttp / unirest（SPI） | JVM `-Dwop.sdk.config.file` | `wop.transport` | 分步 API 〔现状〕；配置层 〔目标〕，见附录 A |
-| Go | wop-go-sdk | `Client` / `ConfigLoader`（惯用命名） | 默认 `http.Client` + `RoundTripper` 桥接 | 环境变量 `WOP_SDK_CONFIG_FILE` | `WOP_TRANSPORT` 或构造注入 | 〔目标〕，见附录 B |
-| TypeScript | wop-typescript-sdk | `WopClient` / `loadConfig` | fetch 原生 + axios peer | 环境变量 `WOP_SDK_CONFIG_FILE` | 模块 import 或 env | 〔目标〕，见附录 C |
-| Python | wop-python-sdk | `WopClient` / `ConfigLoader` | stdlib urllib + httpx/requests peer | 环境变量 `WOP_SDK_CONFIG_FILE` | 构造参数或 env | 〔目标〕，见附录 D |
-| PHP | wop-php-sdk | `WopClient` / `ConfigLoader` | curl + Guzzle peer | `getenv('WOP_SDK_CONFIG_FILE')` | 构造参数 | 〔目标〕，见附录 E |
-| .NET | wop-dotnet-sdk | `WopClient` / `WopConfigLoader` | `HttpClient` + DelegatingHandler | 环境变量 `WOP_SDK_CONFIG_FILE` | 构造注入或配置节 | 〔目标〕，见附录 F |
+| Go | wop-go-sdk | `Client` / `ConfigLoader`（惯用命名） | 默认 `http.Client` + `RoundTripper` 桥接 | 环境变量 `WOP_SDK_CONFIG_FILE` | `WOP_TRANSPORT` 或构造注入 | 〔已交付〕，见附录 B |
+| TypeScript | wop-typescript-sdk | `WopClient` / `loadConfig` | fetch 原生 + axios peer | 环境变量 `WOP_SDK_CONFIG_FILE` | 模块 import 或 env | 〔已交付〕，见附录 C |
+| Python | wop-python-sdk | `WopClient` / `ConfigLoader` | stdlib urllib + httpx/requests peer | 环境变量 `WOP_SDK_CONFIG_FILE` | 构造参数或 env | 〔已交付〕，见附录 D |
+| PHP | wop-php-sdk | `WopClient` / `ConfigLoader` | curl + Guzzle peer | `getenv('WOP_SDK_CONFIG_FILE')` | 构造参数 | 〔已交付〕，见附录 E |
+| .NET | wop-dotnet-sdk | `WopClient` / `WopConfigLoader` | `HttpClient` + DelegatingHandler | 环境变量 `WOP_SDK_CONFIG_FILE` | 构造注入或配置节 | 〔已交付〕，见附录 F |
 
 > 环境变量 `WOP_SDK_CONFIG`（优先级 2）六语言统一：指向配置文件路径。优先级 1 为各语言惯用的**显式覆盖**机制，与 `WOP_SDK_CONFIG` 并存时优先级 1 优先。
 
@@ -713,7 +713,7 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 
 ---
 
-## 附录 B：Go 绑定（〔目标〕）
+## 附录 B：Go 绑定（〔已交付〕）
 
 | 项 | 约定 |
 |----|------|
@@ -723,6 +723,7 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 | 配置路径覆盖 | 环境变量 `WOP_SDK_CONFIG_FILE`（优先级 1）；`WOP_SDK_CONFIG`（优先级 2） |
 | 传输发现 | 默认 `http.DefaultClient` 包装；`WOP_TRANSPORT=http` 显式；商户 `RoundTripper` 注入 |
 | 程序化配置 | `NewFromConfig(cfg)` / Builder 构造（§2.1 K11），校验与 JSON 路径等价 |
+| 请求级 serverRoot 覆盖 | `WithServerRoot(serverRoot string) RequestOption`（`Do` / `Execute` / `BuildRequest` 共用）；非空值经 `config.ValidateServerRoot`（HTTPS 绝对 URL、拒 query/fragment、trim 去尾斜杠）校验后写 `RequestDraft.BaseURL`，`sendWithFailover` 见 `BaseURL` 非空即单投递不进候选循环（§6.2/§7.3/K3，无 K22） |
 | JSON 解析 | 标准库 `encoding/json`（默认行为即 K8「忽略未知字段」；**勿用** `json:"-"` / `DisallowUnknownFields`，二者语义相反）；重复键以 `json.Decoder` + `Token()` 预扫报错（§4.4） |
 | 并发 / 重置 | `sync.Once` 保护 `DefaultClient()`；轮换须先 `config.ClearCache()` 再 `ResetDefault()`——Reset 仅丢弃默认实例与初始化状态，**不在 Reset 内加载**；下次 `DefaultClient()` 懒加载新配置（§5 K26；Once 容器须可替换或 mutex 全路径重置） |
 | 重定向 | `http.Client.CheckRedirect → http.ErrUseLastResponse`（§7.4.1） |
@@ -731,7 +732,7 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 
 ---
 
-## 附录 C：TypeScript 绑定（〔目标〕）
+## 附录 C：TypeScript 绑定（〔已交付〕）
 
 | 项 | 约定 |
 |----|------|
@@ -742,6 +743,7 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 | 传输发现 | 默认 fetch；多适配器时 env `WOP_TRANSPORT=fetch\|axios` 或构造注入 |
 | JSON 解析 | 极简解析器（逐 token：重复键、NaN/Infinity、类型不符即 configuration 错误，§4.4；`JSON.parse` 末值覆盖不可检）+ 手写运行时类型校验（zod 等**禁止**进运行时依赖面） |
 | 程序化配置 | `fromConfig()` / Builder 构造（§2.1 K11） |
+| 请求级 serverRoot 覆盖 | `RequestOptions.serverRoot?: string`；`resolveCandidates(options)` 统一入口：非空白整组替换为 `[validateGatewayUrl(serverRoot)]`，否则沿用全局候选（§6.2/§7.3/K3）；`execute` / `send` / `buildRequest` 共用，配置无 `serverRoot` 时仅凭请求级覆盖亦可发起 |
 | 配置读取 | Node：`fs.readFileSync` 同步读配置（配合 §5 同步 `defaultClient()`） |
 | 并发 / 重置 | 模块级同步缓存（K15）；`resetDefault()` 须清空缓存实例（K26） |
 | 重定向 | fetch：`redirect: 'manual'`；axios：`maxRedirects: 0`（§7.4.1） |
@@ -750,7 +752,7 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 
 ---
 
-## 附录 D：Python 绑定（〔目标〕）
+## 附录 D：Python 绑定（〔已交付〕）
 
 | 项 | 约定 |
 |----|------|
@@ -761,6 +763,7 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 | 传输发现 | 默认 urllib；`WOP_TRANSPORT=urllib\|httpx\|requests` 或构造注入 |
 | JSON 解析 | 标准库 `json`：`loads(..., object_pairs_hook=…)` 重复键报错、`parse_constant` 拒 NaN/Infinity（§4.4） |
 | 程序化配置 | `from_config()` / Builder 构造（§2.1 K11） |
+| 请求级 serverRoot 覆盖 | `execute` 新增仅关键字参数 `server_root=None`；trim 后非空白经 `validate_gateway_url`（加载期同函数）校验后候选 = `[覆盖]` 走既有单候选路径（§6.2/§7.3/K3），`None`/空白沿用全局 |
 | 并发 / 重置 | `threading.Lock` 保护 `default_client()`；轮换须先 `clear_cache()` 再 `reset_default()`——Reset 仅丢弃默认实例与初始化状态，**不在 Reset 内加载**；下次 `default_client()` 懒加载新配置（K26） |
 | 重定向 | urllib：禁用 `HTTPRedirectHandler`；httpx/requests：`allow_redirects=False`（§7.4.1） |
 | 网关响应异常 | `WopGatewayResponseError` |
@@ -768,7 +771,7 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 
 ---
 
-## 附录 E：PHP 绑定（〔目标〕）
+## 附录 E：PHP 绑定（〔已交付〕）
 
 | 项 | 约定 |
 |----|------|
@@ -779,13 +782,14 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 | 传输发现 | 默认 curl；构造注入 Guzzle `Client` |
 | JSON 解析 | 极简解析器（重复键、类型不符即 configuration 错误，§4.4；`json_decode` 末值覆盖不可检）+ 手写校验（禁止 Symfony Serializer 等重量级依赖进 core） |
 | 程序化配置 | `fromConfig()` / Builder 构造（§2.1 K11） |
+| 请求级 serverRoot 覆盖 | `execute` 新增 `array $overrides = []`；仅认 `serverRoot` 键，多余键、非字符串即 configuration 拒绝，`null`/空白沿用全局；非空过 `ConfigValidator::validateGatewayUrl` 后候选 = `[覆盖]` 走既有单候选路径（§6.2/§7.3/K3，显式下发、异常原样上抛无 K22） |
 | 重定向 | curl：`CURLOPT_FOLLOWLOCATION=false`；Guzzle：`allow_redirects=false`（§7.4.1） |
 | 网关响应异常 | `WopGatewayResponseException` |
 | Failover | 候选集在 `WopClient::execute` 内按 §7.3 迭代；cURL errno 5/6/7 → connect，28 及其他 → sent（不重试）；Guzzle：`ConnectException` 无 errno（StreamHandler 路径，仅建连阶段抛出）→ connect；有 errno（CurlHandler 路径）5/6/7 → connect、28/52/其他 → sent；`RequestException` → sent |
 
 ---
 
-## 附录 F：.NET 绑定（〔目标〕）
+## 附录 F：.NET 绑定（〔已交付〕）
 
 | 项 | 约定 |
 |----|------|
@@ -796,6 +800,7 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 | 传输发现 | 默认 `HttpClient`；`WOP_TRANSPORT` 或 DI 注入 |
 | JSON 解析 | `System.Text.Json`：`Utf8JsonReader` 预扫重复键（§4.4）后 `JsonSerializer.Deserialize` + 手写校验 |
 | 程序化配置 | `FromConfig()` / Builder 构造（§2.1 K11） |
+| 请求级 serverRoot 覆盖 | `Execute` 新增 4 个 7 参重载（`byte[]`/`object` × 实例/显式 transport），`serverRoot` 必填（RS0026 禁可选参数）；非空白经 `ValidateGatewayUrl` + `NormalizeGatewayRoot` 后候选整组替换为单候选投递（§6.2/§7.3/K3）；`IWopRetargetableTransport` 收 `WithBaseUrl(root)`，仅 `IWopTransport` 的自定义传输降级单次投递不报错（README 已披露） |
 | 并发 / 重置 | `Lazy<WopClient>` 须支持 Reset 时替换实例（K26）；或 `SemaphoreSlim` 全路径保护 |
 | 重定向 | `HttpClientHandler.AllowAutoRedirect = false`（§7.4.1） |
 | 网关响应异常 | `WopGatewayResponseException` |
