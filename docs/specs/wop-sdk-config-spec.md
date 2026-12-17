@@ -491,11 +491,11 @@ finalUrl = trimTrailingSlash(serverRoot) + "/" + trimLeadingSlash(path)
 | 语言 | 仓库 | 客户端 / ConfigLoader | 默认传输适配器（sdk-spec §1.1） | 配置路径覆盖（优先级 1） | 传输显式指定 | 实现状态 |
 |------|------|----------------------|--------------------------------|-------------------------|--------------|----------|
 | Java | wop-java-sdk | `WopClient` / `WopSdkConfigLoader` | jdkhttp / okhttp / unirest（SPI） | JVM `-Dwop.sdk.config.file` | `wop.transport` | 分步 API 〔现状〕；配置层 〔目标〕，见附录 A |
-| Go | wop-go-sdk | `Client` / `ConfigLoader`（惯用命名） | 默认 `http.Client` + `RoundTripper` 桥接 | 环境变量 `WOP_SDK_CONFIG_FILE` | `WOP_TRANSPORT` 或构造注入 | 〔已交付〕，见附录 B |
-| TypeScript | wop-typescript-sdk | `WopClient` / `loadConfig` | fetch 原生 + axios peer | 环境变量 `WOP_SDK_CONFIG_FILE` | 模块 import 或 env | 〔已交付〕，见附录 C |
-| Python | wop-python-sdk | `WopClient` / `ConfigLoader` | stdlib urllib + httpx/requests peer | 环境变量 `WOP_SDK_CONFIG_FILE` | 构造参数或 env | 〔已交付〕，见附录 D |
-| PHP | wop-php-sdk | `WopClient` / `ConfigLoader` | curl + Guzzle peer | `getenv('WOP_SDK_CONFIG_FILE')` | 构造参数 | 〔已交付〕，见附录 E |
-| .NET | wop-dotnet-sdk | `WopClient` / `WopConfigLoader` | `HttpClient` + DelegatingHandler | 环境变量 `WOP_SDK_CONFIG_FILE` | 构造注入或配置节 | 〔已交付〕，见附录 F |
+| Go | wop-go-sdk | `Client` / `ConfigLoader`（惯用命名） | 默认 `http.Client` + `RoundTripper` 桥接 | 环境变量 `WOP_SDK_CONFIG_FILE` | `WOP_TRANSPORT` 或构造注入 | 〔现状〕，见附录 B |
+| TypeScript | wop-typescript-sdk | `WopClient` / `loadConfig` | fetch 原生 + axios peer | 环境变量 `WOP_SDK_CONFIG_FILE` | 模块 import 或 env | 〔现状〕，见附录 C |
+| Python | wop-python-sdk | `WopClient` / `ConfigLoader` | stdlib urllib + httpx/requests peer | 环境变量 `WOP_SDK_CONFIG_FILE` | 构造参数或 env | 〔现状〕，见附录 D |
+| PHP | wop-php-sdk | `WopClient` / `ConfigLoader` | curl + Guzzle peer | `getenv('WOP_SDK_CONFIG_FILE')` | 构造参数 | 〔现状〕，见附录 E |
+| .NET | wop-dotnet-sdk | `WopClient` / `WopConfigLoader` | `HttpClient` + DelegatingHandler | 环境变量 `WOP_SDK_CONFIG_FILE` | 构造注入或配置节 | 〔现状〕，见附录 F |
 
 > 环境变量 `WOP_SDK_CONFIG`（优先级 2）六语言统一：指向配置文件路径。优先级 1 为各语言惯用的**显式覆盖**机制，与 `WOP_SDK_CONFIG` 并存时优先级 1 优先。
 
@@ -713,7 +713,7 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 
 ---
 
-## 附录 B：Go 绑定（〔已交付〕）
+## 附录 B：Go 绑定
 
 | 项 | 约定 |
 |----|------|
@@ -732,7 +732,7 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 
 ---
 
-## 附录 C：TypeScript 绑定（〔已交付〕）
+## 附录 C：TypeScript 绑定
 
 | 项 | 约定 |
 |----|------|
@@ -752,7 +752,7 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 
 ---
 
-## 附录 D：Python 绑定（〔已交付〕）
+## 附录 D：Python 绑定
 
 | 项 | 约定 |
 |----|------|
@@ -771,7 +771,7 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 
 ---
 
-## 附录 E：PHP 绑定（〔已交付〕）
+## 附录 E：PHP 绑定
 
 | 项 | 约定 |
 |----|------|
@@ -789,7 +789,7 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 
 ---
 
-## 附录 F：.NET 绑定（〔已交付〕）
+## 附录 F：.NET 绑定
 
 | 项 | 约定 |
 |----|------|
