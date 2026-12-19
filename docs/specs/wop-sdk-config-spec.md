@@ -124,7 +124,7 @@ return verifyResponse(response, draft, overrides=ctx.inbound())
 | `fromConfig(config)` / `Builder` + `build()` | 代码显式赋值全部字段（含 `serverRoot`、双钥、`httpClient`） |
 | 可选 `transport` 注入 | 缺省时走 §7.2 传输发现；注入则跳过 SPI/默认发现 |
 
-程序化路径与 JSON 加载路径**校验等价、语义等价**——不得因来源不同而放宽 HTTPS、重复键或密钥格式要求。
+程序化路径与 JSON 加载路径**校验等价、语义等价**——不得因来源不同而放宽 HTTPS、query/fragment、user-info、重复键或密钥格式要求。
 
 ### 2.2 方向性凭证视图（K25，〔通用〕）
 
@@ -217,17 +217,23 @@ JSON 字段名与各语言配置模型均使用 **camelCase**。
 | 重复键 | `配置字段 appKey 重复: ...` |
 | 类型不符 / 数字越界 / NaN / Infinity | `配置字段 expiredSeconds 类型非法: ...` |
 | 缺少必填字段 | `配置文件缺少必填项: appKey` |
-| `serverRoot` 非法 URL | `serverRoot 不是合法 URL: ...` |
-| `serverRoot` scheme 非 HTTPS | `serverRoot 须为 HTTPS 绝对 URL: ...`（K20） |
-| `serverRoot` 含 query / fragment | `serverRoot 不得含 query 或 fragment: ...`（网关根地址须为纯 origin + path） |
-| `backupServerRoots[i]` 含 query / fragment | `backupServerRoots[1] 不得含 query 或 fragment: ...`（**逐项**，索引与 JSON 字段名一致） |
-| `backupServerRoots[i]` 非法 URL | `backupServerRoots[2] 不是合法 URL: ...`（**逐项**校验，含索引） |
-| `backupServerRoots[i]` scheme 非 HTTPS | `backupServerRoots[1] 须为 HTTPS 绝对 URL: ...`（K20，**逐项**） |
+| `serverRoot` 非法 URL | `serverRoot 不是合法 URL: ...`（解析不出非空 host 且原串含 `@` 时不回显地址，仅 `serverRoot 不是合法 URL`） |
+| `serverRoot` scheme 非 HTTPS | `serverRoot 须为 HTTPS 绝对 URL: ...`（K20；回显剥离 user-info 后的地址） |
+| `serverRoot` 含 query / fragment | `serverRoot 不得含 query 或 fragment: ...`（网关根地址须为纯 origin + path；回显剥离 user-info 后的地址） |
+| `backupServerRoots[i]` 含 query / fragment | `backupServerRoots[0] 不得含 query 或 fragment: ...`（**逐项**，索引与 JSON 数组下标一致；回显剥离 user-info 后的地址） |
+| `serverRoot` 含 user-info | `serverRoot 不得含 user-info: <host>`（`<host>` 只含主机名，不含 user-info、scheme、path、端口，如 `https://user:pw@gw.example.com:8443/gateway` → `gw.example.com`；解析不出 host 时为 `serverRoot 不得含 user-info`（不带 host）：只要解析器识别出非空 user-info（能取到 authority 按 authority 判，取不到按原串 authority 段（`//` 之后）的最后一个 `@` 前段非空判）就走这条，优先于「不是合法 URL」；解析器直接判非法的输入不走这条，报 `serverRoot 不是合法 URL`（不带地址）；query/fragment 检查之后；空 user-info `https://@host` 放行，`https://:@host` 拒绝） |
+| `backupServerRoots[i]` 含 user-info | `backupServerRoots[0] 不得含 user-info: <host>`（**逐项**，同 `serverRoot` 口径） |
+| `backupServerRoots[i]` 非法 URL | `backupServerRoots[1] 不是合法 URL: ...`（**逐项**校验，含索引；解析不出非空 host 且原串含 `@` 时不回显地址） |
+| `backupServerRoots[i]` scheme 非 HTTPS | `backupServerRoots[0] 须为 HTTPS 绝对 URL: ...`（K20，**逐项**；回显剥离 user-info 后的地址） |
 | `suite` 无法识别 | `不支持的算法套件: ...` |
 | 密钥格式/长度非法 | `密钥解析失败: ...` |
 | `expiredSeconds` ≤ 0 | `expiredSeconds 须为正整数` |
 | `expiredSeconds` > 86400 | `expiredSeconds 须在 (0, 86400] 秒内`（网关签名窗口上限） |
 | `httpClient.maxRetryCount` < 0 或非整数 | `配置字段 httpClient 类型非法: 超时须为正整数，maxRetryCount 须非负` |
+
+> 网关 URL 校验消息不得回显 user-info：含非空 user-info 的拒绝只报 host（见上两行）；其余回显地址的拒绝（非法 URL / 非 HTTPS / query 或 fragment）回显剥离 user-info 后的地址，如 `https://user:pw@gw.example.com/path?x=1` → `serverRoot 不得含 query 或 fragment: https://gw.example.com/path?x=1`；解析不出非空 host 的地址（解析器抛错、scheme 后没有 `//`、host 为空）：原串含 `@` 时不回显地址、只报类别（如 `https:/user:pw@host`），原串不含 `@` 时照旧回显原地址（任何带地址回显都剥离 user-info；如 `gw.example.com/gateway`、`https:///gateway`、`foo://`）；类别按现有判定顺序（Java 基准）。
+>
+> `backupServerRoots[i]` 的 `i` 是数组下标，从 0 起，首项报 `backupServerRoots[0]`，六个 SDK 一致；同一数组的类型错误也用同一下标。
 
 ---
 
@@ -351,7 +357,7 @@ JSON 字段名与各语言配置模型均使用 **camelCase**。
 
 ### 6.3 resolve 复校验（fail-fast）
 
-合并后必须重新执行 §3.4 等价校验——suite 解析、双钥解析与套件族交叉校验、**请求级** `serverRoot` 的 URL 语法、**HTTPS scheme** 与 **query/fragment 拒绝**（K20，与加载期 `serverRoot` / `backupServerRoots` 逐项规则同口径）、`expiredSeconds` 范围 `(0, 86400]`。失败同步抛 `WopError.configuration`。
+合并后必须重新执行 §3.4 等价校验——suite 解析、双钥解析与套件族交叉校验、**请求级** `serverRoot` 的 URL 语法、**HTTPS scheme**、**query/fragment 拒绝**与 **user-info 拒绝**（K20，与加载期 `serverRoot` / `backupServerRoots` 逐项规则同口径）、`expiredSeconds` 范围 `(0, 86400]`。失败同步抛 `WopError.configuration`。
 
 ### 6.4 性能
 
@@ -482,7 +488,7 @@ finalUrl = trimTrailingSlash(serverRoot) + "/" + trimLeadingSlash(path)
 | 要求 | 说明 |
 |------|------|
 | 密钥不落日志 | `Config` / `RequestOptions` / 内部 `RequestContext` 的 `toString`、异常消息、debug 日志均须打码（K16）；解析/校验错误不得回显明文私钥 |
-| 网关 HTTPS | 加载期：`serverRoot` + `backupServerRoots` **逐项** URL 语法与 HTTPS scheme 校验；resolve 期：请求级 `serverRoot` 同口径（K20）；`http://` 一律拒绝 |
+| 网关 HTTPS | 加载期：`serverRoot` + `backupServerRoots` **逐项** URL 语法与 HTTPS scheme 校验；resolve 期：请求级 `serverRoot` 同口径（K20）；`http://` 一律拒绝；含非空 user-info 拒绝（query/fragment 检查之后；空 user-info `https://@host` 放行，`https://:@host` 拒绝）；网关 URL 校验消息不得回显 user-info（user-info 拒绝只报 host，其余回显剥离 user-info 后的地址，解析不出非空 host 且原串含 `@` 时不回显） |
 | 文件部署 | 正式配置外置（K6），生产建议 restrictive 文件权限；不得提交版本库 |
 | 回调时间窗 | 签名覆盖 `x-wop-timestamp`，**新鲜度校验不在 SDK 职责**（K10），由商户业务层判定 |
 
@@ -709,7 +715,7 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 7. jdkhttp PATCH 拒绝；三适配器均不跟随重定向
 8. K16 toString 打码回归
 9. path 语法 §7.7（含 `//` 拒绝与 URL 拼接）
-10. 重复键（`appKey` / `serverRoot`）配置错误；HTTPS / query·fragment 校验；§2.2 方向性凭证覆盖（出/入向分别断言）
+10. 重复键（`appKey` / `serverRoot`）配置错误；HTTPS / query·fragment / user-info 校验；§2.2 方向性凭证覆盖（出/入向分别断言）
 11. `clearCache()` + `ResetDefault()` 后并发 `DefaultClient()` 加载新配置（K26）
 12. Gherkin ≥10 场景（sdk-spec E3）
 
@@ -725,7 +731,7 @@ Spring Boot：`@Bean WopClient wopClient() { return WopClient.defaultClient(); }
 | 配置路径覆盖 | 环境变量 `WOP_SDK_CONFIG_FILE`（优先级 1）；`WOP_SDK_CONFIG`（优先级 2） |
 | 传输发现 | 默认 `http.DefaultClient` 包装；`WOP_TRANSPORT=http` 显式；商户 `RoundTripper` 注入 |
 | 程序化配置 | `NewFromConfig(cfg)` / Builder 构造（§2.1 K11），校验与 JSON 路径等价 |
-| 请求级 serverRoot 覆盖 | `WithServerRoot(serverRoot string) RequestOption`（`Do` / `Execute` / `BuildRequest` 共用）；非空值经 `config.ValidateServerRoot`（HTTPS 绝对 URL、拒 query/fragment、trim 去尾斜杠）校验后写 `RequestDraft.BaseURL`，`sendWithFailover` 见 `BaseURL` 非空即单投递不进候选循环（§6.2/§7.3/K3，无 K22） |
+| 请求级 serverRoot 覆盖 | `WithServerRoot(serverRoot string) RequestOption`（`Do` / `Execute` / `BuildRequest` 共用）；非空值经 `config.ValidateServerRoot`（HTTPS 绝对 URL、拒 query/fragment 与 user-info、trim 去尾斜杠）校验后写 `RequestDraft.BaseURL`，`sendWithFailover` 见 `BaseURL` 非空即单投递不进候选循环（§6.2/§7.3/K3，无 K22） |
 | JSON 解析 | 标准库 `encoding/json`（默认行为即 K8「忽略未知字段」；**勿用** `json:"-"` / `DisallowUnknownFields`，二者语义相反）；重复键以 `json.Decoder` + `Token()` 预扫报错（§4.4） |
 | 并发 / 重置 | `sync.Once` 保护 `DefaultClient()`；轮换须先 `config.ClearCache()` 再 `ResetDefault()`——Reset 仅丢弃默认实例与初始化状态，**不在 Reset 内加载**；下次 `DefaultClient()` 懒加载新配置（§5 K26；Once 容器须可替换或 mutex 全路径重置） |
 | 重定向 | `http.Client.CheckRedirect → http.ErrUseLastResponse`（§7.4.1） |
