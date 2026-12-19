@@ -92,6 +92,7 @@ RequestOptions（请求级覆盖，商户可见）
   ├─ 可覆盖：appKey / suite / 双钥 / expiredSeconds / serverRoot / connectTimeout / readTimeout
   ├─ 透传标记：requestId（`requestId(String)`，sdk-spec 附录 I；非配置覆盖——无全局 JSON 项，
   │   不入 §6.2 合并语义，仅按附录 I/I2 校验〔trim 前控制字符扫描、trim 后 UTF-8 字节 ≤128〕后随请求上行）
+  ├─ 路由选择：apiEnv / apiVer（可选且互斥，仅本次请求，见 sdk-spec 附录 R）
   └─ 身份标记：subMchId（`subMchId(String)`，sdk-spec 附录 J；非配置覆盖——无全局 JSON 项，
       不入 §6.2 合并语义，仅按附录 J/J2 校验〔可打印 ASCII、trim 后无内部空格且 ≤128〕，
       签名前写入 `x-wop-sub-mch-id` 并自动入签；未设置/空白 → 头缺席）
@@ -325,6 +326,7 @@ JSON 字段名与各语言配置模型均使用 **camelCase**。
 | `httpClient.maxRetryCount` | ✅ | ❌ |
 | `requestId` | ❌ | ✅（透传标记，sdk-spec 附录 I；非配置覆盖，见下注） |
 | `subMchId` | ❌ | ✅（身份标记，sdk-spec 附录 J；非配置覆盖，见下注） |
+| `apiEnv` / `apiVer` | ❌ | ✅（二选一或均省略，按 sdk-spec 附录 R 入签，不参与 §6.2 合并） |
 
 > 注：`requestId` 为请求级**透传标记**而非配置覆盖：无全局 JSON 项、不参与 §6.2 合并，
 > SDK 按附录 I/I2 校验（trim 前控制字符扫描、trim 后 UTF-8 字节 ≤128）后写入
@@ -503,7 +505,7 @@ finalUrl = trimTrailingSlash(serverRoot) + "/" + trimLeadingSlash(path)
 
 ## 11. 验收标准（每仓通用，配置层增量）
 
-在 [wop-sdk-spec.md](./wop-sdk-spec.md) §5 A1–A11 基础上，配置层合入须额外满足：
+在 [wop-sdk-spec.md](./wop-sdk-spec.md) §5 A1–A12 基础上，配置层合入须额外满足：
 
 | # | 验收项 | 判定 |
 |---|--------|------|
