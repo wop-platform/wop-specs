@@ -326,7 +326,7 @@ JSON 字段名与各语言配置模型均使用 **camelCase**。
 | `httpClient.maxRetryCount` | ✅ | ❌ |
 | `requestId` | ❌ | ✅（透传标记，sdk-spec 附录 I；非配置覆盖，见下注） |
 | `subMchId` | ❌ | ✅（身份标记，sdk-spec 附录 J；非配置覆盖，见下注） |
-| `apiEnv` / `apiVer` | ❌ | ✅（二选一或均省略，按 sdk-spec 附录 R 入签，不参与 §6.2 合并） |
+| `apiEnv` / `apiVer` | ❌ | ✅（二选一或均省略，按 sdk-spec 附录 R 在签名完成后追加，不参与签名，不参与 §6.2 合并） |
 
 > 注：`requestId` 为请求级**透传标记**而非配置覆盖：无全局 JSON 项、不参与 §6.2 合并，
 > SDK 按附录 I/I2 校验（trim 前控制字符扫描、trim 后 UTF-8 字节 ≤128）后写入
