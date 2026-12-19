@@ -217,21 +217,23 @@ JSON 字段名与各语言配置模型均使用 **camelCase**。
 | 重复键 | `配置字段 appKey 重复: ...` |
 | 类型不符 / 数字越界 / NaN / Infinity | `配置字段 expiredSeconds 类型非法: ...` |
 | 缺少必填字段 | `配置文件缺少必填项: appKey` |
-| `serverRoot` 非法 URL | `serverRoot 不是合法 URL: ...`（无法解析时不回显地址，仅 `serverRoot 不是合法 URL`） |
+| `serverRoot` 非法 URL | `serverRoot 不是合法 URL: ...`（解析不出非空 host 且原串含 `@` 时不回显地址，仅 `serverRoot 不是合法 URL`） |
 | `serverRoot` scheme 非 HTTPS | `serverRoot 须为 HTTPS 绝对 URL: ...`（K20；回显剥离 user-info 后的地址） |
 | `serverRoot` 含 query / fragment | `serverRoot 不得含 query 或 fragment: ...`（网关根地址须为纯 origin + path；回显剥离 user-info 后的地址） |
-| `backupServerRoots[i]` 含 query / fragment | `backupServerRoots[1] 不得含 query 或 fragment: ...`（**逐项**，索引与 JSON 字段名一致；回显剥离 user-info 后的地址） |
-| `serverRoot` 含 user-info | `serverRoot 不得含 user-info: <host>`（`<host>` 只含主机名，不含 user-info、scheme、path、端口，如 `https://user:pw@gw.example.com:8443/gateway` → `gw.example.com`；解析不出 host 时为 `serverRoot 不得含 user-info`；query/fragment 检查之后；空 user-info `https://@host` 放行，`https://:@host` 拒绝） |
-| `backupServerRoots[i]` 含 user-info | `backupServerRoots[1] 不得含 user-info: <host>`（**逐项**，同 `serverRoot` 口径） |
-| `backupServerRoots[i]` 非法 URL | `backupServerRoots[2] 不是合法 URL: ...`（**逐项**校验，含索引；无法解析时不回显地址） |
-| `backupServerRoots[i]` scheme 非 HTTPS | `backupServerRoots[1] 须为 HTTPS 绝对 URL: ...`（K20，**逐项**；回显剥离 user-info 后的地址） |
+| `backupServerRoots[i]` 含 query / fragment | `backupServerRoots[0] 不得含 query 或 fragment: ...`（**逐项**，索引与 JSON 数组下标一致；回显剥离 user-info 后的地址） |
+| `serverRoot` 含 user-info | `serverRoot 不得含 user-info: <host>`（`<host>` 只含主机名，不含 user-info、scheme、path、端口，如 `https://user:pw@gw.example.com:8443/gateway` → `gw.example.com`；解析不出 host 时为 `serverRoot 不得含 user-info`（不带 host）：只要解析器识别出非空 user-info（能取到 authority 按 authority 判，取不到按原串 authority 段（`//` 之后）的最后一个 `@` 前段非空判）就走这条，优先于「不是合法 URL」；解析器直接判非法的输入不走这条，报 `serverRoot 不是合法 URL`（不带地址）；query/fragment 检查之后；空 user-info `https://@host` 放行，`https://:@host` 拒绝） |
+| `backupServerRoots[i]` 含 user-info | `backupServerRoots[0] 不得含 user-info: <host>`（**逐项**，同 `serverRoot` 口径） |
+| `backupServerRoots[i]` 非法 URL | `backupServerRoots[1] 不是合法 URL: ...`（**逐项**校验，含索引；解析不出非空 host 且原串含 `@` 时不回显地址） |
+| `backupServerRoots[i]` scheme 非 HTTPS | `backupServerRoots[0] 须为 HTTPS 绝对 URL: ...`（K20，**逐项**；回显剥离 user-info 后的地址） |
 | `suite` 无法识别 | `不支持的算法套件: ...` |
 | 密钥格式/长度非法 | `密钥解析失败: ...` |
 | `expiredSeconds` ≤ 0 | `expiredSeconds 须为正整数` |
 | `expiredSeconds` > 86400 | `expiredSeconds 须在 (0, 86400] 秒内`（网关签名窗口上限） |
 | `httpClient.maxRetryCount` < 0 或非整数 | `配置字段 httpClient 类型非法: 超时须为正整数，maxRetryCount 须非负` |
 
-> 网关 URL 校验消息不得回显 user-info：含非空 user-info 的拒绝只报 host（见上两行）；其余回显地址的拒绝（非法 URL / 非 HTTPS / query 或 fragment）回显剥离 user-info 后的地址，如 `https://user:pw@gw.example.com/path?x=1` → `serverRoot 不得含 query 或 fragment: https://gw.example.com/path?x=1`；地址无法解析（解析器抛错或解析不出 authority）时不回显地址，只报 `<field> 不是合法 URL`。
+> 网关 URL 校验消息不得回显 user-info：含非空 user-info 的拒绝只报 host（见上两行）；其余回显地址的拒绝（非法 URL / 非 HTTPS / query 或 fragment）回显剥离 user-info 后的地址，如 `https://user:pw@gw.example.com/path?x=1` → `serverRoot 不得含 query 或 fragment: https://gw.example.com/path?x=1`；解析不出非空 host 的地址（解析器抛错、scheme 后没有 `//`、host 为空）：原串含 `@` 时不回显地址、只报类别（如 `https:/user:pw@host`），原串不含 `@` 时照旧回显原地址（任何带地址回显都剥离 user-info；如 `gw.example.com/gateway`、`https:///gateway`、`foo://`）；类别按现有判定顺序（Java 基准）。
+>
+> `backupServerRoots[i]` 的 `i` 是数组下标，从 0 起，首项报 `backupServerRoots[0]`，六个 SDK 一致；同一数组的类型错误也用同一下标。
 
 ---
 
@@ -486,7 +488,7 @@ finalUrl = trimTrailingSlash(serverRoot) + "/" + trimLeadingSlash(path)
 | 要求 | 说明 |
 |------|------|
 | 密钥不落日志 | `Config` / `RequestOptions` / 内部 `RequestContext` 的 `toString`、异常消息、debug 日志均须打码（K16）；解析/校验错误不得回显明文私钥 |
-| 网关 HTTPS | 加载期：`serverRoot` + `backupServerRoots` **逐项** URL 语法与 HTTPS scheme 校验；resolve 期：请求级 `serverRoot` 同口径（K20）；`http://` 一律拒绝；含非空 user-info 拒绝（query/fragment 检查之后；空 user-info `https://@host` 放行，`https://:@host` 拒绝）；网关 URL 校验消息不得回显 user-info（user-info 拒绝只报 host，其余回显剥离 user-info 后的地址，无法解析时不回显） |
+| 网关 HTTPS | 加载期：`serverRoot` + `backupServerRoots` **逐项** URL 语法与 HTTPS scheme 校验；resolve 期：请求级 `serverRoot` 同口径（K20）；`http://` 一律拒绝；含非空 user-info 拒绝（query/fragment 检查之后；空 user-info `https://@host` 放行，`https://:@host` 拒绝）；网关 URL 校验消息不得回显 user-info（user-info 拒绝只报 host，其余回显剥离 user-info 后的地址，解析不出非空 host 且原串含 `@` 时不回显） |
 | 文件部署 | 正式配置外置（K6），生产建议 restrictive 文件权限；不得提交版本库 |
 | 回调时间窗 | 签名覆盖 `x-wop-timestamp`，**新鲜度校验不在 SDK 职责**（K10），由商户业务层判定 |
 
