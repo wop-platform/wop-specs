@@ -221,8 +221,8 @@ JSON 字段名与各语言配置模型均使用 **camelCase**。
 | `serverRoot` scheme 非 HTTPS | `serverRoot 须为 HTTPS 绝对 URL: ...`（K20） |
 | `serverRoot` 含 query / fragment | `serverRoot 不得含 query 或 fragment: ...`（网关根地址须为纯 origin + path） |
 | `backupServerRoots[i]` 含 query / fragment | `backupServerRoots[1] 不得含 query 或 fragment: ...`（**逐项**，索引与 JSON 字段名一致） |
-| `serverRoot` 含 user-info | `serverRoot 不得含 user-info: ...`（query/fragment 检查之后；空 user-info `https://@host` 放行，`https://:@host` 拒绝） |
-| `backupServerRoots[i]` 含 user-info | `backupServerRoots[1] 不得含 user-info: ...`（**逐项**，同 `serverRoot` 口径） |
+| `serverRoot` 含 user-info | `serverRoot 不得含 user-info: <host>`（`<host>` 只含主机名，不含 user-info、scheme、path、端口，如 `https://user:pw@gw.example.com:8443/gateway` → `gw.example.com`；解析不出 host 时为 `serverRoot 不得含 user-info`；query/fragment 检查之后；空 user-info `https://@host` 放行，`https://:@host` 拒绝） |
+| `backupServerRoots[i]` 含 user-info | `backupServerRoots[1] 不得含 user-info: <host>`（**逐项**，同 `serverRoot` 口径） |
 | `backupServerRoots[i]` 非法 URL | `backupServerRoots[2] 不是合法 URL: ...`（**逐项**校验，含索引） |
 | `backupServerRoots[i]` scheme 非 HTTPS | `backupServerRoots[1] 须为 HTTPS 绝对 URL: ...`（K20，**逐项**） |
 | `suite` 无法识别 | `不支持的算法套件: ...` |
@@ -484,7 +484,7 @@ finalUrl = trimTrailingSlash(serverRoot) + "/" + trimLeadingSlash(path)
 | 要求 | 说明 |
 |------|------|
 | 密钥不落日志 | `Config` / `RequestOptions` / 内部 `RequestContext` 的 `toString`、异常消息、debug 日志均须打码（K16）；解析/校验错误不得回显明文私钥 |
-| 网关 HTTPS | 加载期：`serverRoot` + `backupServerRoots` **逐项** URL 语法与 HTTPS scheme 校验；resolve 期：请求级 `serverRoot` 同口径（K20）；`http://` 一律拒绝；含非空 user-info 拒绝（query/fragment 检查之后；空 user-info `https://@host` 放行，`https://:@host` 拒绝） |
+| 网关 HTTPS | 加载期：`serverRoot` + `backupServerRoots` **逐项** URL 语法与 HTTPS scheme 校验；resolve 期：请求级 `serverRoot` 同口径（K20）；`http://` 一律拒绝；含非空 user-info 拒绝（query/fragment 检查之后；空 user-info `https://@host` 放行，`https://:@host` 拒绝；拒绝消息只报 host，不回显含凭据的原地址） |
 | 文件部署 | 正式配置外置（K6），生产建议 restrictive 文件权限；不得提交版本库 |
 | 回调时间窗 | 签名覆盖 `x-wop-timestamp`，**新鲜度校验不在 SDK 职责**（K10），由商户业务层判定 |
 
