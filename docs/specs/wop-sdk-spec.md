@@ -53,7 +53,7 @@
 | F11 | 子商户身份头 | `x-wop-sub-mch-id`（ISV）：请求级 `subMchId`（= 子商户 `plf_co_id`）在签名前写入并自动入签；未设置头缺席、签名字节零回归（AC-20）；值校验见附录 J | 附录 J、ISV D-13 |
 | F12 | 请求体输入归一 | body 三态 none/raw/value：`null`/省略/空字节/空串按无 body（D2）；字节与字符串直传，字符串按 UTF-8 原文、不引号包裹；其余对象用本语言标准 JSON 编码为 wire body，编码失败为本地错误 | 附录 O（O1–O5） |
 | F13 | 请求体编码保真 | value body 按类型保真：十进制输出原 digits 无指数（JSON number）；二进制浮点保持标准库最短往返表示；日期时间输出 `yyyy-MM-dd HH:mm:ss`（亚秒非零追加 `.SSS`，更细部分截断，+08:00 墙钟）；纯日期输出 `yyyy-MM-dd`；`NaN`/`±Inf` 与无法编码的类型构造期抛配置类错误 | 附录 O（O6） |
-| F14 | 指定 API 环境或版本 | 单次请求可选 `apiEnv` 或 `apiVer`，对应请求头在签名前写入。两者互斥，省略时沿用原路由 | 附录 R |
+| F14 | 指定 API 环境或版本 | 单次请求可选 `apiEnv` 或 `apiVer`，对应请求头在签名完成后追加，不参与签名。两者互斥，省略时沿用原路由 | 附录 R |
 
 ## 2. 概念 API（各语言惯用映射）
 
@@ -72,8 +72,8 @@ WopClient / WopConfig
 
 ### 2.1 出向必传 header 契约（必传集合与入签义务，2026-08-31 增补）
 
-`buildRequest` 产出的 `RequestDraft.headers` 必须包含下表集合，且**全部参与签名**
-（canonicalRequest 的 signedHeaders 集合；I1「digest 必入签」为本表子集不变式，此处钉死全集）。
+`buildRequest` 按下表的发送条件构建 `RequestDraft.headers`。只有满足条件且「参与签名」为 ✅ 的头进入 `signedHeaders`。
+标记为 ❌ 的路由头在签名完成后追加，不进入 `canonicalRequest`。
 缺失任一必传项视为非法输入，构造即拒（`configuration` 类，见 §2.2），禁止静默补默认值：
 
 | header | 必传条件 | 参与签名 | 值来源 |
@@ -84,14 +84,13 @@ WopClient / WopConfig
 | `x-wop-nonce` | 恒必传 | ✅ | CSPRNG（F9） |
 | `x-wop-timestamp` | 恒必传 | ✅ | 毫秒时间戳（F9） |
 | `x-wop-sub-mch-id` | 仅当商户设置请求级 `subMchId`（附录 J）；未设置必须缺席 | ✅ | `subMchId` 的 trim 后值（= 子商户 `plf_co_id`），构造即校验（J2） |
-| `x-wop-api-env` | 仅设置 `apiEnv` 时发送，与 `x-wop-api-ver` 互斥 | ✅ | `prod`、`gray`、`draft`（附录 R） |
-| `x-wop-api-ver` | 仅设置 `apiVer` 时发送，与 `x-wop-api-env` 互斥 | ✅ | API 版本号的十进制文本，如 `8`（附录 R） |
+| `x-wop-api-env` | 仅设置 `apiEnv` 时发送，与 `x-wop-api-ver` 互斥 | ❌ | `prod`、`gray`、`draft`（附录 R） |
+| `x-wop-api-ver` | 仅设置 `apiVer` 时发送，与 `x-wop-api-env` 互斥 | ❌ | API 版本号的十进制文本，如 `8`（附录 R） |
 
 - `x-wop-sign`（securityReq 声明与签名的载体）不参与自身签名。
 - SM2-SM3 下 ZA 的 userId 取**出向请求实际携带的 `x-wop-appkey` 值**（= `config.appKey`
   的同一序列化结果），闭环 D14：签名身份与请求身份恒同源，禁止读库默认值。
-- **唯一可选透传头（附录 I，2026-09-23 增补）**：`x-wop-request-id` 恒不入签——本表即签名白名单
-  冻结全集，不因透传头扩容；缺省 UUID 自生成、出向日志必打，契约详见附录 I。
+- **请求标识透传头（附录 I，2026-09-23 增补）**：`x-wop-request-id` 恒不入签。缺省 UUID 自生成，出向日志必打，契约详见附录 I。
 - **条件身份头（附录 J，2026-10-28 增补；2026-11-19 对齐网关口径）**：`x-wop-sub-mch-id` 由 SDK 在签名计算
   **之前**写入头集合并自动入签；未设置（或 trim 后为空）时头缺席，出向字节与旧版
   逐字节一致（AC-20）。网关侧仅对 ISV 应用（`app_type=20`）消费该头；普通应用（`app_type=10`）携带时按未携带忽略。
@@ -154,7 +153,7 @@ WopClient / WopConfig
 | A9 | 子商户身份头 | 附录 J 全项：带 `subMchId` 时 `x-wop-sub-mch-id` 入 signedHeaders 且签名可验证；不设置（或空白）时出向头集合与 `x-wop-sign` 与旧版逐字节一致（AC-20）；控制字符/非 ASCII/内部空白/超长（trim 后 > 128）构造即拒 `configuration` |
 | A10 | 请求体输入契约 | 附录 O（O1–O5）全项：三态归一正确（none 时 digest 头缺席；字符串不引号包裹；value 经本语言标准 JSON 编码）；既有字节与字符串调用方线上字节与签名不变；value 的 digest 与 L2 覆盖编码后字节；编码失败在签名与网络 IO 之前抛该语言配置类错误（§2.2 `configuration`）；L2 与 none 组合构造即拒 `configuration` |
 | A11 | 请求体编码保真 | 附录 O6 全项与验收向量 V1–V14：十进制输出原 digits 无指数；二进制浮点保持最短往返表示；日期时间与纯日期按 O6.4 输出；`NaN`/`±Inf` 与无法编码的类型在签名与网络 IO 之前抛 `configuration`；value 内的 `null`、空对象、空数组保持原样（顶层 `null` body 按 O1 归类 none）；各语言覆盖类型按 O6.7 |
-| A12 | API 环境与版本 | 按附录 R3 覆盖三种环境、指定版本、缺省兼容、互斥与非法值校验，验证所选头入签 |
+| A12 | API 环境与版本 | 按附录 R3 覆盖三种环境、指定版本、缺省兼容、互斥与非法值校验，验证所选头在线上发送且不参与签名 |
 
 ## 6. 决策记录
 
@@ -366,7 +365,7 @@ canonicalRequest := authString "\n" httpRequestMethod "\n" canonicalURI
 
 ### I1. 头语义与签名义务（不变更 §2.1 冻结清单）
 
-- `x-wop-request-id` 为**唯一出向可选透传头**：商户按请求级选项（概念名 `requestId`，各语言惯用映射承接）提供，SDK 将其 trim 后值写入 `RequestDraft.headers`。
+- `x-wop-request-id` 为**出向请求标识透传头**：商户按请求级选项（概念名 `requestId`，各语言惯用映射承接）提供，SDK 将其 trim 后值写入 `RequestDraft.headers`。
 - **恒不入 signedHeaders**：网关按 §2.1 冻结清单 + 附录 G 重算 canonical 验签，签名集合多一头即签名不匹配；实现必须在签名计算完成**之后**写入该头（工序性防误入签），禁止以任何配置项扩容签名白名单。验收锚：带/不带透传头的 `x-wop-sign` 字节同值（A8）。
 - 网关侧仅作日志关联消费（AccessLog），协议行为零依赖：头缺席/重复不构成协议错误，入向（响应/回调校验）不存在对应头。
 
@@ -587,12 +586,13 @@ Java、Go、Python、PHP、.NET 和 TypeScript SDK 在单次请求中提供以�
 
 ### R2. 请求构建
 
-- 在计算签名之前写入所选头，按 §2.1 和附录 G 纳入 `signedHeaders`。只使用现有请求签名，无需生成额外的测试标识或测试凭证。应用鉴权和 API 授权沿用现有规则。
+- SDK 在签名前校验选项，在生成 `x-wop-sign` 后追加所选路由头。`x-wop-api-env` 和 `x-wop-api-ver` 均不参与签名，不得出现在 `signedHeaders`、`canonicalHeaders` 或 `canonicalRequest` 中。
+- 已获对应 API 授权的商户可自行指定 `prod`、`gray`、`draft` 或具体版本号，无需平台测试标识、专用凭证或专用路径。网关仍须执行原有应用鉴权、请求验签和 API 授权校验。路由头仅用于选择目标，不能作为授权依据。
 - 保持 API 路径和请求体不变。`apiEnv` 不切换 `serverRoot`。SDK 一次调用只构建一个逻辑请求，不枚举环境下的版本。网关故障重试时保留原选择，不移除路由头重试。
 - 两项均只影响本次出向请求，不写入客户端默认配置，不参与响应或回调验签。浏览器跨域调用需在 CORS 允许列表中包含实际使用的头。
 
 ### R3. 六语言验收
 
-1. 逐行验证 R1，覆盖请求构建和 HTTP 发送。对每个有效选择，检查线上头值、另一头缺席、所选头在签名列表中且签名可验证。覆盖版本号两个边界。
-2. 固定时间、随机数及其余输入，两项都省略时，出向头、请求体和签名字节与旧版一致。使用同一客户端先指定环境再省略，两次请求互不影响。
+1. 逐行验证 R1，覆盖请求构建和 HTTP 发送。对每个有效选择，检查线上头值、另一头缺席、两个路由头均不在签名列表中且原请求签名可验证。覆盖版本号两个边界。
+2. 固定时间、随机数及其余输入，逐一比较指定环境、指定版本和均省略三种请求。除路由头外，签名输入和请求体必须一致。对确定性签名还须断言 `x-wop-sign` 逐字节一致。两项均省略时保持旧版行为。使用同一客户端先指定环境再省略，两次请求互不影响。
 3. 双传（包括 `prod` 与版本号同时出现）、环境值 `GRAY`、`test`、空串、版本号 `0`、`-1`、`1.5`、`2147483648` 或 `v8` 应由类型系统或构造期校验拒绝，不发送请求。
