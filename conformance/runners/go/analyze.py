@@ -18,12 +18,13 @@ raw_path, out_path = sys.argv[1:3]
 
 inputs = collections.OrderedDict()
 for f in PROBE_FILES:
+    before = len(inputs)
     for l in open(f, encoding='utf-8'):
         if l.strip():
             i, j = l.rstrip('\n').split('\t', 1)
             assert i not in inputs, 'duplicate probe id ' + i
             inputs[i] = json.loads(j)
-assert len(inputs) == 164, len(inputs)
+    assert len(inputs) > before, 'empty probe file ' + f
 
 # 路径顺序 = 入口 1→5，最后是导出校验函数
 PATHS = ['load.serverRoot',

@@ -21,8 +21,10 @@ HEADER = ("编号", "入口", "状态", "消息全文", "归一化地址", "投�
 # ---------- 读表 ----------
 
 def load_tsv(path):
-    """返回 {key: (状态, 消息, 地址, 投递)}，key=(编号, 入口)。容忍首行表头。"""
-    table = {}
+    """返回 ({key: (状态, 消息, 地址, 投递)}, 坏行 [(行号, 内容)])，key=(编号, 入口)。容忍首行表头。
+
+    列数不是 6 的行不抛异常，交调用方报出来判红。"""
+    table, bad = {}, []
     with open(path, encoding="utf-8") as f:
         for n, line in enumerate(f, 1):
             line = line.rstrip("\n")
@@ -32,9 +34,10 @@ def load_tsv(path):
             if n == 1 and tuple(cells) == HEADER:
                 continue
             if len(cells) != 6:
-                raise ValueError(f"{path}:{n}: 期望 6 列，实际 {len(cells)}")
+                bad.append((n, line))
+                continue
             table[(cells[0], cells[1])] = tuple(cells[2:])
-    return table
+    return table, bad
 
 
 # ---------- 探针 ----------
@@ -95,8 +98,23 @@ def cred_tokens(userinfo):
                 tokens.add(x)
     if ":" in userinfo:
         tokens.update(x for x in (userinfo, unquote(userinfo)) if len(x) >= 3)
-    return tokens
+    return expand_escapes(tokens)
 
+def expand_escapes(tokens):
+    """凭据片段里的 TAB / LF / CR / 反斜杠，在表里有三种写法：原样、JSON 转义（\\t）、反斜杠转义（\\\\t），都查。
+
+    `u\\tp` 原样写出时 TSV 行会被切成 7 列，是坏行（金标比对报红）；泄漏扫描照样要能命中它。"""
+    out = set()
+    for t in tokens:
+        out.add(t)
+        if not any(c in t for c in "\t\n\r\\"):
+            continue
+        for conv in (json.dumps, lambda s: s.replace("\\", "\\\\").replace("\t", "\\t").replace("\n", "\\n").replace("\r", "\\r")):
+            for x in (t, conv(t)):
+                x = x.replace("\t", "").replace("\n", "").replace("\r", "")
+                if len(x) >= 3:
+                    out.add(x)
+    return out
 
 FIX = re.compile(r"userinfo|user[ -]?info|user信息|用户信息|用户名|credential|凭据", re.I)
 
@@ -104,13 +122,16 @@ FIX = re.compile(r"userinfo|user[ -]?info|user信息|用户信息|用户名|cred
 # ---------- 金标比对 ----------
 
 def compare_lang(golden_dir, actual_dir, lang):
+    """返回 (状态, 差异列表, 实际行数)。坏行按 (行号, 内容) 记进差异列表，列名「坏行」。"""
     g_path, a_path = (os.path.join(golden_dir, f"{lang}.tsv"), os.path.join(actual_dir, f"{lang}.tsv"))
     if not os.path.isfile(a_path):
         return "no-actual", [], 0
+    a, a_bad = load_tsv(a_path)
+    diffs = [((f"行 {n}", ""), "坏行", "", content) for n, content in a_bad]
     if not os.path.isfile(g_path):
-        return "no-golden", [], len(load_tsv(a_path))
-    g, a = load_tsv(g_path), load_tsv(a_path)
-    diffs = []
+        return ("red" if diffs else "no-golden"), diffs, len(a)
+    g, g_bad = load_tsv(g_path)
+    diffs += [(("", f"行 {n}"), "坏行", content, "") for n, content in g_bad]
     for key in sorted(set(g) | set(a)):
         if key not in a:
             diffs.append((key, "缺行", g[key][0], ""))
@@ -131,19 +152,21 @@ def leak_scan(actual_dir, lang, probes):
     if not os.path.isfile(path):
         return None
     hits = []
-    for (pid, entry), cells in load_tsv(path).items():
+    table, bad = load_tsv(path)
+    # 坏行（列数不对，通常是凭据里的 TAB 把行切碎了）整行也扫：编号取第一列，入口空
+    rows = [((pid, entry), col, cell) for (pid, entry), cells in table.items() for col, cell in zip(COLS[:3], cells[:3])]
+    rows += [((line.split("\t", 1)[0], "行 " + str(n)), "坏行", line) for n, line in bad]
+    for (pid, entry), col, cell in rows:
         raw = probes.get(pid)
         if raw is None or "@" not in raw:
             continue
         ui = userinfo_of(raw)
         if not ui:
             continue
-        tokens = cred_tokens(ui)
-        for col, cell in zip(COLS[:3], cells[:3]):
-            masked = FIX.sub("", cell)
-            for t in sorted(tokens):
-                if t in masked:
-                    hits.append((pid, entry, t, col, cell))
+        masked = FIX.sub("", cell)
+        for t in sorted(cred_tokens(ui)):
+            if t in masked:
+                hits.append((pid, entry, t, col, masked))
     return hits
 
 
@@ -202,7 +225,7 @@ def load_all(dir_):
     for lang in LANGS:
         p = os.path.join(dir_, f"{lang}.tsv")
         if os.path.isfile(p):
-            tables[lang] = load_tsv(p)
+            tables[lang] = load_tsv(p)[0]
     return tables
 
 
@@ -218,6 +241,8 @@ def main(argv=None):
     ap.add_argument("--actual", required=True)
     ap.add_argument("--require-golden", action="store_true", help="某语言金标缺失时判红")
     ap.add_argument("--require-actual", action="store_true", help="某语言实际表缺失时判红（run 不传）")
+    ap.add_argument("--runner-failed", action="append", default=[], metavar="LANG STAGE",
+                    help="run 传入：某仓 prepare 或 run 失败（如 \"java prepare\"），结论里如实列出并判红")
     args = ap.parse_args(argv)
 
     probes = load_probes()
@@ -233,6 +258,14 @@ def main(argv=None):
     emit(f"- 金标：`{args.golden}`")
     emit(f"- 实际：`{args.actual}`")
     emit()
+    runner_red = False
+    if args.runner_failed:
+        emit("## runner 失败")
+        emit()
+        for f in args.runner_failed:
+            emit(f"- {f} 失败（日志见 `<out>/<lang>.log`）")
+        runner_red = True
+        emit()
     emit("## 金标比对")
     emit()
     red = False
@@ -240,7 +273,8 @@ def main(argv=None):
     for lang in LANGS:
         state, diffs, n = compare_lang(args.golden, args.actual, lang)
         if state == "no-actual":
-            emit(f"- {lang}：无实际表（未跑）")
+            failed = next((f.split(" ", 1)[1] for f in args.runner_failed if f.split(" ", 1)[0] == lang), None)
+            emit(f"- {lang}：无实际表（{failed + ' 失败' if failed else '未跑'}）")
             if args.require_actual:
                 red = True
             continue
@@ -305,12 +339,12 @@ def main(argv=None):
             emit("| " + " | ".join(row) + " |")
         emit()
 
-    verdict = "红" if (red or leak_red) else "绿"
-    emit(f"## 结论：{verdict}" + ("（比对红）" if red else "") + ("（泄漏红）" if leak_red else ""))
+    verdict = "红" if (red or leak_red or runner_red) else "绿"
+    emit(f"## 结论：{verdict}" + ("（runner 失败）" if runner_red else "") + ("（比对红）" if red else "") + ("（泄漏红）" if leak_red else ""))
     os.makedirs(args.actual, exist_ok=True)
     with open(os.path.join(args.actual, "report.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(out) + "\n")
-    return 1 if (red or leak_red) else 0
+    return 1 if (red or leak_red or runner_red) else 0
 
 
 if __name__ == "__main__":

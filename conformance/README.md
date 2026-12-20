@@ -35,6 +35,7 @@ conformance/run --out /tmp/cf --jobs 1
 ```
 
 - 主 clone 目录取环境变量 `CONFORMANCE_SDK_CLONES_DIR`，默认本仓所在目录的上一级，下加仓库名（`wop-typescript-sdk`、`wop-python-sdk`、`wop-go-sdk`、`wop-java-sdk`、`wop-dotnet-sdk`、`wop-php-sdk`）。
+- ref 模式的临时 worktree 在 `$TMPDIR/conformance-<lang>-<ref>`；`run` 被强杀没走到清理时，下次同一 ref 再跑会先 `worktree remove --force` + `prune` 再 `add`，不会卡在 already registered。
 - `--sdk <lang>=<path>` 还是 `=<ref>`：目录存在就当检出用，否则当 ref。
 - `runners/<lang>/run.sh` 不存在直接报错退出（退出码 2），不静默跳过。
 - 每个 SDK 依次 `runners/<lang>/prepare.sh <tree>`、`runners/<lang>/run.sh <tree> <out_dir>`，各自输出落 `<out>/<lang>.log`；run.sh 退出 0 但没产出 `<out>/<lang>.tsv` 也算失败。
@@ -43,6 +44,19 @@ conformance/run --out /tmp/cf --jobs 1
 ### 并发上限与耗时
 
 `--jobs N`（默认 2）是信号量，同时最多 N 个 SDK 在 prepare/run。各仓 prepare/run 的实际耗时见 `golden/SOURCES.md`；Python 的 venv 建立在 `$TMPDIR/wop-conformance-python-venv`、Go harness 在 `$TMPDIR/wop-conformance-go`、Java 探针类在 `$TMPDIR/wop-conformance-java`、.NET 探针在 `$TMPDIR/wop-conformance-dotnet`，都在被测树之外。
+
+#### 工具链与联网
+
+runner 里工具的默认路径和覆盖它的环境变量（以各脚本头部注释为准）：
+
+| lang | 默认 | 覆盖 |
+|---|---|---|
+| java | `/opt/homebrew/opt/openjdk@21/…`（JDK）、`/opt/homebrew/bin/mvn`、`~/.m2/…/bcprov-jdk18on-1.85.jar` | `JAVA_HOME`（runner 跟它走，javac 和 java 都用它）、`MVN`、`BCP_JAR` |
+| dotnet | `$HOME/.dotnet/dotnet` | `DOTNET` |
+| php | `~/bin/composer.phar`、PATH 上的 `php` | `COMPOSER`、`PHP` |
+| ts / python / go | PATH 上的 `pnpm`、`uv`、`python3.14`、`go` | 无，改 PATH |
+
+联网：ts、python、dotnet、php 的 prepare 要联网——ts 跑 `node tests/fetch-pinned.mjs`（取夹具）和 `pnpm install`，python 跑 `uv pip install`，dotnet 跑 `dotnet restore` 并按钉版（Ref + sha256）从 wop-specs 的 `crypto/crypto-vectors.json` 拉夹具，php 跑 `composer install` 和 `tests/specs_fetch.php`（同样从 wop-specs 拉夹具）。java 的 mvn 用 `-o` 离线，go 只用本机模块缓存（`GOFLAGS=-mod=readonly`）。
 
 ### 输出
 
@@ -54,19 +68,21 @@ conformance/run --out /tmp/cf --jobs 1
 
 `compare.py --golden <dir> --actual <dir> [--require-golden] [--require-actual]`，报告同时打印并写 `<actual>/report.md`。
 
-1. **金标比对**：读两边 `<lang>.tsv`（容忍首行表头），按（编号, 入口）逐行比状态、消息全文、归一化地址、投递次数四列。任一不同就红，逐条列 lang、编号、入口、列名、金标值、实际值；缺行、多行也算不同。
-   - 某语言**实际表缺失**：报「无实际表（未跑）」，不判红——可能只指定了 `--sdk ts=…`。泄漏扫描和跨仓表只覆盖实际跑了的仓。要把它判红加 `--require-actual`。
+1. **金标比对**：读两边 `<lang>.tsv`（容忍首行表头），按（编号, 入口）逐行比状态、消息全文、归一化地址、投递次数四列。任一不同就红，逐条列 lang、编号、入口、列名、金标值、实际值；缺行、多行也算不同。列数不是 6 的坏行报出来（lang、行号、整行内容）并判红。
+   - 某语言**实际表缺失**：报「无实际表（未跑）」，不判红——可能只指定了 `--sdk ts=…`；runner 失败的仓写「无实际表（prepare 失败）」并判红。泄漏扫描和跨仓表只覆盖实际跑了的仓。要把它判红加 `--require-actual`。
    - 某语言**金标缺失**：报「无金标」，不判红；加 `--require-golden` 判红。
 2. **泄漏扫描**（独立于金标，永远跑）：见下节。命中就红，列出 lang、编号、入口、片段、列名、单元格内容。
 3. **跨仓差异表**：只报告，不影响退出码。
 
-退出码：比对红或泄漏红 → 1，否则 0。**要六仓全绿才退出 0，需要六仓都跑**；`run` 不传 `--sdk` 就是六仓全跑。
+4. **runner 失败**：`run` 把 prepare 或 run 失败的仓（`<lang> prepare` / `<lang> run`）传给 `compare.py --runner-failed`，报告开头单列「runner 失败」一节，结论写「红（runner 失败）」，日志在 `<out>/<lang>.log`。
+
+退出码：比对红、泄漏红或 runner 失败 → 1，否则 0。**要六仓全绿才退出 0，需要六仓都跑**；`run` 不传 `--sdk` 就是六仓全跑。
 
 ### 泄漏规则
 
 对 164 条里含 `@` 的探针取凭据：原串去首尾空白，去掉 scheme 前缀（正则 `^[A-Za-z][A-Za-z0-9+.\-]*:(//)?`；没有 `//` 且剥掉后 authority 里就没有 `@` 的，不剥——`u:p@gateway` 的 `u:` 是用户名不是 scheme），再去掉开头的 `/` 和 `\`，authority = 到第一个 `/`、`?`、`#`、`\` 之前，userinfo = authority 里第一个 `@` 之前的部分。按 `:` 拆分并 URL 解码，空片段丢弃；长度 ≥3 的片段逐个查，短于 3 的片段不单查、改查整个 userinfo（解码前后都查）。
 
-扫描列：状态、消息全文、归一化地址，全部行，不只 reject。匹配前先掩掉固定措辞（`userinfo|user[ -]?info|user信息|用户信息|用户名|credential|凭据`，忽略大小写）。这套规则以 QA R3 的 `leakscan.py` 为底，与它的差别只有两点：不止扫 reject 行；无 scheme 输入的 `u:` 不再被当作 scheme 剥掉（QA 版对 X12 `u:p@gateway` 取不到 `u:p`）。
+扫描列：状态、消息全文、归一化地址，全部行，不只 reject；列数不对的坏行整行也扫（凭据里的 TAB 把行切碎时，金标比对报坏行，泄漏扫描照样命中）。匹配前先掩掉固定措辞（`userinfo|user[ -]?info|user信息|用户信息|用户名|credential|凭据`，忽略大小写）。凭据片段里的 TAB / 换行 / 反斜杠，原样、JSON 转义（`\t`）、反斜杠转义（`\\t`）三种写法都查。这套规则以 QA R3 的 `leakscan.py` 为底，与它的差别只有三点：不止扫 reject 行；无 scheme 输入的 `u:` 不再被当作 scheme 剥掉（QA 版对 X12 `u:p@gateway` 取不到 `u:p`）；坏行和带 TAB 的凭据也查。
 
 ### 跨仓表怎么读
 
@@ -87,4 +103,4 @@ cp /tmp/cf/{ts,python,go,java,dotnet,php}.tsv conformance/golden/
 
 ## 怎么加探针
 
-加到 `conformance/probes/` 对应组的文件（合法地址进 `official-A-B-C.jsonl` A 组，不含 `@` 的异常进 B 或 `probes-Y.tsv`，含 `@` 的进 C、D 或 `probes-X.tsv`），一行 `编号<TAB>JSON串`，不改写不重排已有行。加完六个仓的金标都要重出（见上节），`run` 的行数会随之变。
+加到 `conformance/probes/` 对应组的文件（合法地址进 `official-A-B-C.jsonl` A 组，不含 `@` 的异常进 B 或 `probes-Y.tsv`，含 `@` 的进 C、D 或 `probes-X.tsv`），一行 `编号<TAB>JSON串`，编号唯一，不改写不重排已有行。runner 不写死条数，只校验编号唯一、四份文件都非空；加完直接 `conformance/run`，六仓都会多出行，比对对每个仓报「多行」（见 PR #44 的复现记录），泄漏扫描和跨仓表照常。六个仓的金标都要重出（见上节），`run` 的行数会随之变。

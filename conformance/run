@@ -60,7 +60,7 @@ def sh(cmd, **kw):
     return subprocess.run(cmd, shell=isinstance(cmd, str), **kw).returncode
 
 
-def run_one(lang, mode, target, out, results):
+def run_one(lang, mode, target, out, results, failed_stage):
     clone = os.path.join(CLONES_DIR, REPO[lang])
     tree, made = target, False
     run_sh = os.path.join(CONF_DIR, "runners", lang, "run.sh")
@@ -68,6 +68,7 @@ def run_one(lang, mode, target, out, results):
     t0 = time.time()
     t_prep = t_run = 0.0
     rc = 0
+    stage = "prepare"
     log = open(os.path.join(out, f"{lang}.log"), "w", encoding="utf-8")
     try:
         if mode == "ref":
@@ -81,6 +82,10 @@ def run_one(lang, mode, target, out, results):
             if sh(["git", "-C", clone, "fetch", "origin"], stdout=log, stderr=subprocess.STDOUT):
                 print(f"[{lang}] fetch origin 失败：{clone}", file=sys.stderr); rc = 1; return
             shutil.rmtree(tree, ignore_errors=True)
+            # 上次被强杀没走 finally 时，这个路径还登记在 git worktree 里，add 会报 already registered
+            if sh(["git", "-C", clone, "worktree", "remove", "--force", tree], stdout=log, stderr=subprocess.STDOUT) == 0:
+                log.write(f"# 清掉上次残留的 worktree {tree}\n")
+            sh(["git", "-C", clone, "worktree", "prune"], stdout=log, stderr=subprocess.STDOUT)
             log.write(f"# worktree add --detach {tree} {target}\n"); log.flush()
             if sh(["git", "-C", clone, "worktree", "add", "--detach", tree, target], stdout=log, stderr=subprocess.STDOUT):
                 print(f"[{lang}] worktree add 失败：{target}", file=sys.stderr); rc = 1
@@ -96,6 +101,7 @@ def run_one(lang, mode, target, out, results):
             log.write(f"# run {tree} {out}\n"); log.flush()
             print(f"[{lang}] run")
             t1 = time.time()
+            stage = "run"
             rc = sh(["bash", run_sh, tree, out], stdout=log, stderr=subprocess.STDOUT)
             t_run = time.time() - t1
     finally:
@@ -112,7 +118,8 @@ def run_one(lang, mode, target, out, results):
             print(f"[{lang}] run.sh 退出 0 但没有产出 {out}/{lang}.tsv", file=sys.stderr)
             rc = 1
         if rc != 0:
-            print(f"[{lang}] 失败（exit {rc}），日志：{out}/{lang}.log", file=sys.stderr)
+            print(f"[{lang}] {stage} 失败（exit {rc}），日志：{out}/{lang}.log", file=sys.stderr)
+            failed_stage[lang] = stage
         results[lang] = (rc, elapsed, t_prep, t_run)
 
 
@@ -134,12 +141,13 @@ def main(argv):
 
     sem = threading.Semaphore(args.jobs)
     results = {}
+    failed_stage = {}
     threads = []
 
     def worker(lang):
         mode, target = args.sdk_map[lang]
         with sem:
-            run_one(lang, mode, target, out, results)
+            run_one(lang, mode, target, out, results, failed_stage)
 
     t0 = time.time()
     for lang in LANGS:
@@ -158,7 +166,11 @@ def main(argv):
     print(f"# {'total':<7} {total:6.0f}s")
 
     print()
-    crc = sh([sys.executable, os.path.join(CONF_DIR, "compare.py"), "--golden", os.path.join(CONF_DIR, "golden"), "--actual", out])
+    cmd = [sys.executable, os.path.join(CONF_DIR, "compare.py"), "--golden", os.path.join(CONF_DIR, "golden"), "--actual", out]
+    for lang in LANGS:
+        if lang in failed_stage:
+            cmd += ["--runner-failed", f"{lang} {failed_stage[lang]}"]
+    crc = sh(cmd)
     return 1 if crc or any(r[0] for r in results.values()) else 0
 
 

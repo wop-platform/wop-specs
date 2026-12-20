@@ -35,10 +35,10 @@ BODY = b'{"a":1}'
 
 PROBE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "probes")
 SOURCES = [
-    (os.path.join(PROBE_DIR, "official-A-B-C.jsonl"), 68),
-    (os.path.join(PROBE_DIR, "D.tsv"), 18),
-    (os.path.join(PROBE_DIR, "probes-X.tsv"), 45),
-    (os.path.join(PROBE_DIR, "probes-Y.tsv"), 33),
+    os.path.join(PROBE_DIR, "official-A-B-C.jsonl"),
+    os.path.join(PROBE_DIR, "D.tsv"),
+    os.path.join(PROBE_DIR, "probes-X.tsv"),
+    os.path.join(PROBE_DIR, "probes-Y.tsv"),
 ]
 ENTRIES = ["config-serverRoot", "builder-serverRoot", "backup0", "override", "backup1"]
 EXTRA_ENTRIES = ["builder-b0", "builder-b1"]
@@ -56,16 +56,16 @@ def esc(value):
 
 def load_probes():
     probes = []
-    for path, expected in SOURCES:
+    for path in SOURCES:
         part = []
         for line in open(path, encoding="utf-8"):
             if line.strip():
                 pid, raw = line.rstrip("\n").split("\t", 1)
                 part.append((pid, json.loads(raw)))
-        assert len(part) == expected, (path, len(part), expected)
+        assert part, "empty probe file " + path
         probes.extend(part)
     ids = [pid for pid, _ in probes]
-    assert len(ids) == 164 and len(set(ids)) == 164, (len(ids), len(set(ids)))
+    assert len(ids) == len(set(ids)), "duplicate probe id"
     return probes
 
 

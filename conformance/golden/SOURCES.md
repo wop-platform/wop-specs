@@ -43,7 +43,7 @@ python、dotnet 的 run 时间与机器负载强相关（load 60 时 dotnet run 
 | python | 3.14.11（`/opt/homebrew/bin/python3.14`，uv 建 venv） |
 | uv | 0.13.15 |
 | go | go1.27.5 darwin/arm64 |
-| java | OpenJDK 21.0.13.1（`/opt/homebrew/opt/openjdk@21`） |
+| java | OpenJDK 21.0.13.1——runner 跟 `JAVA_HOME` 走，这是出金标这台机器的 `JAVA_HOME`（`/opt/homebrew/opt/openjdk@21`）；没设 `JAVA_HOME` 时 prepare.sh 默认也是这个路径 |
 | mvn | Apache Maven 3.10.3（`-o` 离线） |
 | dotnet | SDK 9.0.317、8.0.424（`~/.dotnet`，探针按 net8.0 构建） |
 | php | 8.6.0 (cli) NTS |
