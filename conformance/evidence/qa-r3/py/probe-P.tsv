@@ -1,0 +1,820 @@
+A01	config-serverRoot	accept		https://gw.example.com/gateway	0
+A01	builder-serverRoot	accept		https://gw.example.com/gateway	0
+A01	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+A01	override	accept		https://gw.example.com/gateway	1
+A01	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+A02	config-serverRoot	accept		https://gw.example.com/gateway	0
+A02	builder-serverRoot	accept		https://gw.example.com/gateway	0
+A02	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+A02	override	accept		https://gw.example.com/gateway	1
+A02	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+A03	config-serverRoot	accept		https://gw.example.com/gateway	0
+A03	builder-serverRoot	accept		https://gw.example.com/gateway	0
+A03	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+A03	override	accept		https://gw.example.com/gateway	1
+A03	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+A04	config-serverRoot	accept		https://gw.example.com/gateway	0
+A04	builder-serverRoot	accept		https://gw.example.com/gateway	0
+A04	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+A04	override	accept		https://gw.example.com/gateway	1
+A04	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+A05	config-serverRoot	accept		https://gw.example.com:8443/gateway	0
+A05	builder-serverRoot	accept		https://gw.example.com:8443/gateway	0
+A05	backup0	accept		["https://gw.example.com:8443/gateway", "https://backup-ok.example.com/gateway"]	0
+A05	override	accept		https://gw.example.com:8443/gateway	1
+A05	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com:8443/gateway"]	0
+A06	config-serverRoot	accept		https://gw.example.com/gateway	0
+A06	builder-serverRoot	accept		https://gw.example.com/gateway	0
+A06	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+A06	override	accept		https://gw.example.com/gateway	1
+A06	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+A07	config-serverRoot	accept		https://gw.example.com	0
+A07	builder-serverRoot	accept		https://gw.example.com	0
+A07	backup0	accept		["https://gw.example.com", "https://backup-ok.example.com/gateway"]	0
+A07	override	accept		https://gw.example.com	1
+A07	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com"]	0
+A08	config-serverRoot	accept		https://gw.example.com/a/b/c	0
+A08	builder-serverRoot	accept		https://gw.example.com/a/b/c	0
+A08	backup0	accept		["https://gw.example.com/a/b/c", "https://backup-ok.example.com/gateway"]	0
+A08	override	accept		https://gw.example.com/a/b/c	1
+A08	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/a/b/c"]	0
+A09	config-serverRoot	accept		https://127.0.0.1/gateway	0
+A09	builder-serverRoot	accept		https://127.0.0.1/gateway	0
+A09	backup0	accept		["https://127.0.0.1/gateway", "https://backup-ok.example.com/gateway"]	0
+A09	override	accept		https://127.0.0.1/gateway	1
+A09	backup1	accept		["https://backup-ok.example.com/gateway", "https://127.0.0.1/gateway"]	0
+A10	config-serverRoot	accept		https://::1:8443/gateway	0
+A10	builder-serverRoot	accept		https://::1:8443/gateway	0
+A10	backup0	accept		["https://::1:8443/gateway", "https://backup-ok.example.com/gateway"]	0
+A10	override	accept		https://::1:8443/gateway	1
+A10	backup1	accept		["https://backup-ok.example.com/gateway", "https://::1:8443/gateway"]	0
+A11	config-serverRoot	accept		https://gw.example.com/path%20x	0
+A11	builder-serverRoot	accept		https://gw.example.com/path%20x	0
+A11	backup0	accept		["https://gw.example.com/path%20x", "https://backup-ok.example.com/gateway"]	0
+A11	override	accept		https://gw.example.com/path%20x	1
+A11	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/path%20x"]	0
+A12	config-serverRoot	accept		https://gw.example.com/a@b	0
+A12	builder-serverRoot	accept		https://gw.example.com/a@b	0
+A12	backup0	accept		["https://gw.example.com/a@b", "https://backup-ok.example.com/gateway"]	0
+A12	override	accept		https://gw.example.com/a@b	1
+A12	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/a@b"]	0
+A13	config-serverRoot	accept		https://gw.example.com/path/x@y.z	0
+A13	builder-serverRoot	accept		https://gw.example.com/path/x@y.z	0
+A13	backup0	accept		["https://gw.example.com/path/x@y.z", "https://backup-ok.example.com/gateway"]	0
+A13	override	accept		https://gw.example.com/path/x@y.z	1
+A13	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/path/x@y.z"]	0
+A14	config-serverRoot	accept		https://gw.example.com/~/@/:	0
+A14	builder-serverRoot	accept		https://gw.example.com/~/@/:	0
+A14	backup0	accept		["https://gw.example.com/~/@/:", "https://backup-ok.example.com/gateway"]	0
+A14	override	accept		https://gw.example.com/~/@/:	1
+A14	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/~/@/:"]	0
+A15	config-serverRoot	accept		https://gw.example.com/gateway	0
+A15	builder-serverRoot	accept		https://gw.example.com/gateway	0
+A15	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+A15	override	accept		https://gw.example.com/gateway	1
+A15	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+A16	config-serverRoot	accept		https://gw.example.com/gateway	0
+A16	builder-serverRoot	accept		https://gw.example.com/gateway	0
+A16	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+A16	override	accept		https://gw.example.com/gateway	1
+A16	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+A17	config-serverRoot	accept		https://gw.example.com/gateway	0
+A17	builder-serverRoot	accept		https://gw.example.com/gateway	0
+A17	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+A17	override	accept		https://gw.example.com/gateway	1
+A17	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+B01	config-serverRoot	reject	配置文件缺少必填项: serverRoot		0
+B01	builder-serverRoot	reject	配置文件缺少必填项: serverRoot		0
+B01	backup0	reject	backupServerRoots[0] 不是合法 URL: 		0
+B01	override	accept		https://primary.example.com/gateway	1
+B01	backup1	reject	backupServerRoots[1] 不是合法 URL: 		0
+B02	config-serverRoot	reject	配置文件缺少必填项: serverRoot		0
+B02	builder-serverRoot	reject	配置文件缺少必填项: serverRoot		0
+B02	backup0	reject	backupServerRoots[0] 不是合法 URL:    		0
+B02	override	accept		https://primary.example.com/gateway	1
+B02	backup1	reject	backupServerRoots[1] 不是合法 URL:    		0
+B03	config-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+B03	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+B03	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+B03	override	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+B03	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+B04	config-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway?x=1		0
+B04	builder-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway?x=1		0
+B04	backup0	reject	backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway?x=1		0
+B04	override	reject	serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway?x=1		0
+B04	backup1	reject	backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway?x=1		0
+B05	config-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway#f		0
+B05	builder-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway#f		0
+B05	backup0	reject	backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway#f		0
+B05	override	reject	serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway#f		0
+B05	backup1	reject	backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway#f		0
+B06	config-serverRoot	reject	serverRoot 不是合法 URL: https://gw.example.com:abc/gateway		0
+B06	builder-serverRoot	reject	serverRoot 不是合法 URL: https://gw.example.com:abc/gateway		0
+B06	backup0	reject	backupServerRoots[0] 不是合法 URL: https://gw.example.com:abc/gateway		0
+B06	override	reject	serverRoot 不是合法 URL: https://gw.example.com:abc/gateway		0
+B06	backup1	reject	backupServerRoots[1] 不是合法 URL: https://gw.example.com:abc/gateway		0
+B07	config-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: gw.example.com/gateway		0
+B07	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: gw.example.com/gateway		0
+B07	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: gw.example.com/gateway		0
+B07	override	reject	serverRoot 须为 HTTPS 绝对 URL: gw.example.com/gateway		0
+B07	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: gw.example.com/gateway		0
+B08	config-serverRoot	reject	serverRoot 不是合法 URL: https:///gateway		0
+B08	builder-serverRoot	reject	serverRoot 不是合法 URL: https:///gateway		0
+B08	backup0	reject	backupServerRoots[0] 不是合法 URL: https:///gateway		0
+B08	override	reject	serverRoot 不是合法 URL: https:///gateway		0
+B08	backup1	reject	backupServerRoots[1] 不是合法 URL: https:///gateway		0
+B09	config-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: ftp://gw.example.com		0
+B09	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: ftp://gw.example.com		0
+B09	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: ftp://gw.example.com		0
+B09	override	reject	serverRoot 须为 HTTPS 绝对 URL: ftp://gw.example.com		0
+B09	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: ftp://gw.example.com		0
+B10	config-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: //gw.example.com/gateway		0
+B10	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: //gw.example.com/gateway		0
+B10	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: //gw.example.com/gateway		0
+B10	override	reject	serverRoot 须为 HTTPS 绝对 URL: //gw.example.com/gateway		0
+B10	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: //gw.example.com/gateway		0
+B11	config-serverRoot	accept		https://gw.example.com/gateway	0
+B11	builder-serverRoot	accept		https://gw.example.com/gateway	0
+B11	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+B11	override	accept		https://gw.example.com/gateway	1
+B11	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+B12	config-serverRoot	accept		https://gw.example.com/gateway	0
+B12	builder-serverRoot	accept		https://gw.example.com/gateway	0
+B12	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+B12	override	accept		https://gw.example.com/gateway	1
+B12	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+B13	config-serverRoot	reject	serverRoot 不是合法 URL: https://gw.example.com:99999/gateway		0
+B13	builder-serverRoot	reject	serverRoot 不是合法 URL: https://gw.example.com:99999/gateway		0
+B13	backup0	reject	backupServerRoots[0] 不是合法 URL: https://gw.example.com:99999/gateway		0
+B13	override	reject	serverRoot 不是合法 URL: https://gw.example.com:99999/gateway		0
+B13	backup1	reject	backupServerRoots[1] 不是合法 URL: https://gw.example.com:99999/gateway		0
+B14	config-serverRoot	accept		https://gw example.com/gateway	0
+B14	builder-serverRoot	accept		https://gw example.com/gateway	0
+B14	backup0	accept		["https://gw example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+B14	override	accept		https://gw example.com/gateway	1
+B14	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw example.com/gateway"]	0
+B15	config-serverRoot	reject	serverRoot 不是合法 URL: https://[::1/gateway		0
+B15	builder-serverRoot	reject	serverRoot 不是合法 URL: https://[::1/gateway		0
+B15	backup0	reject	backupServerRoots[0] 不是合法 URL: https://[::1/gateway		0
+B15	override	reject	serverRoot 不是合法 URL: https://[::1/gateway		0
+B15	backup1	reject	backupServerRoots[1] 不是合法 URL: https://[::1/gateway		0
+B16	config-serverRoot	accept		https://evil.example.com/gateway	0
+B16	builder-serverRoot	accept		https://evil.example.com/gateway	0
+B16	backup0	accept		["https://evil.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+B16	override	accept		https://evil.example.com/gateway	1
+B16	backup1	accept		["https://backup-ok.example.com/gateway", "https://evil.example.com/gateway"]	0
+B17	config-serverRoot	accept		https://gw.example.com/pa th	0
+B17	builder-serverRoot	accept		https://gw.example.com/pa th	0
+B17	backup0	accept		["https://gw.example.com/pa th", "https://backup-ok.example.com/gateway"]	0
+B17	override	accept		https://gw.example.com/pa th	1
+B17	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/pa th"]	0
+C01	config-serverRoot	accept		https://gw.example.com/gateway	0
+C01	builder-serverRoot	accept		https://gw.example.com/gateway	0
+C01	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+C01	override	accept		https://gw.example.com/gateway	1
+C01	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+C02	config-serverRoot	accept		https://gw.example.com/gateway	0
+C02	builder-serverRoot	accept		https://gw.example.com/gateway	0
+C02	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+C02	override	accept		https://gw.example.com/gateway	1
+C02	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+C03	config-serverRoot	accept		https://gw.example.com/gateway	0
+C03	builder-serverRoot	accept		https://gw.example.com/gateway	0
+C03	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+C03	override	accept		https://gw.example.com/gateway	1
+C03	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+C04	config-serverRoot	accept		https://gw.example.com/gateway	0
+C04	builder-serverRoot	accept		https://gw.example.com/gateway	0
+C04	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+C04	override	accept		https://gw.example.com/gateway	1
+C04	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+C05	config-serverRoot	accept		https://gw.example.com/gateway	0
+C05	builder-serverRoot	accept		https://gw.example.com/gateway	0
+C05	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+C05	override	accept		https://gw.example.com/gateway	1
+C05	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+C06	config-serverRoot	accept		https://gw.example.com/gateway	0
+C06	builder-serverRoot	accept		https://gw.example.com/gateway	0
+C06	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+C06	override	accept		https://gw.example.com/gateway	1
+C06	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+C07	config-serverRoot	accept		https://gw.example.com/gateway	0
+C07	builder-serverRoot	accept		https://gw.example.com/gateway	0
+C07	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+C07	override	accept		https://gw.example.com/gateway	1
+C07	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+C08	config-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://u:p@gw.example.com/gateway?x=1		0
+C08	builder-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://u:p@gw.example.com/gateway?x=1		0
+C08	backup0	reject	backupServerRoots[0] 不得含 query 或 fragment: https://u:p@gw.example.com/gateway?x=1		0
+C08	override	reject	serverRoot 不得含 query 或 fragment: https://u:p@gw.example.com/gateway?x=1		0
+C08	backup1	reject	backupServerRoots[1] 不得含 query 或 fragment: https://u:p@gw.example.com/gateway?x=1		0
+C09	config-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://u:p@gw.example.com/gateway#f		0
+C09	builder-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://u:p@gw.example.com/gateway#f		0
+C09	backup0	reject	backupServerRoots[0] 不得含 query 或 fragment: https://u:p@gw.example.com/gateway#f		0
+C09	override	reject	serverRoot 不得含 query 或 fragment: https://u:p@gw.example.com/gateway#f		0
+C09	backup1	reject	backupServerRoots[1] 不得含 query 或 fragment: https://u:p@gw.example.com/gateway#f		0
+C10	config-serverRoot	accept		https://127.0.0.1/gateway	0
+C10	builder-serverRoot	accept		https://127.0.0.1/gateway	0
+C10	backup0	accept		["https://127.0.0.1/gateway", "https://backup-ok.example.com/gateway"]	0
+C10	override	accept		https://127.0.0.1/gateway	1
+C10	backup1	accept		["https://backup-ok.example.com/gateway", "https://127.0.0.1/gateway"]	0
+C11	config-serverRoot	accept		https://::1/gateway	0
+C11	builder-serverRoot	accept		https://::1/gateway	0
+C11	backup0	accept		["https://::1/gateway", "https://backup-ok.example.com/gateway"]	0
+C11	override	accept		https://::1/gateway	1
+C11	backup1	accept		["https://backup-ok.example.com/gateway", "https://::1/gateway"]	0
+C12	config-serverRoot	accept		https://gw.example.com:8443/gateway	0
+C12	builder-serverRoot	accept		https://gw.example.com:8443/gateway	0
+C12	backup0	accept		["https://gw.example.com:8443/gateway", "https://backup-ok.example.com/gateway"]	0
+C12	override	accept		https://gw.example.com:8443/gateway	1
+C12	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com:8443/gateway"]	0
+C13	config-serverRoot	accept		https://gw.example.com/gateway	0
+C13	builder-serverRoot	accept		https://gw.example.com/gateway	0
+C13	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+C13	override	accept		https://gw.example.com/gateway	1
+C13	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+C14	config-serverRoot	accept		https://gw.example.com/gateway	0
+C14	builder-serverRoot	accept		https://gw.example.com/gateway	0
+C14	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+C14	override	accept		https://gw.example.com/gateway	1
+C14	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+C15	config-serverRoot	accept		https://gw.example.com/gateway	0
+C15	builder-serverRoot	accept		https://gw.example.com/gateway	0
+C15	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+C15	override	accept		https://gw.example.com/gateway	1
+C15	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+C16	config-serverRoot	accept		https://gw.example.com/gateway	0
+C16	builder-serverRoot	accept		https://gw.example.com/gateway	0
+C16	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+C16	override	accept		https://gw.example.com/gateway	1
+C16	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+C17	config-serverRoot	accept		https://gw.example.com	0
+C17	builder-serverRoot	accept		https://gw.example.com	0
+C17	backup0	accept		["https://gw.example.com", "https://backup-ok.example.com/gateway"]	0
+C17	override	accept		https://gw.example.com	1
+C17	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com"]	0
+C18	config-serverRoot	accept		https:/	0
+C18	builder-serverRoot	accept		https:/	0
+C18	backup0	accept		["https:/", "https://backup-ok.example.com/gateway"]	0
+C18	override	accept		https:	1
+C18	backup1	accept		["https://backup-ok.example.com/gateway", "https:/"]	0
+C19	config-serverRoot	accept		https:/	0
+C19	builder-serverRoot	accept		https:/	0
+C19	backup0	accept		["https:/", "https://backup-ok.example.com/gateway"]	0
+C19	override	accept		https:	1
+C19	backup1	accept		["https://backup-ok.example.com/gateway", "https:/"]	0
+C20	config-serverRoot	accept		https:/	0
+C20	builder-serverRoot	accept		https:/	0
+C20	backup0	accept		["https:/", "https://backup-ok.example.com/gateway"]	0
+C20	override	accept		https:	1
+C20	backup1	accept		["https://backup-ok.example.com/gateway", "https:/"]	0
+C21	config-serverRoot	reject	serverRoot 不是合法 URL: https://u:p		0
+C21	builder-serverRoot	reject	serverRoot 不是合法 URL: https://u:p		0
+C21	backup0	reject	backupServerRoots[0] 不是合法 URL: https://u:p		0
+C21	override	reject	serverRoot 不是合法 URL: https://u:p		0
+C21	backup1	reject	backupServerRoots[1] 不是合法 URL: https://u:p		0
+C22	config-serverRoot	accept		https://gw.example.com/gateway	0
+C22	builder-serverRoot	accept		https://gw.example.com/gateway	0
+C22	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+C22	override	accept		https://gw.example.com/gateway	1
+C22	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+C23	config-serverRoot	accept		https://gw.example.com/gateway	0
+C23	builder-serverRoot	accept		https://gw.example.com/gateway	0
+C23	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+C23	override	accept		https://gw.example.com/gateway	1
+C23	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+C24	config-serverRoot	accept		https://evil.example.com/gateway	0
+C24	builder-serverRoot	accept		https://evil.example.com/gateway	0
+C24	backup0	accept		["https://evil.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+C24	override	accept		https://evil.example.com/gateway	1
+C24	backup1	accept		["https://backup-ok.example.com/gateway", "https://evil.example.com/gateway"]	0
+C25	config-serverRoot	accept		https://gw.example.com/gateway	0
+C25	builder-serverRoot	accept		https://gw.example.com/gateway	0
+C25	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+C25	override	accept		https://gw.example.com/gateway	1
+C25	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+C26	config-serverRoot	accept		https://gw.example.com/gateway	0
+C26	builder-serverRoot	accept		https://gw.example.com/gateway	0
+C26	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+C26	override	accept		https://gw.example.com/gateway	1
+C26	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+C27	config-serverRoot	accept		https://gw.example.com/gateway	0
+C27	builder-serverRoot	accept		https://gw.example.com/gateway	0
+C27	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+C27	override	accept		https://gw.example.com/gateway	1
+C27	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+C28	config-serverRoot	accept		https://gw.example.com/gateway	0
+C28	builder-serverRoot	accept		https://gw.example.com/gateway	0
+C28	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+C28	override	accept		https://gw.example.com/gateway	1
+C28	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+C29	config-serverRoot	accept		https://::1/gateway	0
+C29	builder-serverRoot	accept		https://::1/gateway	0
+C29	backup0	accept		["https://::1/gateway", "https://backup-ok.example.com/gateway"]	0
+C29	override	accept		https://::1/gateway	1
+C29	backup1	accept		["https://backup-ok.example.com/gateway", "https://::1/gateway"]	0
+C30	config-serverRoot	accept		https://gw.example.com	0
+C30	builder-serverRoot	accept		https://gw.example.com	0
+C30	backup0	accept		["https://gw.example.com", "https://backup-ok.example.com/gateway"]	0
+C30	override	accept		https://gw.example.com	1
+C30	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com"]	0
+C31	config-serverRoot	accept		https://gw.example.com/gateway	0
+C31	builder-serverRoot	accept		https://gw.example.com/gateway	0
+C31	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+C31	override	accept		https://gw.example.com/gateway	1
+C31	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+C32	config-serverRoot	accept		https://gw.example.com/gateway	0
+C32	builder-serverRoot	accept		https://gw.example.com/gateway	0
+C32	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+C32	override	accept		https://gw.example.com/gateway	1
+C32	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+C33	config-serverRoot	reject	serverRoot 不是合法 URL: https::@gw.example.com/gateway		0
+C33	builder-serverRoot	reject	serverRoot 不是合法 URL: https::@gw.example.com/gateway		0
+C33	backup0	reject	backupServerRoots[0] 不是合法 URL: https::@gw.example.com/gateway		0
+C33	override	reject	serverRoot 不是合法 URL: https::@gw.example.com/gateway		0
+C33	backup1	reject	backupServerRoots[1] 不是合法 URL: https::@gw.example.com/gateway		0
+C34	config-serverRoot	reject	serverRoot 不是合法 URL: https:/@gw.example.com/gateway		0
+C34	builder-serverRoot	reject	serverRoot 不是合法 URL: https:/@gw.example.com/gateway		0
+C34	backup0	reject	backupServerRoots[0] 不是合法 URL: https:/@gw.example.com/gateway		0
+C34	override	reject	serverRoot 不是合法 URL: https:/@gw.example.com/gateway		0
+C34	backup1	reject	backupServerRoots[1] 不是合法 URL: https:/@gw.example.com/gateway		0
+D01	config-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://user:pw@gw.example.com/gateway		0
+D01	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://user:pw@gw.example.com/gateway		0
+D01	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://user:pw@gw.example.com/gateway		0
+D01	override	reject	serverRoot 须为 HTTPS 绝对 URL: http://user:pw@gw.example.com/gateway		0
+D01	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://user:pw@gw.example.com/gateway		0
+D02	config-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://user:pw@gw.example.com?x=1		0
+D02	builder-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://user:pw@gw.example.com?x=1		0
+D02	backup0	reject	backupServerRoots[0] 不得含 query 或 fragment: https://user:pw@gw.example.com?x=1		0
+D02	override	reject	serverRoot 不得含 query 或 fragment: https://user:pw@gw.example.com?x=1		0
+D02	backup1	reject	backupServerRoots[1] 不得含 query 或 fragment: https://user:pw@gw.example.com?x=1		0
+D03	config-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://user:pw@gw.example.com/gateway#f		0
+D03	builder-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://user:pw@gw.example.com/gateway#f		0
+D03	backup0	reject	backupServerRoots[0] 不得含 query 或 fragment: https://user:pw@gw.example.com/gateway#f		0
+D03	override	reject	serverRoot 不得含 query 或 fragment: https://user:pw@gw.example.com/gateway#f		0
+D03	backup1	reject	backupServerRoots[1] 不得含 query 或 fragment: https://user:pw@gw.example.com/gateway#f		0
+D04	config-serverRoot	accept		https://gw.example.com:8443/gateway	0
+D04	builder-serverRoot	accept		https://gw.example.com:8443/gateway	0
+D04	backup0	accept		["https://gw.example.com:8443/gateway", "https://backup-ok.example.com/gateway"]	0
+D04	override	accept		https://gw.example.com:8443/gateway	1
+D04	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com:8443/gateway"]	0
+D05	config-serverRoot	accept		https://127.0.0.1/gateway	0
+D05	builder-serverRoot	accept		https://127.0.0.1/gateway	0
+D05	backup0	accept		["https://127.0.0.1/gateway", "https://backup-ok.example.com/gateway"]	0
+D05	override	accept		https://127.0.0.1/gateway	1
+D05	backup1	accept		["https://backup-ok.example.com/gateway", "https://127.0.0.1/gateway"]	0
+D06	config-serverRoot	accept		https://::1/gateway	0
+D06	builder-serverRoot	accept		https://::1/gateway	0
+D06	backup0	accept		["https://::1/gateway", "https://backup-ok.example.com/gateway"]	0
+D06	override	accept		https://::1/gateway	1
+D06	backup1	accept		["https://backup-ok.example.com/gateway", "https://::1/gateway"]	0
+D07	config-serverRoot	accept		https://gw.example.com/gateway	0
+D07	builder-serverRoot	accept		https://gw.example.com/gateway	0
+D07	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+D07	override	accept		https://gw.example.com/gateway	1
+D07	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+D08	config-serverRoot	accept		https://gw.example.com	0
+D08	builder-serverRoot	accept		https://gw.example.com	0
+D08	backup0	accept		["https://gw.example.com", "https://backup-ok.example.com/gateway"]	0
+D08	override	accept		https://gw.example.com	1
+D08	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com"]	0
+D09	config-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: HTTP://user:pw@gw.example.com/gateway		0
+D09	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: HTTP://user:pw@gw.example.com/gateway		0
+D09	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: HTTP://user:pw@gw.example.com/gateway		0
+D09	override	reject	serverRoot 须为 HTTPS 绝对 URL: HTTP://user:pw@gw.example.com/gateway		0
+D09	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: HTTP://user:pw@gw.example.com/gateway		0
+D10	config-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://@gw.example.com/gateway		0
+D10	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://@gw.example.com/gateway		0
+D10	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://@gw.example.com/gateway		0
+D10	override	reject	serverRoot 须为 HTTPS 绝对 URL: http://@gw.example.com/gateway		0
+D10	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://@gw.example.com/gateway		0
+D11	config-serverRoot	accept		https:/	0
+D11	builder-serverRoot	accept		https:/	0
+D11	backup0	accept		["https:/", "https://backup-ok.example.com/gateway"]	0
+D11	override	accept		https:	1
+D11	backup1	accept		["https://backup-ok.example.com/gateway", "https:/"]	0
+D12	config-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://us%40er:p%40ss@gw.example.com/gateway?x=1		0
+D12	builder-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://us%40er:p%40ss@gw.example.com/gateway?x=1		0
+D12	backup0	reject	backupServerRoots[0] 不得含 query 或 fragment: https://us%40er:p%40ss@gw.example.com/gateway?x=1		0
+D12	override	reject	serverRoot 不得含 query 或 fragment: https://us%40er:p%40ss@gw.example.com/gateway?x=1		0
+D12	backup1	reject	backupServerRoots[1] 不得含 query 或 fragment: https://us%40er:p%40ss@gw.example.com/gateway?x=1		0
+D13	config-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://u:p@gw.example.com:443/gateway?x=1		0
+D13	builder-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://u:p@gw.example.com:443/gateway?x=1		0
+D13	backup0	reject	backupServerRoots[0] 不得含 query 或 fragment: https://u:p@gw.example.com:443/gateway?x=1		0
+D13	override	reject	serverRoot 不得含 query 或 fragment: https://u:p@gw.example.com:443/gateway?x=1		0
+D13	backup1	reject	backupServerRoots[1] 不得含 query 或 fragment: https://u:p@gw.example.com:443/gateway?x=1		0
+D14	config-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://user:pw@gw.example.com?x=1		0
+D14	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://user:pw@gw.example.com?x=1		0
+D14	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://user:pw@gw.example.com?x=1		0
+D14	override	reject	serverRoot 须为 HTTPS 绝对 URL: http://user:pw@gw.example.com?x=1		0
+D14	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://user:pw@gw.example.com?x=1		0
+D15	config-serverRoot	accept		https:/	0
+D15	builder-serverRoot	accept		https:/	0
+D15	backup0	accept		["https:/", "https://backup-ok.example.com/gateway"]	0
+D15	override	accept		https:	1
+D15	backup1	accept		["https://backup-ok.example.com/gateway", "https:/"]	0
+D16	config-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: foo://u:p@gw.example.com		0
+D16	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: foo://u:p@gw.example.com		0
+D16	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: foo://u:p@gw.example.com		0
+D16	override	reject	serverRoot 须为 HTTPS 绝对 URL: foo://u:p@gw.example.com		0
+D16	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: foo://u:p@gw.example.com		0
+D17	config-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: foo://		0
+D17	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: foo://		0
+D17	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: foo://		0
+D17	override	reject	serverRoot 须为 HTTPS 绝对 URL: foo://		0
+D17	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: foo://		0
+D18	config-serverRoot	accept		https://gw.example.com/gateway	0
+D18	builder-serverRoot	accept		https://gw.example.com/gateway	0
+D18	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+D18	override	accept		https://gw.example.com/gateway	1
+D18	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+X01	config-serverRoot	reject	serverRoot 不是合法 URL: https:/user:pw@host		0
+X01	builder-serverRoot	reject	serverRoot 不是合法 URL: https:/user:pw@host		0
+X01	backup0	reject	backupServerRoots[0] 不是合法 URL: https:/user:pw@host		0
+X01	override	reject	serverRoot 不是合法 URL: https:/user:pw@host		0
+X01	backup1	reject	backupServerRoots[1] 不是合法 URL: https:/user:pw@host		0
+X02	config-serverRoot	reject	serverRoot 不是合法 URL: https:///user:pw@host		0
+X02	builder-serverRoot	reject	serverRoot 不是合法 URL: https:///user:pw@host		0
+X02	backup0	reject	backupServerRoots[0] 不是合法 URL: https:///user:pw@host		0
+X02	override	reject	serverRoot 不是合法 URL: https:///user:pw@host		0
+X02	backup1	reject	backupServerRoots[1] 不是合法 URL: https:///user:pw@host		0
+X03	config-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http:/u:p@host?x=1		0
+X03	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http:/u:p@host?x=1		0
+X03	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http:/u:p@host?x=1		0
+X03	override	reject	serverRoot 须为 HTTPS 绝对 URL: http:/u:p@host?x=1		0
+X03	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http:/u:p@host?x=1		0
+X04	config-serverRoot	reject	serverRoot 不是合法 URL: https:u:p@host		0
+X04	builder-serverRoot	reject	serverRoot 不是合法 URL: https:u:p@host		0
+X04	backup0	reject	backupServerRoots[0] 不是合法 URL: https:u:p@host		0
+X04	override	reject	serverRoot 不是合法 URL: https:u:p@host		0
+X04	backup1	reject	backupServerRoots[1] 不是合法 URL: https:u:p@host		0
+X05	config-serverRoot	accept		https:/	0
+X05	builder-serverRoot	accept		https:/	0
+X05	backup0	accept		["https:/", "https://backup-ok.example.com/gateway"]	0
+X05	override	accept		https:	1
+X05	backup1	accept		["https://backup-ok.example.com/gateway", "https:/"]	0
+X06	config-serverRoot	reject	serverRoot 不是合法 URL: https://u:p@[::1/gateway		0
+X06	builder-serverRoot	reject	serverRoot 不是合法 URL: https://u:p@[::1/gateway		0
+X06	backup0	reject	backupServerRoots[0] 不是合法 URL: https://u:p@[::1/gateway		0
+X06	override	reject	serverRoot 不是合法 URL: https://u:p@[::1/gateway		0
+X06	backup1	reject	backupServerRoots[1] 不是合法 URL: https://u:p@[::1/gateway		0
+X07	config-serverRoot	accept		https://gw example.com/gateway	0
+X07	builder-serverRoot	accept		https://gw example.com/gateway	0
+X07	backup0	accept		["https://gw example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+X07	override	accept		https://gw example.com/gateway	1
+X07	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw example.com/gateway"]	0
+X08	config-serverRoot	reject	serverRoot 不是合法 URL: https://u:p@gw.example.com:abc/gateway		0
+X08	builder-serverRoot	reject	serverRoot 不是合法 URL: https://u:p@gw.example.com:abc/gateway		0
+X08	backup0	reject	backupServerRoots[0] 不是合法 URL: https://u:p@gw.example.com:abc/gateway		0
+X08	override	reject	serverRoot 不是合法 URL: https://u:p@gw.example.com:abc/gateway		0
+X08	backup1	reject	backupServerRoots[1] 不是合法 URL: https://u:p@gw.example.com:abc/gateway		0
+X09	config-serverRoot	reject	serverRoot 不是合法 URL: https://u:p@gw.example.com:99999/gateway		0
+X09	builder-serverRoot	reject	serverRoot 不是合法 URL: https://u:p@gw.example.com:99999/gateway		0
+X09	backup0	reject	backupServerRoots[0] 不是合法 URL: https://u:p@gw.example.com:99999/gateway		0
+X09	override	reject	serverRoot 不是合法 URL: https://u:p@gw.example.com:99999/gateway		0
+X09	backup1	reject	backupServerRoots[1] 不是合法 URL: https://u:p@gw.example.com:99999/gateway		0
+X10	config-serverRoot	accept		https://host	0
+X10	builder-serverRoot	accept		https://host	0
+X10	backup0	accept		["https://host", "https://backup-ok.example.com/gateway"]	0
+X10	override	accept		https://host	1
+X10	backup1	accept		["https://backup-ok.example.com/gateway", "https://host"]	0
+X11	config-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: //u:p@gateway		0
+X11	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: //u:p@gateway		0
+X11	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: //u:p@gateway		0
+X11	override	reject	serverRoot 须为 HTTPS 绝对 URL: //u:p@gateway		0
+X11	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: //u:p@gateway		0
+X12	config-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: u:p@gateway		0
+X12	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: u:p@gateway		0
+X12	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: u:p@gateway		0
+X12	override	reject	serverRoot 须为 HTTPS 绝对 URL: u:p@gateway		0
+X12	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: u:p@gateway		0
+X13	config-serverRoot	reject	serverRoot 不是合法 URL: https:\\\\u:p@gateway		0
+X13	builder-serverRoot	reject	serverRoot 不是合法 URL: https:\\\\u:p@gateway		0
+X13	backup0	reject	backupServerRoots[0] 不是合法 URL: https:\\\\u:p@gateway		0
+X13	override	reject	serverRoot 不是合法 URL: https:\\\\u:p@gateway		0
+X13	backup1	reject	backupServerRoots[1] 不是合法 URL: https:\\\\u:p@gateway		0
+X14	config-serverRoot	accept		https://evil.example.com/gateway	0
+X14	builder-serverRoot	accept		https://evil.example.com/gateway	0
+X14	backup0	accept		["https://evil.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+X14	override	accept		https://evil.example.com/gateway	1
+X14	backup1	accept		["https://backup-ok.example.com/gateway", "https://evil.example.com/gateway"]	0
+X15	config-serverRoot	accept		https://gateway	0
+X15	builder-serverRoot	accept		https://gateway	0
+X15	backup0	accept		["https://gateway", "https://backup-ok.example.com/gateway"]	0
+X15	override	accept		https://gateway	1
+X15	backup1	accept		["https://backup-ok.example.com/gateway", "https://gateway"]	0
+X16	config-serverRoot	reject	serverRoot 不是合法 URL: https://u:p@gw.example.com:abc		0
+X16	builder-serverRoot	reject	serverRoot 不是合法 URL: https://u:p@gw.example.com:abc		0
+X16	backup0	reject	backupServerRoots[0] 不是合法 URL: https://u:p@gw.example.com:abc		0
+X16	override	reject	serverRoot 不是合法 URL: https://u:p@gw.example.com:abc		0
+X16	backup1	reject	backupServerRoots[1] 不是合法 URL: https://u:p@gw.example.com:abc		0
+X17	config-serverRoot	accept		https://gw.example.com/pa th	0
+X17	builder-serverRoot	accept		https://gw.example.com/pa th	0
+X17	backup0	accept		["https://gw.example.com/pa th", "https://backup-ok.example.com/gateway"]	0
+X17	override	accept		https://gw.example.com/pa th	1
+X17	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/pa th"]	0
+X18	config-serverRoot	accept		https://my_host/gateway	0
+X18	builder-serverRoot	accept		https://my_host/gateway	0
+X18	backup0	accept		["https://my_host/gateway", "https://backup-ok.example.com/gateway"]	0
+X18	override	accept		https://my_host/gateway	1
+X18	backup1	accept		["https://backup-ok.example.com/gateway", "https://my_host/gateway"]	0
+X19	config-serverRoot	accept		https://gw..example.com/gateway	0
+X19	builder-serverRoot	accept		https://gw..example.com/gateway	0
+X19	backup0	accept		["https://gw..example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+X19	override	accept		https://gw..example.com/gateway	1
+X19	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw..example.com/gateway"]	0
+X20	config-serverRoot	reject	serverRoot 不是合法 URL: https://u:p@gw.example.com:8443:9/gateway		0
+X20	builder-serverRoot	reject	serverRoot 不是合法 URL: https://u:p@gw.example.com:8443:9/gateway		0
+X20	backup0	reject	backupServerRoots[0] 不是合法 URL: https://u:p@gw.example.com:8443:9/gateway		0
+X20	override	reject	serverRoot 不是合法 URL: https://u:p@gw.example.com:8443:9/gateway		0
+X20	backup1	reject	backupServerRoots[1] 不是合法 URL: https://u:p@gw.example.com:8443:9/gateway		0
+X21	config-serverRoot	accept		https:/	0
+X21	builder-serverRoot	accept		https:/	0
+X21	backup0	accept		["https:/", "https://backup-ok.example.com/gateway"]	0
+X21	override	accept		https:	1
+X21	backup1	accept		["https://backup-ok.example.com/gateway", "https:/"]	0
+X22	config-serverRoot	reject	serverRoot 不是合法 URL: https://u:p@[::1]abc/gateway		0
+X22	builder-serverRoot	reject	serverRoot 不是合法 URL: https://u:p@[::1]abc/gateway		0
+X22	backup0	reject	backupServerRoots[0] 不是合法 URL: https://u:p@[::1]abc/gateway		0
+X22	override	reject	serverRoot 不是合法 URL: https://u:p@[::1]abc/gateway		0
+X22	backup1	reject	backupServerRoots[1] 不是合法 URL: https://u:p@[::1]abc/gateway		0
+X23	config-serverRoot	accept		https://host	0
+X23	builder-serverRoot	accept		https://host	0
+X23	backup0	accept		["https://host", "https://backup-ok.example.com/gateway"]	0
+X23	override	accept		https://host	1
+X23	backup1	accept		["https://backup-ok.example.com/gateway", "https://host"]	0
+X24	config-serverRoot	accept		https://host	0
+X24	builder-serverRoot	accept		https://host	0
+X24	backup0	accept		["https://host", "https://backup-ok.example.com/gateway"]	0
+X24	override	accept		https://host	1
+X24	backup1	accept		["https://backup-ok.example.com/gateway", "https://host"]	0
+X25	config-serverRoot	reject	serverRoot 不是合法 URL: https://user:pw@[::1		0
+X25	builder-serverRoot	reject	serverRoot 不是合法 URL: https://user:pw@[::1		0
+X25	backup0	reject	backupServerRoots[0] 不是合法 URL: https://user:pw@[::1		0
+X25	override	reject	serverRoot 不是合法 URL: https://user:pw@[::1		0
+X25	backup1	reject	backupServerRoots[1] 不是合法 URL: https://user:pw@[::1		0
+X26	config-serverRoot	reject	serverRoot 不是合法 URL: https://user:pw@host:99999		0
+X26	builder-serverRoot	reject	serverRoot 不是合法 URL: https://user:pw@host:99999		0
+X26	backup0	reject	backupServerRoots[0] 不是合法 URL: https://user:pw@host:99999		0
+X26	override	reject	serverRoot 不是合法 URL: https://user:pw@host:99999		0
+X26	backup1	reject	backupServerRoots[1] 不是合法 URL: https://user:pw@host:99999		0
+X27	config-serverRoot	reject	serverRoot 不是合法 URL: https://user:pw@host:abc/gateway		0
+X27	builder-serverRoot	reject	serverRoot 不是合法 URL: https://user:pw@host:abc/gateway		0
+X27	backup0	reject	backupServerRoots[0] 不是合法 URL: https://user:pw@host:abc/gateway		0
+X27	override	reject	serverRoot 不是合法 URL: https://user:pw@host:abc/gateway		0
+X27	backup1	reject	backupServerRoots[1] 不是合法 URL: https://user:pw@host:abc/gateway		0
+X28	config-serverRoot	accept		https://host	0
+X28	builder-serverRoot	accept		https://host	0
+X28	backup0	accept		["https://host", "https://backup-ok.example.com/gateway"]	0
+X28	override	accept		https://host	1
+X28	backup1	accept		["https://backup-ok.example.com/gateway", "https://host"]	0
+X29	config-serverRoot	accept		https://host	0
+X29	builder-serverRoot	accept		https://host	0
+X29	backup0	accept		["https://host", "https://backup-ok.example.com/gateway"]	0
+X29	override	accept		https://host	1
+X29	backup1	accept		["https://backup-ok.example.com/gateway", "https://host"]	0
+X30	config-serverRoot	accept		https://host	0
+X30	builder-serverRoot	accept		https://host	0
+X30	backup0	accept		["https://host", "https://backup-ok.example.com/gateway"]	0
+X30	override	accept		https://host	1
+X30	backup1	accept		["https://backup-ok.example.com/gateway", "https://host"]	0
+X31	config-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://u:p@host?a=b@c		0
+X31	builder-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://u:p@host?a=b@c		0
+X31	backup0	reject	backupServerRoots[0] 不得含 query 或 fragment: https://u:p@host?a=b@c		0
+X31	override	reject	serverRoot 不得含 query 或 fragment: https://u:p@host?a=b@c		0
+X31	backup1	reject	backupServerRoots[1] 不得含 query 或 fragment: https://u:p@host?a=b@c		0
+X32	config-serverRoot	accept		https://host/path@x	0
+X32	builder-serverRoot	accept		https://host/path@x	0
+X32	backup0	accept		["https://host/path@x", "https://backup-ok.example.com/gateway"]	0
+X32	override	accept		https://host/path@x	1
+X32	backup1	accept		["https://backup-ok.example.com/gateway", "https://host/path@x"]	0
+X33	config-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://u:p@host#a@b		0
+X33	builder-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://u:p@host#a@b		0
+X33	backup0	reject	backupServerRoots[0] 不得含 query 或 fragment: https://u:p@host#a@b		0
+X33	override	reject	serverRoot 不得含 query 或 fragment: https://u:p@host#a@b		0
+X33	backup1	reject	backupServerRoots[1] 不得含 query 或 fragment: https://u:p@host#a@b		0
+X34	config-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://u:p@host?x=1#f		0
+X34	builder-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://u:p@host?x=1#f		0
+X34	backup0	reject	backupServerRoots[0] 不得含 query 或 fragment: https://u:p@host?x=1#f		0
+X34	override	reject	serverRoot 不得含 query 或 fragment: https://u:p@host?x=1#f		0
+X34	backup1	reject	backupServerRoots[1] 不得含 query 或 fragment: https://u:p@host?x=1#f		0
+X35	config-serverRoot	accept		https://host:8443	0
+X35	builder-serverRoot	accept		https://host:8443	0
+X35	backup0	accept		["https://host:8443", "https://backup-ok.example.com/gateway"]	0
+X35	override	accept		https://host:8443	1
+X35	backup1	accept		["https://backup-ok.example.com/gateway", "https://host:8443"]	0
+X36	config-serverRoot	accept		https://gw.example.com\\\\evil.example.com\\\\gateway	0
+X36	builder-serverRoot	accept		https://gw.example.com\\\\evil.example.com\\\\gateway	0
+X36	backup0	accept		["https://gw.example.com\\\\\\\\evil.example.com\\\\\\\\gateway", "https://backup-ok.example.com/gateway"]	0
+X36	override	accept		https://gw.example.com\\\\evil.example.com\\\\gateway	1
+X36	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com\\\\\\\\evil.example.com\\\\\\\\gateway"]	0
+X37	config-serverRoot	accept		https://gw.example.com/pa%40th	0
+X37	builder-serverRoot	accept		https://gw.example.com/pa%40th	0
+X37	backup0	accept		["https://gw.example.com/pa%40th", "https://backup-ok.example.com/gateway"]	0
+X37	override	accept		https://gw.example.com/pa%40th	1
+X37	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/pa%40th"]	0
+X38	config-serverRoot	accept		https://evil.example.com/gateway	0
+X38	builder-serverRoot	accept		https://evil.example.com/gateway	0
+X38	backup0	accept		["https://evil.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+X38	override	accept		https://evil.example.com/gateway	1
+X38	backup1	accept		["https://backup-ok.example.com/gateway", "https://evil.example.com/gateway"]	0
+X39	config-serverRoot	accept		https://host	0
+X39	builder-serverRoot	accept		https://host	0
+X39	backup0	accept		["https://host", "https://backup-ok.example.com/gateway"]	0
+X39	override	accept		https://host	1
+X39	backup1	accept		["https://backup-ok.example.com/gateway", "https://host"]	0
+X40	config-serverRoot	accept		https://host	0
+X40	builder-serverRoot	accept		https://host	0
+X40	backup0	accept		["https://host", "https://backup-ok.example.com/gateway"]	0
+X40	override	accept		https://host	1
+X40	backup1	accept		["https://backup-ok.example.com/gateway", "https://host"]	0
+X41	config-serverRoot	accept		https://gw.example.com:0/gateway	0
+X41	builder-serverRoot	accept		https://gw.example.com:0/gateway	0
+X41	backup0	accept		["https://gw.example.com:0/gateway", "https://backup-ok.example.com/gateway"]	0
+X41	override	accept		https://gw.example.com:0/gateway	1
+X41	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com:0/gateway"]	0
+X42	config-serverRoot	reject	serverRoot 不是合法 URL: https://u:p@127.0.0.1:99999/gateway		0
+X42	builder-serverRoot	reject	serverRoot 不是合法 URL: https://u:p@127.0.0.1:99999/gateway		0
+X42	backup0	reject	backupServerRoots[0] 不是合法 URL: https://u:p@127.0.0.1:99999/gateway		0
+X42	override	reject	serverRoot 不是合法 URL: https://u:p@127.0.0.1:99999/gateway		0
+X42	backup1	reject	backupServerRoots[1] 不是合法 URL: https://u:p@127.0.0.1:99999/gateway		0
+X43	config-serverRoot	accept		https://::ffff:1.2.3.4/gateway	0
+X43	builder-serverRoot	accept		https://::ffff:1.2.3.4/gateway	0
+X43	backup0	accept		["https://::ffff:1.2.3.4/gateway", "https://backup-ok.example.com/gateway"]	0
+X43	override	accept		https://::ffff:1.2.3.4/gateway	1
+X43	backup1	accept		["https://backup-ok.example.com/gateway", "https://::ffff:1.2.3.4/gateway"]	0
+X44	config-serverRoot	accept		https://0x7f.1/gateway	0
+X44	builder-serverRoot	accept		https://0x7f.1/gateway	0
+X44	backup0	accept		["https://0x7f.1/gateway", "https://backup-ok.example.com/gateway"]	0
+X44	override	accept		https://0x7f.1/gateway	1
+X44	backup1	accept		["https://backup-ok.example.com/gateway", "https://0x7f.1/gateway"]	0
+X45	config-serverRoot	reject	serverRoot 不是合法 URL: https://u:p@host:8443\\gateway		0
+X45	builder-serverRoot	reject	serverRoot 不是合法 URL: https://u:p@host:8443\\gateway		0
+X45	backup0	reject	backupServerRoots[0] 不是合法 URL: https://u:p@host:8443\\gateway		0
+X45	override	reject	serverRoot 不是合法 URL: https://u:p@host:8443\\gateway		0
+X45	backup1	reject	backupServerRoots[1] 不是合法 URL: https://u:p@host:8443\\gateway		0
+Y01	config-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: foo://		0
+Y01	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: foo://		0
+Y01	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: foo://		0
+Y01	override	reject	serverRoot 须为 HTTPS 绝对 URL: foo://		0
+Y01	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: foo://		0
+Y02	config-serverRoot	reject	serverRoot 不是合法 URL: https://		0
+Y02	builder-serverRoot	reject	serverRoot 不是合法 URL: https://		0
+Y02	backup0	reject	backupServerRoots[0] 不是合法 URL: https://		0
+Y02	override	reject	serverRoot 不是合法 URL: https://		0
+Y02	backup1	reject	backupServerRoots[1] 不是合法 URL: https://		0
+Y03	config-serverRoot	reject	serverRoot 不是合法 URL: https:example.com/gateway		0
+Y03	builder-serverRoot	reject	serverRoot 不是合法 URL: https:example.com/gateway		0
+Y03	backup0	reject	backupServerRoots[0] 不是合法 URL: https:example.com/gateway		0
+Y03	override	reject	serverRoot 不是合法 URL: https:example.com/gateway		0
+Y03	backup1	reject	backupServerRoots[1] 不是合法 URL: https:example.com/gateway		0
+Y04	config-serverRoot	reject	serverRoot 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+Y04	builder-serverRoot	reject	serverRoot 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+Y04	backup0	reject	backupServerRoots[0] 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+Y04	override	reject	serverRoot 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+Y04	backup1	reject	backupServerRoots[1] 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+Y05	config-serverRoot	accept		https://gw.example.com/gateway	0
+Y05	builder-serverRoot	accept		https://gw.example.com/gateway	0
+Y05	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+Y05	override	accept		https://gw.example.com/gateway	1
+Y05	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+Y06	config-serverRoot	accept		https://gw.example.com/gateway	0
+Y06	builder-serverRoot	accept		https://gw.example.com/gateway	0
+Y06	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+Y06	override	accept		https://gw.example.com/gateway	1
+Y06	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+Y07	config-serverRoot	accept		https://my_host/gateway	0
+Y07	builder-serverRoot	accept		https://my_host/gateway	0
+Y07	backup0	accept		["https://my_host/gateway", "https://backup-ok.example.com/gateway"]	0
+Y07	override	accept		https://my_host/gateway	1
+Y07	backup1	accept		["https://backup-ok.example.com/gateway", "https://my_host/gateway"]	0
+Y08	config-serverRoot	accept		https://gw..example.com/gateway	0
+Y08	builder-serverRoot	accept		https://gw..example.com/gateway	0
+Y08	backup0	accept		["https://gw..example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+Y08	override	accept		https://gw..example.com/gateway	1
+Y08	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw..example.com/gateway"]	0
+Y09	config-serverRoot	reject	serverRoot 不是合法 URL: https://gw.example.com:8443:9/gateway		0
+Y09	builder-serverRoot	reject	serverRoot 不是合法 URL: https://gw.example.com:8443:9/gateway		0
+Y09	backup0	reject	backupServerRoots[0] 不是合法 URL: https://gw.example.com:8443:9/gateway		0
+Y09	override	reject	serverRoot 不是合法 URL: https://gw.example.com:8443:9/gateway		0
+Y09	backup1	reject	backupServerRoots[1] 不是合法 URL: https://gw.example.com:8443:9/gateway		0
+Y10	config-serverRoot	reject	serverRoot 不是合法 URL: https://[::1]abc/gateway		0
+Y10	builder-serverRoot	reject	serverRoot 不是合法 URL: https://[::1]abc/gateway		0
+Y10	backup0	reject	backupServerRoots[0] 不是合法 URL: https://[::1]abc/gateway		0
+Y10	override	reject	serverRoot 不是合法 URL: https://[::1]abc/gateway		0
+Y10	backup1	reject	backupServerRoots[1] 不是合法 URL: https://[::1]abc/gateway		0
+Y11	config-serverRoot	reject	serverRoot 不是合法 URL: https://[::1/gateway?x=1		0
+Y11	builder-serverRoot	reject	serverRoot 不是合法 URL: https://[::1/gateway?x=1		0
+Y11	backup0	reject	backupServerRoots[0] 不是合法 URL: https://[::1/gateway?x=1		0
+Y11	override	reject	serverRoot 不是合法 URL: https://[::1/gateway?x=1		0
+Y11	backup1	reject	backupServerRoots[1] 不是合法 URL: https://[::1/gateway?x=1		0
+Y12	config-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com:abc/gateway		0
+Y12	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com:abc/gateway		0
+Y12	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com:abc/gateway		0
+Y12	override	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com:abc/gateway		0
+Y12	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com:abc/gateway		0
+Y13	config-serverRoot	reject	serverRoot 不是合法 URL: https://gw.example.com:abc		0
+Y13	builder-serverRoot	reject	serverRoot 不是合法 URL: https://gw.example.com:abc		0
+Y13	backup0	reject	backupServerRoots[0] 不是合法 URL: https://gw.example.com:abc		0
+Y13	override	reject	serverRoot 不是合法 URL: https://gw.example.com:abc		0
+Y13	backup1	reject	backupServerRoots[1] 不是合法 URL: https://gw.example.com:abc		0
+Y14	config-serverRoot	reject	serverRoot 不是合法 URL: https:///gateway		0
+Y14	builder-serverRoot	reject	serverRoot 不是合法 URL: https:///gateway		0
+Y14	backup0	reject	backupServerRoots[0] 不是合法 URL: https:///gateway		0
+Y14	override	reject	serverRoot 不是合法 URL: https:///gateway		0
+Y14	backup1	reject	backupServerRoots[1] 不是合法 URL: https:///gateway		0
+Y15	config-serverRoot	reject	serverRoot 不是合法 URL: https:///gateway		0
+Y15	builder-serverRoot	reject	serverRoot 不是合法 URL: https:///gateway		0
+Y15	backup0	reject	backupServerRoots[0] 不是合法 URL: https:///gateway		0
+Y15	override	reject	serverRoot 不是合法 URL: https:///gateway		0
+Y15	backup1	reject	backupServerRoots[1] 不是合法 URL: https:///gateway		0
+Y16	config-serverRoot	reject	serverRoot 不是合法 URL: https://////gateway		0
+Y16	builder-serverRoot	reject	serverRoot 不是合法 URL: https://////gateway		0
+Y16	backup0	reject	backupServerRoots[0] 不是合法 URL: https://////gateway		0
+Y16	override	reject	serverRoot 不是合法 URL: https://////gateway		0
+Y16	backup1	reject	backupServerRoots[1] 不是合法 URL: https://////gateway		0
+Y17	config-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: ftp://		0
+Y17	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: ftp://		0
+Y17	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: ftp://		0
+Y17	override	reject	serverRoot 须为 HTTPS 绝对 URL: ftp://		0
+Y17	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: ftp://		0
+Y18	config-serverRoot	reject	serverRoot 不是合法 URL: https://gw.example.com:99999/gateway?		0
+Y18	builder-serverRoot	reject	serverRoot 不是合法 URL: https://gw.example.com:99999/gateway?		0
+Y18	backup0	reject	backupServerRoots[0] 不是合法 URL: https://gw.example.com:99999/gateway?		0
+Y18	override	reject	serverRoot 不是合法 URL: https://gw.example.com:99999/gateway?		0
+Y18	backup1	reject	backupServerRoots[1] 不是合法 URL: https://gw.example.com:99999/gateway?		0
+Y19	config-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://gw example.com/gateway#f		0
+Y19	builder-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://gw example.com/gateway#f		0
+Y19	backup0	reject	backupServerRoots[0] 不得含 query 或 fragment: https://gw example.com/gateway#f		0
+Y19	override	reject	serverRoot 不得含 query 或 fragment: https://gw example.com/gateway#f		0
+Y19	backup1	reject	backupServerRoots[1] 不得含 query 或 fragment: https://gw example.com/gateway#f		0
+Y20	config-serverRoot	accept		https://gw.example.com\\\\evil.example.com/gateway	0
+Y20	builder-serverRoot	accept		https://gw.example.com\\\\evil.example.com/gateway	0
+Y20	backup0	accept		["https://gw.example.com\\\\\\\\evil.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+Y20	override	accept		https://gw.example.com\\\\evil.example.com/gateway	1
+Y20	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com\\\\\\\\evil.example.com/gateway"]	0
+Y21	config-serverRoot	reject	serverRoot 不是合法 URL: https://gw.example.com:443:443/gateway		0
+Y21	builder-serverRoot	reject	serverRoot 不是合法 URL: https://gw.example.com:443:443/gateway		0
+Y21	backup0	reject	backupServerRoots[0] 不是合法 URL: https://gw.example.com:443:443/gateway		0
+Y21	override	reject	serverRoot 不是合法 URL: https://gw.example.com:443:443/gateway		0
+Y21	backup1	reject	backupServerRoots[1] 不是合法 URL: https://gw.example.com:443:443/gateway		0
+Y22	config-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: HTTP://gw.example.com/gateway		0
+Y22	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: HTTP://gw.example.com/gateway		0
+Y22	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: HTTP://gw.example.com/gateway		0
+Y22	override	reject	serverRoot 须为 HTTPS 绝对 URL: HTTP://gw.example.com/gateway		0
+Y22	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: HTTP://gw.example.com/gateway		0
+Y23	config-serverRoot	accept		https://gw.example.com/gateway	0
+Y23	builder-serverRoot	accept		https://gw.example.com/gateway	0
+Y23	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+Y23	override	accept		https://gw.example.com/gateway	1
+Y23	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+Y24	config-serverRoot	accept		https://example.com/gateway	0
+Y24	builder-serverRoot	accept		https://example.com/gateway	0
+Y24	backup0	accept		["https://example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+Y24	override	accept		https://example.com/gateway	1
+Y24	backup1	accept		["https://backup-ok.example.com/gateway", "https://example.com/gateway"]	0
+Y25	config-serverRoot	accept		https://gw.example.com/../gateway	0
+Y25	builder-serverRoot	accept		https://gw.example.com/../gateway	0
+Y25	backup0	accept		["https://gw.example.com/../gateway", "https://backup-ok.example.com/gateway"]	0
+Y25	override	accept		https://gw.example.com/../gateway	1
+Y25	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/../gateway"]	0
+Y26	config-serverRoot	accept		https://gw.example.com/./gateway	0
+Y26	builder-serverRoot	accept		https://gw.example.com/./gateway	0
+Y26	backup0	accept		["https://gw.example.com/./gateway", "https://backup-ok.example.com/gateway"]	0
+Y26	override	accept		https://gw.example.com/./gateway	1
+Y26	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/./gateway"]	0
+Y27	config-serverRoot	accept		https://gw.example.com:8443/gateway	0
+Y27	builder-serverRoot	accept		https://gw.example.com:8443/gateway	0
+Y27	backup0	accept		["https://gw.example.com:8443/gateway", "https://backup-ok.example.com/gateway"]	0
+Y27	override	accept		https://gw.example.com:8443/gateway	1
+Y27	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com:8443/gateway"]	0
+Y28	config-serverRoot	accept		https://gw.example.com/gateway	0
+Y28	builder-serverRoot	accept		https://gw.example.com/gateway	0
+Y28	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+Y28	override	accept		https://gw.example.com/gateway	1
+Y28	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+Y29	config-serverRoot	accept		https://gw.example.com/gwyard	0
+Y29	builder-serverRoot	accept		https://gw.example.com/gwyard	0
+Y29	backup0	accept		["https://gw.example.com/gwyard", "https://backup-ok.example.com/gateway"]	0
+Y29	override	accept		https://gw.example.com/gwyard	1
+Y29	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gwyard"]	0
+Y30	config-serverRoot	reject	serverRoot 不是合法 URL: https://gw.example.com:abc/gateway		0
+Y30	builder-serverRoot	reject	serverRoot 不是合法 URL: https://gw.example.com:abc/gateway		0
+Y30	backup0	reject	backupServerRoots[0] 不是合法 URL: https://gw.example.com:abc/gateway		0
+Y30	override	reject	serverRoot 不是合法 URL: https://gw.example.com:abc/gateway		0
+Y30	backup1	reject	backupServerRoots[1] 不是合法 URL: https://gw.example.com:abc/gateway		0
+Y31	config-serverRoot	accept		https://gw.example.com/%2e%2e/gateway	0
+Y31	builder-serverRoot	accept		https://gw.example.com/%2e%2e/gateway	0
+Y31	backup0	accept		["https://gw.example.com/%2e%2e/gateway", "https://backup-ok.example.com/gateway"]	0
+Y31	override	accept		https://gw.example.com/%2e%2e/gateway	1
+Y31	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/%2e%2e/gateway"]	0
+Y32	config-serverRoot	accept		https://gw.example.com/gateway	0
+Y32	builder-serverRoot	accept		https://gw.example.com/gateway	0
+Y32	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+Y32	override	accept		https://gw.example.com/gateway	1
+Y32	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0
+Y33	config-serverRoot	accept		https://gw.example.com/gateway	0
+Y33	builder-serverRoot	accept		https://gw.example.com/gateway	0
+Y33	backup0	accept		["https://gw.example.com/gateway", "https://backup-ok.example.com/gateway"]	0
+Y33	override	accept		https://gw.example.com/gateway	1
+Y33	backup1	accept		["https://backup-ok.example.com/gateway", "https://gw.example.com/gateway"]	0

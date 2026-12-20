@@ -1,0 +1,13 @@
+java rows(with AT in raw): 918 {'accept': 54, 'reject': 864}
+  accepted (probe:entries): {'A12': 9, 'A13': 9, 'A14': 9, 'A15': 9, 'A16': 9, 'A17': 9}
+  reject msgs containing '@' (probe:rows): {'X31': 9, 'X33': 9}
+  credential token found in reject msg: 162
+    LEAK ('C01', 'json-serverRoot', 'user', 'serverRoot 不得含 user-info: gw.example.com')
+    LEAK ('C01', 'builder-serverRoot', 'user', 'serverRoot 不得含 user-info: gw.example.com')
+    LEAK ('C01', 'client-builder-serverRoot', 'user', 'serverRoot 不得含 user-info: gw.example.com')
+    LEAK ('C01', 'json-backup0', 'user', 'backupServerRoots[0] 不得含 user-info: gw.example.com')
+    LEAK ('C01', 'builder-backup0', 'user', 'backupServerRoots[0] 不得含 user-info: gw.example.com')
+    LEAK ('C01', 'request-buildRequest', 'user', 'serverRoot 不得含 user-info: gw.example.com')
+    LEAK ('C01', 'request-execute', 'user', 'serverRoot 不得含 user-info: gw.example.com')
+    LEAK ('C01', 'json-backup1', 'user', 'backupServerRoots[1] 不得含 user-info: gw.example.com')
+  reject rows with delivery>0: 0

@@ -1,0 +1,13 @@
+py rows(with AT in raw): 510 {'accept': 35, 'reject': 475}
+  accepted (probe:entries): {'A12': 5, 'A13': 5, 'A14': 5, 'A15': 5, 'A16': 5, 'A17': 5, 'C18': 5}
+  reject msgs containing '@' (probe:rows): {'X31': 5, 'X33': 5}
+  credential token found in reject msg: 90
+    LEAK ('C01', 'config-serverRoot', 'user', 'serverRoot 不得含 user-info: gw.example.com')
+    LEAK ('C01', 'builder-serverRoot', 'user', 'serverRoot 不得含 user-info: gw.example.com')
+    LEAK ('C01', 'backup0', 'user', 'backupServerRoots[0] 不得含 user-info: gw.example.com')
+    LEAK ('C01', 'override', 'user', 'serverRoot 不得含 user-info: gw.example.com')
+    LEAK ('C01', 'backup1', 'user', 'backupServerRoots[1] 不得含 user-info: gw.example.com')
+    LEAK ('C02', 'config-serverRoot', 'user', 'serverRoot 不得含 user-info: gw.example.com')
+    LEAK ('C02', 'builder-serverRoot', 'user', 'serverRoot 不得含 user-info: gw.example.com')
+    LEAK ('C02', 'backup0', 'user', 'backupServerRoots[0] 不得含 user-info: gw.example.com')
+  reject rows with delivery>0: 0
