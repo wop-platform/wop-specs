@@ -1,0 +1,107 @@
+name: conformance
+
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'conformance/**'
+      - '.github/workflows/conformance.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: conformance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Clone six SDK repos (origin/main)
+        run: |
+          mkdir -p "$RUNNER_TEMP/sdk-clones"
+          for repo in wop-typescript-sdk wop-python-sdk wop-go-sdk wop-java-sdk wop-dotnet-sdk wop-php-sdk; do
+            git clone --depth 1 "https://github.com/wop-platform/$repo.git" "$RUNNER_TEMP/sdk-clones/$repo"
+          done
+          echo "CONFORMANCE_SDK_CLONES_DIR=$RUNNER_TEMP/sdk-clones" >> "$GITHUB_ENV"
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10.28.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - uses: astral-sh/setup-uv@v7
+      - name: Python 3.14 (uv)
+        run: |
+          uv python install 3.14
+          echo "WOP_CONF_PYTHON=$(uv python find 3.14)" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.27'
+          cache: false
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Java ~/.m2 prewarm
+        run: |
+          (cd "$RUNNER_TEMP/sdk-clones/wop-java-sdk" && mvn -B -ntp -pl wop-sdk-core compile)
+          jar="$HOME/.m2/repository/org/bouncycastle/bcprov-jdk18on/1.85/bcprov-jdk18on-1.85.jar"
+          if [ ! -f "$jar" ]; then
+            mvn -B -ntp dependency:get -Dartifact=org.bouncycastle:bcprov-jdk18on:1.85
+          fi
+          test -f "$jar"
+          {
+            echo "MVN=$(command -v mvn)"
+            echo "BCP_JAR=$jar"
+          } >> "$GITHUB_ENV"
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+      - name: .NET path
+        run: echo "DOTNET=$(command -v dotnet)" >> "$GITHUB_ENV"
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: openssl, curl
+          tools: composer:v2
+          coverage: none
+      - name: PHP / Composer paths
+        run: |
+          {
+            echo "PHP=$(command -v php)"
+            echo "COMPOSER=$(command -v composer)"
+          } >> "$GITHUB_ENV"
+
+      - name: Run conformance (six SDKs, origin/main)
+        run: conformance/run --out "$RUNNER_TEMP/conformance-out"
+
+      - name: Report
+        if: always()
+        run: |
+          out="$RUNNER_TEMP/conformance-out"
+          if [ -f "$out/report.md" ]; then
+            cat "$out/report.md"
+            cat "$out/report.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Failure logs
+        if: failure()
+        run: |
+          for f in "$RUNNER_TEMP/conformance-out"/*.log; do
+            [ -e "$f" ] || continue
+            echo "===== tail -n 80 $f"
+            tail -n 80 "$f"
+          done
