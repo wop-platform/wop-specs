@@ -7,7 +7,7 @@ CONFORMANCE_SDK_CLONES_DIR=<六个 SDK 主 clone 所在目录> conformance/run -
 cp "$TMPDIR"/conformance-golden-full/{ts,python,go,java,dotnet,php}.tsv conformance/golden/
 ```
 
-跑的日期：2026-12-20 13:09:41–13:12:40（CST），并发 2。跑时 `uptime`：`13:09  up 25 days, 16:28, 27 users, load averages: 12.90 18.39 18.61`。首轮跑 ts/python/go/java/dotnet（ts 主 clone fetch 瞬时失败未产出），随后补跑 ts 与 php。
+跑的日期：2026-12-20 13:09:41–13:12:40（CST），并发 2；PHP 金标在 wop-php-sdk#48 合入后于 13:33:19–13:33:41 按 origin/main 单独重跑（并发 1，21s：prepare 15s、run 2s）定稿。跑时 `uptime`：首轮 `13:09  up 25 days, 16:28, 27 users, load averages: 12.90 18.39 18.61`；PHP 重跑 `13:33  up 25 days, 16:52, 26 users, load averages: 17.03 18.89 18.43`。首轮跑 ts/python/go/java/dotnet（ts 主 clone fetch 瞬时失败未产出），随后补跑 ts 与 php。
 
 ## 各仓 main 提交
 
@@ -18,7 +18,7 @@ cp "$TMPDIR"/conformance-golden-full/{ts,python,go,java,dotnet,php}.tsv conforma
 | go | wop-go-sdk | `9ef649fa` | fix(config): 网关地址拒绝消息照旧回显不含 @ 的原串 (#53) |
 | java | wop-java-sdk | `b2641f30` | Merge pull request #71 from wop-platform/fix/20261219-userinfo-host-only |
 | dotnet | wop-dotnet-sdk | `27ac0026` | Merge pull request #75 from wop-platform/fix-gateway-url-reject |
-| php | wop-php-sdk | `fc73c7bb` | fix(config): 直接构造入口仅保留回环 HTTP 地址回退（PR #48 head，合入后按 origin/main 重跑定稿；合入前 origin/main 为 26451b5） |
+| php | wop-php-sdk | `6065ca2f` | fix(config): 直接构造入口仅保留回环 HTTP 地址回退 (#48) |
 
 ## 耗时（并发 2）
 
@@ -59,7 +59,7 @@ python、dotnet 的 run 时间与机器负载强相关（load 60 时 dotnet run 
 - go：新增 1065 行；旧行零差异。
 - java：新增 639 行；旧行零差异。
 - dotnet：新增 355 行；旧行零差异。
-- php：新增 710 行；旧行变化来自 wop-php-sdk#46 与 follow-up #48。新增 71 条中 T01–T07、G01–G10、Z34 的 3 个 direct 入口由 #46 的 accept 改为 #48 的 reject（54 行），与 QA R8（`/tmp/qa-r8/item60/php/extra-head.tsv`，#46 head 852b5d1）相比只有这 54 行 direct 变化；非 direct 行全部一致，回环地址 direct 仍 accept。
+- php：新增 710 行；旧行变化来自 wop-php-sdk#46 与 #48。按 origin/main `6065ca2f` 重跑，与 QA R8（`/tmp/qa-r8/item60/php/extra-head.tsv`，#46 head 852b5d1）相比仅 T01–T07、G01–G10、Z34 的 3 个 direct 入口由 accept 改为 reject（18 条 × 3 = 54 行）；非 direct 行全部一致，这 18 条及回环地址 direct 均符合 #48 预期，回环地址（A09/A10 等）direct 仍 accept。
 
 ## 与 QA R3 合并后表的差异（历史，164 条时）
 
