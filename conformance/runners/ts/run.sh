@@ -10,5 +10,5 @@ tmp="$(mktemp -d "${TMPDIR:-/tmp}/ts-probe.XXXXXX")"
 trap 'rm -rf "$tmp"' EXIT
 cd "$tree"
 node --import tsx "$here/probe.mjs" "$tree" main "$tmp" \
-  "$probes/official-A-B-C.jsonl" "$probes/D.tsv" "$probes/probes-X.tsv" "$probes/probes-Y.tsv"
+  "$probes/official-A-B-C.jsonl" "$probes/D.tsv" "$probes/probes-X.tsv" "$probes/probes-Y.tsv" "$probes/probes-STUZ.tsv"
 mv "$tmp/probe-main.tsv" "$out/ts.tsv"

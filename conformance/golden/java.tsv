@@ -1474,3 +1474,642 @@ Y33	request-buildRequest	reject	serverRoot 不得含 query 或 fragment: https:/
 Y33	request-execute	reject	serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway#		0
 Y33	json-backup1	reject	backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway#		0
 Y33	builder-backup1	reject	backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway#		0
+S01	json-serverRoot	reject	serverRoot 不是合法 URL: https:///gateway		0
+S01	builder-serverRoot	reject	serverRoot 不是合法 URL: https:///gateway		0
+S01	client-builder-serverRoot	reject	serverRoot 不是合法 URL: https:///gateway		0
+S01	json-backup0	reject	backupServerRoots[0] 不是合法 URL: https:///gateway		0
+S01	builder-backup0	reject	backupServerRoots[0] 不是合法 URL: https:///gateway		0
+S01	request-buildRequest	reject	serverRoot 不是合法 URL: https:///gateway		0
+S01	request-execute	reject	serverRoot 不是合法 URL: https:///gateway		0
+S01	json-backup1	reject	backupServerRoots[1] 不是合法 URL: https:///gateway		0
+S01	builder-backup1	reject	backupServerRoots[1] 不是合法 URL: https:///gateway		0
+S02	json-serverRoot	reject	serverRoot 不是合法 URL: https://////gateway		0
+S02	builder-serverRoot	reject	serverRoot 不是合法 URL: https://////gateway		0
+S02	client-builder-serverRoot	reject	serverRoot 不是合法 URL: https://////gateway		0
+S02	json-backup0	reject	backupServerRoots[0] 不是合法 URL: https://////gateway		0
+S02	builder-backup0	reject	backupServerRoots[0] 不是合法 URL: https://////gateway		0
+S02	request-buildRequest	reject	serverRoot 不是合法 URL: https://////gateway		0
+S02	request-execute	reject	serverRoot 不是合法 URL: https://////gateway		0
+S02	json-backup1	reject	backupServerRoots[1] 不是合法 URL: https://////gateway		0
+S02	builder-backup1	reject	backupServerRoots[1] 不是合法 URL: https://////gateway		0
+S03	json-serverRoot	reject	serverRoot 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	builder-serverRoot	reject	serverRoot 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	client-builder-serverRoot	reject	serverRoot 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	json-backup0	reject	backupServerRoots[0] 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	builder-backup0	reject	backupServerRoots[0] 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	request-buildRequest	reject	serverRoot 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	request-execute	reject	serverRoot 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	json-backup1	reject	backupServerRoots[1] 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	builder-backup1	reject	backupServerRoots[1] 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S04	json-serverRoot	reject	serverRoot 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	builder-serverRoot	reject	serverRoot 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	client-builder-serverRoot	reject	serverRoot 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	json-backup0	reject	backupServerRoots[0] 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	builder-backup0	reject	backupServerRoots[0] 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	request-buildRequest	reject	serverRoot 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	request-execute	reject	serverRoot 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	json-backup1	reject	backupServerRoots[1] 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	builder-backup1	reject	backupServerRoots[1] 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S05	json-serverRoot	reject	serverRoot 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	builder-serverRoot	reject	serverRoot 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	client-builder-serverRoot	reject	serverRoot 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	json-backup0	reject	backupServerRoots[0] 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	builder-backup0	reject	backupServerRoots[0] 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	request-buildRequest	reject	serverRoot 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	request-execute	reject	serverRoot 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	json-backup1	reject	backupServerRoots[1] 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	builder-backup1	reject	backupServerRoots[1] 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S06	json-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL		0
+S06	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL		0
+S06	client-builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL		0
+S06	json-backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL		0
+S06	builder-backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL		0
+S06	request-buildRequest	reject	serverRoot 须为 HTTPS 绝对 URL		0
+S06	request-execute	reject	serverRoot 须为 HTTPS 绝对 URL		0
+S06	json-backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL		0
+S06	builder-backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL		0
+T01	json-serverRoot	reject	serverRoot 不是合法 URL: https:/gw.example.com		0
+T01	builder-serverRoot	reject	serverRoot 不是合法 URL: https:/gw.example.com		0
+T01	client-builder-serverRoot	reject	serverRoot 不是合法 URL: https:/gw.example.com		0
+T01	json-backup0	reject	backupServerRoots[0] 不是合法 URL: https:/gw.example.com		0
+T01	builder-backup0	reject	backupServerRoots[0] 不是合法 URL: https:/gw.example.com		0
+T01	request-buildRequest	reject	serverRoot 不是合法 URL: https:/gw.example.com		0
+T01	request-execute	reject	serverRoot 不是合法 URL: https:/gw.example.com		0
+T01	json-backup1	reject	backupServerRoots[1] 不是合法 URL: https:/gw.example.com		0
+T01	builder-backup1	reject	backupServerRoots[1] 不是合法 URL: https:/gw.example.com		0
+T02	json-serverRoot	reject	serverRoot 不是合法 URL: https:gw.example.com		0
+T02	builder-serverRoot	reject	serverRoot 不是合法 URL: https:gw.example.com		0
+T02	client-builder-serverRoot	reject	serverRoot 不是合法 URL: https:gw.example.com		0
+T02	json-backup0	reject	backupServerRoots[0] 不是合法 URL: https:gw.example.com		0
+T02	builder-backup0	reject	backupServerRoots[0] 不是合法 URL: https:gw.example.com		0
+T02	request-buildRequest	reject	serverRoot 不是合法 URL: https:gw.example.com		0
+T02	request-execute	reject	serverRoot 不是合法 URL: https:gw.example.com		0
+T02	json-backup1	reject	backupServerRoots[1] 不是合法 URL: https:gw.example.com		0
+T02	builder-backup1	reject	backupServerRoots[1] 不是合法 URL: https:gw.example.com		0
+T03	json-serverRoot	reject	serverRoot 不得含 query 或 fragment: https:/gw.example.com/gateway?x=1		0
+T03	builder-serverRoot	reject	serverRoot 不得含 query 或 fragment: https:/gw.example.com/gateway?x=1		0
+T03	client-builder-serverRoot	reject	serverRoot 不得含 query 或 fragment: https:/gw.example.com/gateway?x=1		0
+T03	json-backup0	reject	backupServerRoots[0] 不得含 query 或 fragment: https:/gw.example.com/gateway?x=1		0
+T03	builder-backup0	reject	backupServerRoots[0] 不得含 query 或 fragment: https:/gw.example.com/gateway?x=1		0
+T03	request-buildRequest	reject	serverRoot 不得含 query 或 fragment: https:/gw.example.com/gateway?x=1		0
+T03	request-execute	reject	serverRoot 不得含 query 或 fragment: https:/gw.example.com/gateway?x=1		0
+T03	json-backup1	reject	backupServerRoots[1] 不得含 query 或 fragment: https:/gw.example.com/gateway?x=1		0
+T03	builder-backup1	reject	backupServerRoots[1] 不得含 query 或 fragment: https:/gw.example.com/gateway?x=1		0
+T04	json-serverRoot	reject	serverRoot 不是合法 URL: https:/\\evil.example.com/gateway		0
+T04	builder-serverRoot	reject	serverRoot 不是合法 URL: https:/\\evil.example.com/gateway		0
+T04	client-builder-serverRoot	reject	serverRoot 不是合法 URL: https:/\\evil.example.com/gateway		0
+T04	json-backup0	reject	backupServerRoots[0] 不是合法 URL: https:/\\evil.example.com/gateway		0
+T04	builder-backup0	reject	backupServerRoots[0] 不是合法 URL: https:/\\evil.example.com/gateway		0
+T04	request-buildRequest	reject	serverRoot 不是合法 URL: https:/\\evil.example.com/gateway		0
+T04	request-execute	reject	serverRoot 不是合法 URL: https:/\\evil.example.com/gateway		0
+T04	json-backup1	reject	backupServerRoots[1] 不是合法 URL: https:/\\evil.example.com/gateway		0
+T04	builder-backup1	reject	backupServerRoots[1] 不是合法 URL: https:/\\evil.example.com/gateway		0
+T05	json-serverRoot	reject	serverRoot 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	builder-serverRoot	reject	serverRoot 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	client-builder-serverRoot	reject	serverRoot 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	json-backup0	reject	backupServerRoots[0] 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	builder-backup0	reject	backupServerRoots[0] 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	request-buildRequest	reject	serverRoot 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	request-execute	reject	serverRoot 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	json-backup1	reject	backupServerRoots[1] 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	builder-backup1	reject	backupServerRoots[1] 不是合法 URL: https:\\gw.example.com\\gateway		0
+T06	json-serverRoot	reject	serverRoot 不是合法 URL: https:example.com/gateway		0
+T06	builder-serverRoot	reject	serverRoot 不是合法 URL: https:example.com/gateway		0
+T06	client-builder-serverRoot	reject	serverRoot 不是合法 URL: https:example.com/gateway		0
+T06	json-backup0	reject	backupServerRoots[0] 不是合法 URL: https:example.com/gateway		0
+T06	builder-backup0	reject	backupServerRoots[0] 不是合法 URL: https:example.com/gateway		0
+T06	request-buildRequest	reject	serverRoot 不是合法 URL: https:example.com/gateway		0
+T06	request-execute	reject	serverRoot 不是合法 URL: https:example.com/gateway		0
+T06	json-backup1	reject	backupServerRoots[1] 不是合法 URL: https:example.com/gateway		0
+T06	builder-backup1	reject	backupServerRoots[1] 不是合法 URL: https:example.com/gateway		0
+T07	json-serverRoot	reject	serverRoot 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	builder-serverRoot	reject	serverRoot 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	client-builder-serverRoot	reject	serverRoot 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	json-backup0	reject	backupServerRoots[0] 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	builder-backup0	reject	backupServerRoots[0] 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	request-buildRequest	reject	serverRoot 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	request-execute	reject	serverRoot 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	json-backup1	reject	backupServerRoots[1] 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	builder-backup1	reject	backupServerRoots[1] 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+U01	json-serverRoot	reject	serverRoot 不是合法 URL		0
+U01	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+U01	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+U01	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+U01	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+U01	request-buildRequest	reject	serverRoot 不是合法 URL		0
+U01	request-execute	reject	serverRoot 不是合法 URL		0
+U01	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+U01	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+U02	json-serverRoot	reject	serverRoot 不是合法 URL		0
+U02	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+U02	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+U02	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+U02	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+U02	request-buildRequest	reject	serverRoot 不是合法 URL		0
+U02	request-execute	reject	serverRoot 不是合法 URL		0
+U02	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+U02	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+U03	json-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL		0
+U03	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL		0
+U03	client-builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL		0
+U03	json-backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL		0
+U03	builder-backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL		0
+U03	request-buildRequest	reject	serverRoot 须为 HTTPS 绝对 URL		0
+U03	request-execute	reject	serverRoot 须为 HTTPS 绝对 URL		0
+U03	json-backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL		0
+U03	builder-backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL		0
+U04	json-serverRoot	reject	serverRoot 不是合法 URL		0
+U04	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+U04	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+U04	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+U04	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+U04	request-buildRequest	reject	serverRoot 不是合法 URL		0
+U04	request-execute	reject	serverRoot 不是合法 URL		0
+U04	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+U04	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+U05	json-serverRoot	reject	serverRoot 不是合法 URL: https://:		0
+U05	builder-serverRoot	reject	serverRoot 不是合法 URL: https://:		0
+U05	client-builder-serverRoot	reject	serverRoot 不是合法 URL: https://:		0
+U05	json-backup0	reject	backupServerRoots[0] 不是合法 URL: https://:		0
+U05	builder-backup0	reject	backupServerRoots[0] 不是合法 URL: https://:		0
+U05	request-buildRequest	reject	serverRoot 不是合法 URL: https://:		0
+U05	request-execute	reject	serverRoot 不是合法 URL: https://:		0
+U05	json-backup1	reject	backupServerRoots[1] 不是合法 URL: https://:		0
+U05	builder-backup1	reject	backupServerRoots[1] 不是合法 URL: https://:		0
+U06	json-serverRoot	reject	serverRoot 不是合法 URL: https://:443		0
+U06	builder-serverRoot	reject	serverRoot 不是合法 URL: https://:443		0
+U06	client-builder-serverRoot	reject	serverRoot 不是合法 URL: https://:443		0
+U06	json-backup0	reject	backupServerRoots[0] 不是合法 URL: https://:443		0
+U06	builder-backup0	reject	backupServerRoots[0] 不是合法 URL: https://:443		0
+U06	request-buildRequest	reject	serverRoot 不是合法 URL: https://:443		0
+U06	request-execute	reject	serverRoot 不是合法 URL: https://:443		0
+U06	json-backup1	reject	backupServerRoots[1] 不是合法 URL: https://:443		0
+U06	builder-backup1	reject	backupServerRoots[1] 不是合法 URL: https://:443		0
+U07	json-serverRoot	reject	serverRoot 不得含 user-info		0
+U07	builder-serverRoot	reject	serverRoot 不得含 user-info		0
+U07	client-builder-serverRoot	reject	serverRoot 不得含 user-info		0
+U07	json-backup0	reject	backupServerRoots[0] 不得含 user-info		0
+U07	builder-backup0	reject	backupServerRoots[0] 不得含 user-info		0
+U07	request-buildRequest	reject	serverRoot 不得含 user-info		0
+U07	request-execute	reject	serverRoot 不得含 user-info		0
+U07	json-backup1	reject	backupServerRoots[1] 不得含 user-info		0
+U07	builder-backup1	reject	backupServerRoots[1] 不得含 user-info		0
+U08	json-serverRoot	reject	serverRoot 不是合法 URL: https://:443/gateway		0
+U08	builder-serverRoot	reject	serverRoot 不是合法 URL: https://:443/gateway		0
+U08	client-builder-serverRoot	reject	serverRoot 不是合法 URL: https://:443/gateway		0
+U08	json-backup0	reject	backupServerRoots[0] 不是合法 URL: https://:443/gateway		0
+U08	builder-backup0	reject	backupServerRoots[0] 不是合法 URL: https://:443/gateway		0
+U08	request-buildRequest	reject	serverRoot 不是合法 URL: https://:443/gateway		0
+U08	request-execute	reject	serverRoot 不是合法 URL: https://:443/gateway		0
+U08	json-backup1	reject	backupServerRoots[1] 不是合法 URL: https://:443/gateway		0
+U08	builder-backup1	reject	backupServerRoots[1] 不是合法 URL: https://:443/gateway		0
+U09	json-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://:443		0
+U09	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://:443		0
+U09	client-builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://:443		0
+U09	json-backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://:443		0
+U09	builder-backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://:443		0
+U09	request-buildRequest	reject	serverRoot 须为 HTTPS 绝对 URL: http://:443		0
+U09	request-execute	reject	serverRoot 须为 HTTPS 绝对 URL: http://:443		0
+U09	json-backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://:443		0
+U09	builder-backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://:443		0
+U10	json-serverRoot	reject	serverRoot 不是合法 URL: https://:		0
+U10	builder-serverRoot	reject	serverRoot 不是合法 URL: https://:		0
+U10	client-builder-serverRoot	reject	serverRoot 不是合法 URL: https://:		0
+U10	json-backup0	reject	backupServerRoots[0] 不是合法 URL: https://:		0
+U10	builder-backup0	reject	backupServerRoots[0] 不是合法 URL: https://:		0
+U10	request-buildRequest	reject	serverRoot 不是合法 URL: https://:		0
+U10	request-execute	reject	serverRoot 不是合法 URL: https://:		0
+U10	json-backup1	reject	backupServerRoots[1] 不是合法 URL: https://:		0
+U10	builder-backup1	reject	backupServerRoots[1] 不是合法 URL: https://:		0
+U11	json-serverRoot	reject	serverRoot 不是合法 URL: https://:		0
+U11	builder-serverRoot	reject	serverRoot 不是合法 URL: https://:		0
+U11	client-builder-serverRoot	reject	serverRoot 不是合法 URL: https://:		0
+U11	json-backup0	reject	backupServerRoots[0] 不是合法 URL: https://:		0
+U11	builder-backup0	reject	backupServerRoots[0] 不是合法 URL: https://:		0
+U11	request-buildRequest	reject	serverRoot 不是合法 URL: https://:		0
+U11	request-execute	reject	serverRoot 不是合法 URL: https://:		0
+U11	json-backup1	reject	backupServerRoots[1] 不是合法 URL: https://:		0
+U11	builder-backup1	reject	backupServerRoots[1] 不是合法 URL: https://:		0
+U12	json-serverRoot	reject	serverRoot 不得含 user-info		0
+U12	builder-serverRoot	reject	serverRoot 不得含 user-info		0
+U12	client-builder-serverRoot	reject	serverRoot 不得含 user-info		0
+U12	json-backup0	reject	backupServerRoots[0] 不得含 user-info		0
+U12	builder-backup0	reject	backupServerRoots[0] 不得含 user-info		0
+U12	request-buildRequest	reject	serverRoot 不得含 user-info		0
+U12	request-execute	reject	serverRoot 不得含 user-info		0
+U12	json-backup1	reject	backupServerRoots[1] 不得含 user-info		0
+U12	builder-backup1	reject	backupServerRoots[1] 不得含 user-info		0
+G01	json-serverRoot	reject	serverRoot 不是合法 URL: http://gw.example.com/a b		0
+G01	builder-serverRoot	reject	serverRoot 不是合法 URL: http://gw.example.com/a b		0
+G01	client-builder-serverRoot	reject	serverRoot 不是合法 URL: http://gw.example.com/a b		0
+G01	json-backup0	reject	backupServerRoots[0] 不是合法 URL: http://gw.example.com/a b		0
+G01	builder-backup0	reject	backupServerRoots[0] 不是合法 URL: http://gw.example.com/a b		0
+G01	request-buildRequest	reject	serverRoot 不是合法 URL: http://gw.example.com/a b		0
+G01	request-execute	reject	serverRoot 不是合法 URL: http://gw.example.com/a b		0
+G01	json-backup1	reject	backupServerRoots[1] 不是合法 URL: http://gw.example.com/a b		0
+G01	builder-backup1	reject	backupServerRoots[1] 不是合法 URL: http://gw.example.com/a b		0
+G02	json-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	client-builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	json-backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	builder-backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	request-buildRequest	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	request-execute	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	json-backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	builder-backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G03	json-serverRoot	reject	serverRoot 不是合法 URL: http://gw.example.com/x?y=z z		0
+G03	builder-serverRoot	reject	serverRoot 不是合法 URL: http://gw.example.com/x?y=z z		0
+G03	client-builder-serverRoot	reject	serverRoot 不是合法 URL: http://gw.example.com/x?y=z z		0
+G03	json-backup0	reject	backupServerRoots[0] 不是合法 URL: http://gw.example.com/x?y=z z		0
+G03	builder-backup0	reject	backupServerRoots[0] 不是合法 URL: http://gw.example.com/x?y=z z		0
+G03	request-buildRequest	reject	serverRoot 不是合法 URL: http://gw.example.com/x?y=z z		0
+G03	request-execute	reject	serverRoot 不是合法 URL: http://gw.example.com/x?y=z z		0
+G03	json-backup1	reject	backupServerRoots[1] 不是合法 URL: http://gw.example.com/x?y=z z		0
+G03	builder-backup1	reject	backupServerRoots[1] 不是合法 URL: http://gw.example.com/x?y=z z		0
+G04	json-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	client-builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	json-backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	builder-backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	request-buildRequest	reject	serverRoot 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	request-execute	reject	serverRoot 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	json-backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	builder-backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G05	json-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	client-builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	json-backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	builder-backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	request-buildRequest	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	request-execute	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	json-backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	builder-backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G06	json-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	client-builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	json-backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	builder-backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	request-buildRequest	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	request-execute	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	json-backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	builder-backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G07	json-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	client-builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	json-backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	builder-backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	request-buildRequest	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	request-execute	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	json-backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	builder-backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G08	json-serverRoot	reject	serverRoot 不是合法 URL: http://gw.example.com/gateway{x}		0
+G08	builder-serverRoot	reject	serverRoot 不是合法 URL: http://gw.example.com/gateway{x}		0
+G08	client-builder-serverRoot	reject	serverRoot 不是合法 URL: http://gw.example.com/gateway{x}		0
+G08	json-backup0	reject	backupServerRoots[0] 不是合法 URL: http://gw.example.com/gateway{x}		0
+G08	builder-backup0	reject	backupServerRoots[0] 不是合法 URL: http://gw.example.com/gateway{x}		0
+G08	request-buildRequest	reject	serverRoot 不是合法 URL: http://gw.example.com/gateway{x}		0
+G08	request-execute	reject	serverRoot 不是合法 URL: http://gw.example.com/gateway{x}		0
+G08	json-backup1	reject	backupServerRoots[1] 不是合法 URL: http://gw.example.com/gateway{x}		0
+G08	builder-backup1	reject	backupServerRoots[1] 不是合法 URL: http://gw.example.com/gateway{x}		0
+G09	json-serverRoot	reject	serverRoot 不是合法 URL: http://gw-backup.example.com/a b		0
+G09	builder-serverRoot	reject	serverRoot 不是合法 URL: http://gw-backup.example.com/a b		0
+G09	client-builder-serverRoot	reject	serverRoot 不是合法 URL: http://gw-backup.example.com/a b		0
+G09	json-backup0	reject	backupServerRoots[0] 不是合法 URL: http://gw-backup.example.com/a b		0
+G09	builder-backup0	reject	backupServerRoots[0] 不是合法 URL: http://gw-backup.example.com/a b		0
+G09	request-buildRequest	reject	serverRoot 不是合法 URL: http://gw-backup.example.com/a b		0
+G09	request-execute	reject	serverRoot 不是合法 URL: http://gw-backup.example.com/a b		0
+G09	json-backup1	reject	backupServerRoots[1] 不是合法 URL: http://gw-backup.example.com/a b		0
+G09	builder-backup1	reject	backupServerRoots[1] 不是合法 URL: http://gw-backup.example.com/a b		0
+G10	json-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	client-builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	json-backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	builder-backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	request-buildRequest	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	request-execute	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	json-backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	builder-backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+Z01	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z01	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z01	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z01	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z01	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z01	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z01	request-execute	reject	serverRoot 不是合法 URL		0
+Z01	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z01	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z02	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z02	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z02	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z02	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z02	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z02	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z02	request-execute	reject	serverRoot 不是合法 URL		0
+Z02	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z02	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z03	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z03	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z03	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z03	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z03	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z03	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z03	request-execute	reject	serverRoot 不是合法 URL		0
+Z03	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z03	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z04	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z04	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z04	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z04	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z04	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z04	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z04	request-execute	reject	serverRoot 不是合法 URL		0
+Z04	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z04	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z05	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z05	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z05	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z05	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z05	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z05	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z05	request-execute	reject	serverRoot 不是合法 URL		0
+Z05	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z05	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z06	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z06	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z06	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z06	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z06	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z06	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z06	request-execute	reject	serverRoot 不是合法 URL		0
+Z06	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z06	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z07	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z07	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z07	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z07	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z07	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z07	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z07	request-execute	reject	serverRoot 不是合法 URL		0
+Z07	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z07	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z08	json-serverRoot	reject	serverRoot 不得含 query 或 fragment		0
+Z08	builder-serverRoot	reject	serverRoot 不得含 query 或 fragment		0
+Z08	client-builder-serverRoot	reject	serverRoot 不得含 query 或 fragment		0
+Z08	json-backup0	reject	backupServerRoots[0] 不得含 query 或 fragment		0
+Z08	builder-backup0	reject	backupServerRoots[0] 不得含 query 或 fragment		0
+Z08	request-buildRequest	reject	serverRoot 不得含 query 或 fragment		0
+Z08	request-execute	reject	serverRoot 不得含 query 或 fragment		0
+Z08	json-backup1	reject	backupServerRoots[1] 不得含 query 或 fragment		0
+Z08	builder-backup1	reject	backupServerRoots[1] 不得含 query 或 fragment		0
+Z09	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z09	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z09	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z09	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z09	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z09	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z09	request-execute	reject	serverRoot 不是合法 URL		0
+Z09	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z09	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z10	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z10	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z10	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z10	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z10	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z10	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z10	request-execute	reject	serverRoot 不是合法 URL		0
+Z10	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z10	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z11	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z11	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z11	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z11	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z11	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z11	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z11	request-execute	reject	serverRoot 不是合法 URL		0
+Z11	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z11	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z12	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z12	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z12	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z12	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z12	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z12	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z12	request-execute	reject	serverRoot 不是合法 URL		0
+Z12	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z12	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z13	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z13	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z13	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z13	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z13	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z13	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z13	request-execute	reject	serverRoot 不是合法 URL		0
+Z13	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z13	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z14	json-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL		0
+Z14	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL		0
+Z14	client-builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL		0
+Z14	json-backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL		0
+Z14	builder-backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL		0
+Z14	request-buildRequest	reject	serverRoot 须为 HTTPS 绝对 URL		0
+Z14	request-execute	reject	serverRoot 须为 HTTPS 绝对 URL		0
+Z14	json-backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL		0
+Z14	builder-backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL		0
+Z15	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z15	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z15	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z15	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z15	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z15	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z15	request-execute	reject	serverRoot 不是合法 URL		0
+Z15	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z15	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z16	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z16	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z16	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z16	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z16	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z16	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z16	request-execute	reject	serverRoot 不是合法 URL		0
+Z16	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z16	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z17	json-serverRoot	reject	serverRoot 不得含 query 或 fragment		0
+Z17	builder-serverRoot	reject	serverRoot 不得含 query 或 fragment		0
+Z17	client-builder-serverRoot	reject	serverRoot 不得含 query 或 fragment		0
+Z17	json-backup0	reject	backupServerRoots[0] 不得含 query 或 fragment		0
+Z17	builder-backup0	reject	backupServerRoots[0] 不得含 query 或 fragment		0
+Z17	request-buildRequest	reject	serverRoot 不得含 query 或 fragment		0
+Z17	request-execute	reject	serverRoot 不得含 query 或 fragment		0
+Z17	json-backup1	reject	backupServerRoots[1] 不得含 query 或 fragment		0
+Z17	builder-backup1	reject	backupServerRoots[1] 不得含 query 或 fragment		0
+Z18	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z18	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z18	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z18	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z18	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z18	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z18	request-execute	reject	serverRoot 不是合法 URL		0
+Z18	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z18	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z19	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z19	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z19	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z19	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z19	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z19	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z19	request-execute	reject	serverRoot 不是合法 URL		0
+Z19	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z19	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z20	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z20	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z20	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z20	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z20	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z20	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z20	request-execute	reject	serverRoot 不是合法 URL		0
+Z20	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z20	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z21	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z21	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z21	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z21	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z21	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z21	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z21	request-execute	reject	serverRoot 不是合法 URL		0
+Z21	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z21	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z22	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z22	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z22	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z22	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z22	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z22	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z22	request-execute	reject	serverRoot 不是合法 URL		0
+Z22	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z22	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z23	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z23	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z23	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z23	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z23	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z23	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z23	request-execute	reject	serverRoot 不是合法 URL		0
+Z23	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z23	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z24	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z24	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z24	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z24	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z24	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z24	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z24	request-execute	reject	serverRoot 不是合法 URL		0
+Z24	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z24	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z25	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z25	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z25	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z25	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z25	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z25	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z25	request-execute	reject	serverRoot 不是合法 URL		0
+Z25	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z25	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z26	json-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL		0
+Z26	builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL		0
+Z26	client-builder-serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL		0
+Z26	json-backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL		0
+Z26	builder-backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL		0
+Z26	request-buildRequest	reject	serverRoot 须为 HTTPS 绝对 URL		0
+Z26	request-execute	reject	serverRoot 须为 HTTPS 绝对 URL		0
+Z26	json-backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL		0
+Z26	builder-backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL		0
+Z27	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z27	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z27	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z27	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z27	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z27	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z27	request-execute	reject	serverRoot 不是合法 URL		0
+Z27	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z27	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z28	json-serverRoot	reject	serverRoot 不得含 query 或 fragment		0
+Z28	builder-serverRoot	reject	serverRoot 不得含 query 或 fragment		0
+Z28	client-builder-serverRoot	reject	serverRoot 不得含 query 或 fragment		0
+Z28	json-backup0	reject	backupServerRoots[0] 不得含 query 或 fragment		0
+Z28	builder-backup0	reject	backupServerRoots[0] 不得含 query 或 fragment		0
+Z28	request-buildRequest	reject	serverRoot 不得含 query 或 fragment		0
+Z28	request-execute	reject	serverRoot 不得含 query 或 fragment		0
+Z28	json-backup1	reject	backupServerRoots[1] 不得含 query 或 fragment		0
+Z28	builder-backup1	reject	backupServerRoots[1] 不得含 query 或 fragment		0
+Z29	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z29	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z29	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z29	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z29	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z29	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z29	request-execute	reject	serverRoot 不是合法 URL		0
+Z29	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z29	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z30	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z30	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z30	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z30	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z30	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z30	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z30	request-execute	reject	serverRoot 不是合法 URL		0
+Z30	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z30	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z31	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z31	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z31	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z31	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z31	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z31	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z31	request-execute	reject	serverRoot 不是合法 URL		0
+Z31	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z31	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z32	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z32	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z32	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z32	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z32	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z32	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z32	request-execute	reject	serverRoot 不是合法 URL		0
+Z32	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z32	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z33	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z33	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z33	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z33	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z33	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z33	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z33	request-execute	reject	serverRoot 不是合法 URL		0
+Z33	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z33	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z34	json-serverRoot	reject	serverRoot 不是合法 URL: https:/u:p%40host		0
+Z34	builder-serverRoot	reject	serverRoot 不是合法 URL: https:/u:p%40host		0
+Z34	client-builder-serverRoot	reject	serverRoot 不是合法 URL: https:/u:p%40host		0
+Z34	json-backup0	reject	backupServerRoots[0] 不是合法 URL: https:/u:p%40host		0
+Z34	builder-backup0	reject	backupServerRoots[0] 不是合法 URL: https:/u:p%40host		0
+Z34	request-buildRequest	reject	serverRoot 不是合法 URL: https:/u:p%40host		0
+Z34	request-execute	reject	serverRoot 不是合法 URL: https:/u:p%40host		0
+Z34	json-backup1	reject	backupServerRoots[1] 不是合法 URL: https:/u:p%40host		0
+Z34	builder-backup1	reject	backupServerRoots[1] 不是合法 URL: https:/u:p%40host		0
+Z35	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z35	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z35	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z35	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z35	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z35	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z35	request-execute	reject	serverRoot 不是合法 URL		0
+Z35	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z35	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z36	json-serverRoot	reject	serverRoot 不是合法 URL		0
+Z36	builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z36	client-builder-serverRoot	reject	serverRoot 不是合法 URL		0
+Z36	json-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z36	builder-backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z36	request-buildRequest	reject	serverRoot 不是合法 URL		0
+Z36	request-execute	reject	serverRoot 不是合法 URL		0
+Z36	json-backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z36	builder-backup1	reject	backupServerRoots[1] 不是合法 URL		0

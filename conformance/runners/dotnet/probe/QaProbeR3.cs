@@ -6,13 +6,13 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using Wop.Sdk;
 
-/// <summary>QA R3 探针（wop-dotnet-sdk）：164 条探针 × 5 入口；拒绝时断言零投递（计数用 HttpMessageHandler）。
+/// <summary>QA R3 探针（wop-dotnet-sdk）：235 条探针 × 5 入口；拒绝时断言零投递（计数用 HttpMessageHandler）。
 /// usage: QaProbeR3 &lt;label&gt; &lt;outDir&gt; &lt;crypto-vectors.json&gt; &lt;conformance/probes 目录&gt;</summary>
 static class QaProbeR3
 {
     static readonly JsonSerializerOptions Json = new() { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
-    // 四个探针文件（官方 A/B/C、D、X、Y）：顺序与 QA R3 一致；所在目录 conformance/probes/ 由 args[3] 传入。
-    static readonly string[] ProbeFileNames = { "official-A-B-C.jsonl", "D.tsv", "probes-X.tsv", "probes-Y.tsv" };
+    // 五个探针文件（官方 A/B/C、D、X、Y、STUZ）：顺序固定；所在目录 conformance/probes/ 由 args[3] 传入。
+    static readonly string[] ProbeFileNames = { "official-A-B-C.jsonl", "D.tsv", "probes-X.tsv", "probes-Y.tsv", "probes-STUZ.tsv" };
     const string Primary = "https://primary.example.com/gateway";
     const string BackupA = "https://backup0.example.com/gateway";
     const string BackupB = "https://backup1.example.com/gateway";
