@@ -46,7 +46,7 @@ conformance/run --out /tmp/cf --jobs 1
 
 ### 输出
 
-- `<out>/<lang>.tsv`：六列 `编号 入口 状态 消息全文 归一化地址 投递次数`，Tab 分隔，每条探针 × 该语言全部入口；Go 带表头行，其余五种无表头。行数：ts 820、python 820、dotnet 820、go 2460（+表头）、java 1475、php 1639。
+- `<out>/<lang>.tsv`：六列 `编号 入口 状态 消息全文 归一化地址 投递次数`，Tab 分隔，每条探针 × 该语言全部入口；Go 带表头行，其余五种无表头。行数（`wc -l`）：ts 820、python 820、dotnet 820、go 2461（含表头）、java 1476、php 1640。
 - `<out>/<lang>.log`：该仓 prepare.sh / run.sh 的全部输出。
 - `<out>/report.md`：compare.py 的报告，下面三节各一段。
 
