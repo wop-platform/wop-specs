@@ -51,12 +51,16 @@ runner 里工具的默认路径和覆盖它的环境变量（以各脚本头部�
 
 | lang | 默认 | 覆盖 |
 |---|---|---|
-| java | `/opt/homebrew/opt/openjdk@21/…`（JDK）、`/opt/homebrew/bin/mvn`、`~/.m2/…/bcprov-jdk18on-1.85.jar` | `JAVA_HOME`（runner 跟它走，javac 和 java 都用它）、`MVN`、`BCP_JAR` |
-| dotnet | `$HOME/.dotnet/dotnet` | `DOTNET` |
-| php | `~/bin/composer.phar`、PATH 上的 `php` | `COMPOSER`、`PHP` |
-| ts / python / go | PATH 上的 `pnpm`、`uv`、`python3.14`、`go` | 无，改 PATH |
+| java | `JAVA_HOME=/opt/homebrew/opt/openjdk@21/…`（JDK）、`MVN=/opt/homebrew/bin/mvn`、`BCP_JAR=~/.m2/…/bcprov-jdk18on-1.85.jar` | `JAVA_HOME`（runner 跟它走，javac 和 java 都用它）、`MVN`、`BCP_JAR` |
+| dotnet | `DOTNET=$HOME/.dotnet/dotnet` | `DOTNET` |
+| php | `COMPOSER=~/bin/composer.phar`、`PHP=php` | `COMPOSER`、`PHP` |
+| python | `WOP_CONF_PYTHON=/opt/homebrew/bin/python3.14`、`WOP_CONF_VENV=$TMPDIR/wop-conformance-python-venv`；`uv` 走 PATH | `WOP_CONF_PYTHON`、`WOP_CONF_VENV` |
+| go | `WOP_CONF_GO_DIR=$TMPDIR/wop-conformance-go`；`go` 走 PATH | `WOP_CONF_GO_DIR` |
+| ts | `node`、`pnpm` 走 PATH | 无，改 PATH |
 
-联网：ts、python、dotnet、php 的 prepare 要联网——ts 跑 `node tests/fetch-pinned.mjs`（取夹具）和 `pnpm install`，python 跑 `uv pip install`，dotnet 跑 `dotnet restore` 并按钉版（Ref + sha256）从 wop-specs 的 `crypto/crypto-vectors.json` 拉夹具，php 跑 `composer install` 和 `tests/specs_fetch.php`（同样从 wop-specs 拉夹具）。java 的 mvn 用 `-o` 离线，go 只用本机模块缓存（`GOFLAGS=-mod=readonly`）。
+其余环境变量：`CONFORMANCE_SDK_CLONES_DIR`（六仓主 clone 所在目录，默认本仓上一级）、`TMPDIR`（ref 模式 worktree 和各仓构建/临时目录的根，默认 `/tmp`）。
+
+联网：六个 prepare 都要网——ts 跑 `node tests/fetch-pinned.mjs`（夹具，按 ref+sha256 从 wop-specs 拉，离线命中才跳过）、`pnpm install`（registry）和 `pnpm build`；python 跑 `uv pip install -e '.[httpx,requests]' pytest`（PyPI）并在末尾 `cd tests && import conftest`，经 SDK 的 `tests/conftest.py` 按 ref+sha256 从 wop-specs 拉 `tests/fixtures/`（离线命中才跳过）；dotnet 跑 `dotnet restore`（NuGet）并按钉版（Ref + sha256）从 `raw.githubusercontent.com/wop-platform/wop-specs/<ref>/crypto/crypto-vectors.json` 拉 `crypto-vectors.json`；php 跑 `composer install`（Packagist）和 `php tests/specs_fetch.php`（同样从 wop-specs 拉 `crypto-vectors.json`）；java 跑 `mvn -o -B -ntp -pl wop-sdk-core compile`，依赖与插件全从 `~/.m2` 离线取，需先联网预热（在 SDK 树里跑一遍 `mvn -B -ntp -pl wop-sdk-core compile`，并确保 `BCP_JAR` 指向的 `bcprov-jdk18on-1.85.jar` 在 `~/.m2`）；go 跑 `go build`（`GOFLAGS=-mod=readonly`），依赖首次从 module proxy 下载。
 
 ### 输出
 
@@ -100,6 +104,24 @@ cp /tmp/cf/{ts,python,go,java,dotnet,php}.tsv conformance/golden/
 ```
 
 提交进 PR，让 diff 显式可见；`golden/SOURCES.md` 同时更新每仓 main 的提交号、跑的日期、工具链版本。只更新某几个仓就只复制那几个 `<lang>.tsv`。
+
+## 接入 CI
+
+### 本仓巡检
+
+`.github/workflows/conformance.yml`（job / check 名 `conformance`）：
+
+- 触发：`schedule` 每天 01:00 UTC（`cron: '0 1 * * *'`）；`workflow_dispatch` 手动触发；`pull_request` 仅当改动 `conformance/**` 或 `.github/workflows/conformance.yml`。
+- 范围：检出本仓触发 ref，把六个 SDK 仓匿名 clone 到 `$RUNNER_TEMP/sdk-clones`（`CONFORMANCE_SDK_CLONES_DIR`），装齐六语言工具链后跑 `conformance/run --out "$RUNNER_TEMP/conformance-out"`——不传 `--sdk`，六仓都取 `origin/main`。
+- 联网：CI 必须能联外网（工具链下载、夹具与包下载、java `~/.m2` 预热、go module 下载，见上节）。
+- 结果：比对红、泄漏红或任一仓失败即 job 失败。`<out>/report.md` 始终打到 stdout 与 job summary；失败时再追加各仓 `<out>/<lang>.log` 末尾 80 行。
+- 手动触发：`gh workflow run conformance.yml --ref <branch>`（或 Actions 页选 `conformance` → Run workflow）；看结果：`gh run view <id> --log`。
+
+### 六个 SDK 仓的 PR 门禁
+
+每个 SDK 仓加自己的 `.github/workflows/conformance.yml`（check 名 `conformance`）：检出本仓 PR head + checkout wop-specs（公开仓匿名）+ 本语言工具链，跑 `conformance/run --sdk <lang>=<本仓检出>`；红 = 该仓行为与金标不一致。
+
+行为变更的正确流程：先在本仓提 PR 更新 `conformance/golden/<lang>.tsv` 和 `conformance/golden/SOURCES.md`；本仓 PR 合入后，重跑 SDK 仓 PR 的 `conformance` 门禁，变绿。
 
 ## 怎么加探针
 

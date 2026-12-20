@@ -9,6 +9,7 @@ DOTNET=${DOTNET:-$HOME/.dotnet/dotnet}
 here=$(cd "$(dirname "$0")" && pwd)
 work=${TMPDIR:-/tmp}/wop-conformance-dotnet
 export DOTNET_NOLOGO=1 DOTNET_CLI_TELEMETRY_OPTOUT=1
+sha256() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1"; else shasum -a 256 "$1"; fi; }
 
 "$DOTNET" restore "$tree/src/Wop.Sdk/Wop.Sdk.csproj"
 "$DOTNET" build "$tree/src/Wop.Sdk/Wop.Sdk.csproj" --no-restore -warnaserror
@@ -25,8 +26,8 @@ sha=$(sed -n 's/.*("crypto\/crypto-vectors.json", "\([0-9a-f]\{64\}\)").*/\1/p' 
 [ -n "$ref" ] && [ -n "$sha" ] || { echo "cannot read pins from $tree/$pin" >&2; exit 1; }
 dst=$tree/tests/Wop.Sdk.Tests/fixtures/crypto-vectors.json
 mkdir -p "$(dirname "$dst")"
-if [ ! -f "$dst" ] || [ "$(shasum -a 256 "$dst" | cut -d' ' -f1)" != "$sha" ]; then
+if [ ! -f "$dst" ] || [ "$(sha256 "$dst" | cut -d' ' -f1)" != "$sha" ]; then
   curl -fsSL "https://raw.githubusercontent.com/wop-platform/wop-specs/$ref/crypto/crypto-vectors.json" -o "$dst.tmp"
-  [ "$(shasum -a 256 "$dst.tmp" | cut -d' ' -f1)" = "$sha" ] || { rm -f "$dst.tmp"; echo "crypto-vectors.json sha256 mismatch" >&2; exit 1; }
+  [ "$(sha256 "$dst.tmp" | cut -d' ' -f1)" = "$sha" ] || { rm -f "$dst.tmp"; echo "crypto-vectors.json sha256 mismatch" >&2; exit 1; }
   mv "$dst.tmp" "$dst"
 fi

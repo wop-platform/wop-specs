@@ -59,6 +59,15 @@ def sh(cmd, **kw):
     """跑命令，输出透传到日志；返回退出码。"""
     return subprocess.run(cmd, shell=isinstance(cmd, str), **kw).returncode
 
+def wt_registered(clone, tree):
+    """tree 是否登记在 clone 的 worktree 列表里（按 realpath 比）。"""
+    p = subprocess.run(["git", "-C", clone, "worktree", "list", "--porcelain"], capture_output=True, text=True)
+    want = os.path.realpath(tree)
+    for line in p.stdout.splitlines():
+        if line.startswith("worktree ") and os.path.realpath(line[len("worktree "):]) == want:
+            return True
+    return False
+
 
 def run_one(lang, mode, target, out, results, failed_stage):
     clone = os.path.join(CLONES_DIR, REPO[lang])
@@ -81,10 +90,13 @@ def run_one(lang, mode, target, out, results, failed_stage):
             log.write(f"# fetch origin ({clone})\n"); log.flush()
             if sh(["git", "-C", clone, "fetch", "origin"], stdout=log, stderr=subprocess.STDOUT):
                 print(f"[{lang}] fetch origin 失败：{clone}", file=sys.stderr); rc = 1; return
-            shutil.rmtree(tree, ignore_errors=True)
-            # 上次被强杀没走 finally 时，这个路径还登记在 git worktree 里，add 会报 already registered
-            if sh(["git", "-C", clone, "worktree", "remove", "--force", tree], stdout=log, stderr=subprocess.STDOUT) == 0:
-                log.write(f"# 清掉上次残留的 worktree {tree}\n")
+            # 上次被强杀没走 finally 时，这个路径还登记在 git worktree 里，add 会报 already registered；
+            # 没登记也没残留目录就不调 remove（否则 git 往日志写 fatal）。
+            if wt_registered(clone, tree):
+                if sh(["git", "-C", clone, "worktree", "remove", "--force", tree], stdout=log, stderr=subprocess.STDOUT) == 0:
+                    log.write(f"# 清掉上次残留的 worktree {tree}\n")
+            elif os.path.isdir(tree):
+                shutil.rmtree(tree, ignore_errors=True)
             sh(["git", "-C", clone, "worktree", "prune"], stdout=log, stderr=subprocess.STDOUT)
             log.write(f"# worktree add --detach {tree} {target}\n"); log.flush()
             if sh(["git", "-C", clone, "worktree", "add", "--detach", tree, target], stdout=log, stderr=subprocess.STDOUT):
@@ -106,7 +118,8 @@ def run_one(lang, mode, target, out, results, failed_stage):
             t_run = time.time() - t1
     finally:
         if made:
-            sh(["git", "-C", clone, "worktree", "remove", "--force", tree], stdout=log, stderr=subprocess.STDOUT)
+            if wt_registered(clone, tree):
+                sh(["git", "-C", clone, "worktree", "remove", "--force", tree], stdout=log, stderr=subprocess.STDOUT)
             sh(["git", "-C", clone, "worktree", "prune"], stdout=log, stderr=subprocess.STDOUT)
             if shutil.which("lefthook"):
                 sh(["lefthook", "install"], cwd=clone, stdout=log, stderr=subprocess.STDOUT)

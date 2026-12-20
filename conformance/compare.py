@@ -263,7 +263,8 @@ def main(argv=None):
         emit("## runner 失败")
         emit()
         for f in args.runner_failed:
-            emit(f"- {f} 失败（日志见 `<out>/<lang>.log`）")
+            lang = f.split(" ", 1)[0]
+            emit(f"- {f} 失败（日志见 `{os.path.join(args.actual, lang + '.log')}`）")
         runner_red = True
         emit()
     emit("## 金标比对")
