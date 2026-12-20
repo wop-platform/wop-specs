@@ -5,9 +5,11 @@
 set -euo pipefail
 [ $# -eq 1 ] || { echo "usage: $0 <sdk_tree>" >&2; exit 2; }
 tree=$1
-COMPOSER=${COMPOSER:-$HOME/bin/composer.phar}
+composer_bin=${COMPOSER:-$HOME/bin/composer.phar}
+# Composer 自己把环境变量 COMPOSER 当 composer.json 路径，这里它指可执行文件，不能传给子进程
+unset COMPOSER
 PHP=${PHP:-php}
 
 cd "$tree"
-"$PHP" "$COMPOSER" install --no-interaction --no-progress
+"$PHP" "$composer_bin" install --no-interaction --no-progress
 "$PHP" tests/specs_fetch.php
