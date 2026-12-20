@@ -1,9 +1,9 @@
 # 金标来源
 
-由 `conformance/run` 在各仓 `origin/main` 上自跑产出，不手工编辑。命令：
+由 `conformance/run` 在各仓 `origin/main` 上自跑产出，不手工编辑。先把 `CONFORMANCE_SDK_CLONES_DIR` 指向六个 SDK 主 clone 所在目录，再跑：
 
 ```sh
-CONFORMANCE_SDK_CLONES_DIR=~/sources/open-platform conformance/run --jobs 2
+CONFORMANCE_SDK_CLONES_DIR=<六个 SDK 主 clone 所在目录> conformance/run --jobs 2
 cp "$TMPDIR"/conformance-golden-full/{ts,python,go,java,dotnet,php}.tsv conformance/golden/
 ```
 

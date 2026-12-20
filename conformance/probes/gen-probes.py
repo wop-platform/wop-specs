@@ -1,4 +1,5 @@
 import json
+import os
 
 X = [
     "https:/user:pw@host",
@@ -93,5 +94,6 @@ def dump(path, prefix, rows):
     print(path, len(rows))
 
 
-dump("/tmp/qa-r3/probes-X.tsv", "X", X)
-dump("/tmp/qa-r3/probes-Y.tsv", "Y", Y)
+here = os.path.dirname(os.path.abspath(__file__))
+dump(os.path.join(here, "probes-X.tsv"), "X", X)
+dump(os.path.join(here, "probes-Y.tsv"), "Y", Y)
