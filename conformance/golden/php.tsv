@@ -1,0 +1,1640 @@
+A01	json.serverRoot	accept	""	"https://gw.example.com/gateway"	0
+A01	builder.serverRoot	accept	""	"https://gw.example.com/gateway"	0
+A01	direct.serverRoot	accept	""	"https://gw.example.com/gateway/v1/order"	1
+A01	json.backup[0]	accept	""	"https://gw.example.com/gateway"	0
+A01	builder.backup[0]	accept	""	"https://gw.example.com/gateway"	0
+A01	direct.backup[0]	accept	""	"https://gw.example.com/gateway/v1/order"	2
+A01	json.backup[1]	accept	""	"https://gw.example.com/gateway"	0
+A01	builder.backup[1]	accept	""	"https://gw.example.com/gateway"	0
+A01	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+A01	override.serverRoot	accept	""	"https://gw.example.com/gateway/v1/order"	1
+A02	json.serverRoot	accept	""	"https://gw.example.com/gateway"	0
+A02	builder.serverRoot	accept	""	"https://gw.example.com/gateway"	0
+A02	direct.serverRoot	accept	""	"https://gw.example.com/gateway/v1/order"	1
+A02	json.backup[0]	accept	""	"https://gw.example.com/gateway"	0
+A02	builder.backup[0]	accept	""	"https://gw.example.com/gateway"	0
+A02	direct.backup[0]	accept	""	"https://gw.example.com/gateway/v1/order"	2
+A02	json.backup[1]	accept	""	"https://gw.example.com/gateway"	0
+A02	builder.backup[1]	accept	""	"https://gw.example.com/gateway"	0
+A02	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+A02	override.serverRoot	accept	""	"https://gw.example.com/gateway/v1/order"	1
+A03	json.serverRoot	accept	""	"https://gw.example.com/gateway"	0
+A03	builder.serverRoot	accept	""	"https://gw.example.com/gateway"	0
+A03	direct.serverRoot	accept	""	"https://gw.example.com/gateway/v1/order"	1
+A03	json.backup[0]	accept	""	"https://gw.example.com/gateway"	0
+A03	builder.backup[0]	accept	""	"https://gw.example.com/gateway"	0
+A03	direct.backup[0]	accept	""	"https://gw.example.com/gateway/v1/order"	2
+A03	json.backup[1]	accept	""	"https://gw.example.com/gateway"	0
+A03	builder.backup[1]	accept	""	"https://gw.example.com/gateway"	0
+A03	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+A03	override.serverRoot	accept	""	"https://gw.example.com/gateway/v1/order"	1
+A04	json.serverRoot	accept	""	"https://gw.example.com:443/gateway"	0
+A04	builder.serverRoot	accept	""	"https://gw.example.com:443/gateway"	0
+A04	direct.serverRoot	accept	""	"https://gw.example.com/gateway/v1/order"	1
+A04	json.backup[0]	accept	""	"https://gw.example.com:443/gateway"	0
+A04	builder.backup[0]	accept	""	"https://gw.example.com:443/gateway"	0
+A04	direct.backup[0]	accept	""	"https://gw.example.com/gateway/v1/order"	2
+A04	json.backup[1]	accept	""	"https://gw.example.com:443/gateway"	0
+A04	builder.backup[1]	accept	""	"https://gw.example.com:443/gateway"	0
+A04	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+A04	override.serverRoot	accept	""	"https://gw.example.com:443/gateway/v1/order"	1
+A05	json.serverRoot	accept	""	"https://gw.example.com:8443/gateway"	0
+A05	builder.serverRoot	accept	""	"https://gw.example.com:8443/gateway"	0
+A05	direct.serverRoot	accept	""	"https://gw.example.com:8443/gateway/v1/order"	1
+A05	json.backup[0]	accept	""	"https://gw.example.com:8443/gateway"	0
+A05	builder.backup[0]	accept	""	"https://gw.example.com:8443/gateway"	0
+A05	direct.backup[0]	accept	""	"https://gw.example.com:8443/gateway/v1/order"	2
+A05	json.backup[1]	accept	""	"https://gw.example.com:8443/gateway"	0
+A05	builder.backup[1]	accept	""	"https://gw.example.com:8443/gateway"	0
+A05	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+A05	override.serverRoot	accept	""	"https://gw.example.com:8443/gateway/v1/order"	1
+A06	json.serverRoot	accept	""	"https://gw.example.com/gateway"	0
+A06	builder.serverRoot	accept	""	"https://gw.example.com/gateway"	0
+A06	direct.serverRoot	accept	""	"https://gw.example.com/gateway/v1/order"	1
+A06	json.backup[0]	accept	""	"https://gw.example.com/gateway"	0
+A06	builder.backup[0]	accept	""	"https://gw.example.com/gateway"	0
+A06	direct.backup[0]	accept	""	"https://gw.example.com/gateway/v1/order"	2
+A06	json.backup[1]	accept	""	"https://gw.example.com/gateway"	0
+A06	builder.backup[1]	accept	""	"https://gw.example.com/gateway"	0
+A06	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+A06	override.serverRoot	accept	""	"https://gw.example.com/gateway/v1/order"	1
+A07	json.serverRoot	accept	""	"https://gw.example.com"	0
+A07	builder.serverRoot	accept	""	"https://gw.example.com"	0
+A07	direct.serverRoot	accept	""	"https://gw.example.com/v1/order"	1
+A07	json.backup[0]	accept	""	"https://gw.example.com"	0
+A07	builder.backup[0]	accept	""	"https://gw.example.com"	0
+A07	direct.backup[0]	accept	""	"https://gw.example.com/v1/order"	2
+A07	json.backup[1]	accept	""	"https://gw.example.com"	0
+A07	builder.backup[1]	accept	""	"https://gw.example.com"	0
+A07	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+A07	override.serverRoot	accept	""	"https://gw.example.com/v1/order"	1
+A08	json.serverRoot	accept	""	"https://gw.example.com/a/b/c"	0
+A08	builder.serverRoot	accept	""	"https://gw.example.com/a/b/c"	0
+A08	direct.serverRoot	accept	""	"https://gw.example.com/a/b/c/v1/order"	1
+A08	json.backup[0]	accept	""	"https://gw.example.com/a/b/c"	0
+A08	builder.backup[0]	accept	""	"https://gw.example.com/a/b/c"	0
+A08	direct.backup[0]	accept	""	"https://gw.example.com/a/b/c/v1/order"	2
+A08	json.backup[1]	accept	""	"https://gw.example.com/a/b/c"	0
+A08	builder.backup[1]	accept	""	"https://gw.example.com/a/b/c"	0
+A08	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+A08	override.serverRoot	accept	""	"https://gw.example.com/a/b/c/v1/order"	1
+A09	json.serverRoot	accept	""	"https://127.0.0.1/gateway"	0
+A09	builder.serverRoot	accept	""	"https://127.0.0.1/gateway"	0
+A09	direct.serverRoot	accept	""	"https://127.0.0.1/gateway/v1/order"	1
+A09	json.backup[0]	accept	""	"https://127.0.0.1/gateway"	0
+A09	builder.backup[0]	accept	""	"https://127.0.0.1/gateway"	0
+A09	direct.backup[0]	accept	""	"https://127.0.0.1/gateway/v1/order"	2
+A09	json.backup[1]	accept	""	"https://127.0.0.1/gateway"	0
+A09	builder.backup[1]	accept	""	"https://127.0.0.1/gateway"	0
+A09	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+A09	override.serverRoot	accept	""	"https://127.0.0.1/gateway/v1/order"	1
+A10	json.serverRoot	accept	""	"https://[::1]:8443/gateway"	0
+A10	builder.serverRoot	accept	""	"https://[::1]:8443/gateway"	0
+A10	direct.serverRoot	accept	""	"https://[::1]:8443/gateway/v1/order"	1
+A10	json.backup[0]	accept	""	"https://[::1]:8443/gateway"	0
+A10	builder.backup[0]	accept	""	"https://[::1]:8443/gateway"	0
+A10	direct.backup[0]	accept	""	"https://[::1]:8443/gateway/v1/order"	2
+A10	json.backup[1]	accept	""	"https://[::1]:8443/gateway"	0
+A10	builder.backup[1]	accept	""	"https://[::1]:8443/gateway"	0
+A10	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+A10	override.serverRoot	accept	""	"https://[::1]:8443/gateway/v1/order"	1
+A11	json.serverRoot	accept	""	"https://gw.example.com/path%20x"	0
+A11	builder.serverRoot	accept	""	"https://gw.example.com/path%20x"	0
+A11	direct.serverRoot	accept	""	"https://gw.example.com/path%20x/v1/order"	1
+A11	json.backup[0]	accept	""	"https://gw.example.com/path%20x"	0
+A11	builder.backup[0]	accept	""	"https://gw.example.com/path%20x"	0
+A11	direct.backup[0]	accept	""	"https://gw.example.com/path%20x/v1/order"	2
+A11	json.backup[1]	accept	""	"https://gw.example.com/path%20x"	0
+A11	builder.backup[1]	accept	""	"https://gw.example.com/path%20x"	0
+A11	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+A11	override.serverRoot	accept	""	"https://gw.example.com/path%20x/v1/order"	1
+A12	json.serverRoot	accept	""	"https://gw.example.com/a@b"	0
+A12	builder.serverRoot	accept	""	"https://gw.example.com/a@b"	0
+A12	direct.serverRoot	accept	""	"https://gw.example.com/a@b/v1/order"	1
+A12	json.backup[0]	accept	""	"https://gw.example.com/a@b"	0
+A12	builder.backup[0]	accept	""	"https://gw.example.com/a@b"	0
+A12	direct.backup[0]	accept	""	"https://gw.example.com/a@b/v1/order"	2
+A12	json.backup[1]	accept	""	"https://gw.example.com/a@b"	0
+A12	builder.backup[1]	accept	""	"https://gw.example.com/a@b"	0
+A12	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+A12	override.serverRoot	accept	""	"https://gw.example.com/a@b/v1/order"	1
+A13	json.serverRoot	accept	""	"https://gw.example.com/path/x@y.z"	0
+A13	builder.serverRoot	accept	""	"https://gw.example.com/path/x@y.z"	0
+A13	direct.serverRoot	accept	""	"https://gw.example.com/path/x@y.z/v1/order"	1
+A13	json.backup[0]	accept	""	"https://gw.example.com/path/x@y.z"	0
+A13	builder.backup[0]	accept	""	"https://gw.example.com/path/x@y.z"	0
+A13	direct.backup[0]	accept	""	"https://gw.example.com/path/x@y.z/v1/order"	2
+A13	json.backup[1]	accept	""	"https://gw.example.com/path/x@y.z"	0
+A13	builder.backup[1]	accept	""	"https://gw.example.com/path/x@y.z"	0
+A13	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+A13	override.serverRoot	accept	""	"https://gw.example.com/path/x@y.z/v1/order"	1
+A14	json.serverRoot	accept	""	"https://gw.example.com/~/@/:"	0
+A14	builder.serverRoot	accept	""	"https://gw.example.com/~/@/:"	0
+A14	direct.serverRoot	accept	""	"https://gw.example.com/~/@/:/v1/order"	1
+A14	json.backup[0]	accept	""	"https://gw.example.com/~/@/:"	0
+A14	builder.backup[0]	accept	""	"https://gw.example.com/~/@/:"	0
+A14	direct.backup[0]	accept	""	"https://gw.example.com/~/@/:/v1/order"	2
+A14	json.backup[1]	accept	""	"https://gw.example.com/~/@/:"	0
+A14	builder.backup[1]	accept	""	"https://gw.example.com/~/@/:"	0
+A14	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+A14	override.serverRoot	accept	""	"https://gw.example.com/~/@/:/v1/order"	1
+A15	json.serverRoot	accept	""	"https://gw.example.com/gateway"	0
+A15	builder.serverRoot	accept	""	"https://gw.example.com/gateway"	0
+A15	direct.serverRoot	accept	""	"https://gw.example.com/gateway/v1/order"	1
+A15	json.backup[0]	accept	""	"https://gw.example.com/gateway"	0
+A15	builder.backup[0]	accept	""	"https://gw.example.com/gateway"	0
+A15	direct.backup[0]	accept	""	"https://gw.example.com/gateway/v1/order"	2
+A15	json.backup[1]	accept	""	"https://gw.example.com/gateway"	0
+A15	builder.backup[1]	accept	""	"https://gw.example.com/gateway"	0
+A15	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+A15	override.serverRoot	accept	""	"https://gw.example.com/gateway/v1/order"	1
+A16	json.serverRoot	accept	""	"https://gw.example.com/gateway"	0
+A16	builder.serverRoot	accept	""	"https://gw.example.com/gateway"	0
+A16	direct.serverRoot	accept	""	"https://gw.example.com/gateway/v1/order"	1
+A16	json.backup[0]	accept	""	"https://gw.example.com/gateway"	0
+A16	builder.backup[0]	accept	""	"https://gw.example.com/gateway"	0
+A16	direct.backup[0]	accept	""	"https://gw.example.com/gateway/v1/order"	2
+A16	json.backup[1]	accept	""	"https://gw.example.com/gateway"	0
+A16	builder.backup[1]	accept	""	"https://gw.example.com/gateway"	0
+A16	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+A16	override.serverRoot	accept	""	"https://gw.example.com/gateway/v1/order"	1
+A17	json.serverRoot	accept	""	"https://gw.example.com:443/gateway"	0
+A17	builder.serverRoot	accept	""	"https://gw.example.com:443/gateway"	0
+A17	direct.serverRoot	accept	""	"https://gw.example.com/gateway/v1/order"	1
+A17	json.backup[0]	accept	""	"https://gw.example.com:443/gateway"	0
+A17	builder.backup[0]	accept	""	"https://gw.example.com:443/gateway"	0
+A17	direct.backup[0]	accept	""	"https://gw.example.com/gateway/v1/order"	2
+A17	json.backup[1]	accept	""	"https://gw.example.com:443/gateway"	0
+A17	builder.backup[1]	accept	""	"https://gw.example.com:443/gateway"	0
+A17	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+A17	override.serverRoot	accept	""	"https://gw.example.com:443/gateway/v1/order"	1
+B01	json.serverRoot	reject	"配置文件缺少必填项: serverRoot"	""	0
+B01	builder.serverRoot	reject	"配置文件缺少必填项: serverRoot"	""	0
+B01	direct.serverRoot	accept	""	"/v1/order"	1
+B01	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: "	""	0
+B01	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: "	""	0
+B01	direct.backup[0]	reject	"connect failed"	""	0
+B01	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: "	""	0
+B01	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: "	""	0
+B01	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+B01	override.serverRoot	accept	""	"https://primary.example.com/gateway/v1/order"	1
+B02	json.serverRoot	reject	"配置文件缺少必填项: serverRoot"	""	0
+B02	builder.serverRoot	reject	"配置文件缺少必填项: serverRoot"	""	0
+B02	direct.serverRoot	accept	""	"   /v1/order"	1
+B02	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL:    "	""	0
+B02	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL:    "	""	0
+B02	direct.backup[0]	reject	"connect failed"	""	0
+B02	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL:    "	""	0
+B02	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL:    "	""	0
+B02	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+B02	override.serverRoot	accept	""	"https://primary.example.com/gateway/v1/order"	1
+B03	json.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+B03	builder.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+B03	direct.serverRoot	accept	""	"http://gw.example.com/gateway/v1/order"	1
+B03	json.backup[0]	reject	"backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+B03	builder.backup[0]	reject	"backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+B03	direct.backup[0]	accept	""	"http://gw.example.com/gateway/v1/order"	2
+B03	json.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+B03	builder.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+B03	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+B03	override.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+B04	json.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+B04	builder.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+B04	direct.serverRoot	accept	""	"https://gw.example.com/gateway?x=1/v1/order"	1
+B04	json.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+B04	builder.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+B04	direct.backup[0]	accept	""	"https://gw.example.com/gateway?x=1/v1/order"	2
+B04	json.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+B04	builder.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+B04	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+B04	override.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+B05	json.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+B05	builder.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+B05	direct.serverRoot	accept	""	"https://gw.example.com/gateway#f/v1/order"	1
+B05	json.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+B05	builder.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+B05	direct.backup[0]	accept	""	"https://gw.example.com/gateway#f/v1/order"	2
+B05	json.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+B05	builder.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+B05	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+B05	override.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+B06	json.serverRoot	reject	"serverRoot 不是合法 URL: https://gw.example.com:abc/gateway"	""	0
+B06	builder.serverRoot	reject	"serverRoot 不是合法 URL: https://gw.example.com:abc/gateway"	""	0
+B06	direct.serverRoot	accept	""	"https://gw.example.com:abc/gateway/v1/order"	1
+B06	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https://gw.example.com:abc/gateway"	""	0
+B06	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https://gw.example.com:abc/gateway"	""	0
+B06	direct.backup[0]	accept	""	"https://gw.example.com:abc/gateway/v1/order"	2
+B06	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https://gw.example.com:abc/gateway"	""	0
+B06	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https://gw.example.com:abc/gateway"	""	0
+B06	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+B06	override.serverRoot	reject	"serverRoot 不是合法 URL: https://gw.example.com:abc/gateway"	""	0
+B07	json.serverRoot	reject	"serverRoot 不是合法 URL: gw.example.com/gateway"	""	0
+B07	builder.serverRoot	reject	"serverRoot 不是合法 URL: gw.example.com/gateway"	""	0
+B07	direct.serverRoot	accept	""	"gw.example.com/gateway/v1/order"	1
+B07	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: gw.example.com/gateway"	""	0
+B07	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: gw.example.com/gateway"	""	0
+B07	direct.backup[0]	accept	""	"gw.example.com/gateway/v1/order"	2
+B07	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: gw.example.com/gateway"	""	0
+B07	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: gw.example.com/gateway"	""	0
+B07	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+B07	override.serverRoot	reject	"serverRoot 不是合法 URL: gw.example.com/gateway"	""	0
+B08	json.serverRoot	reject	"serverRoot 不是合法 URL: https:///gateway"	""	0
+B08	builder.serverRoot	reject	"serverRoot 不是合法 URL: https:///gateway"	""	0
+B08	direct.serverRoot	accept	""	"https:///gateway/v1/order"	1
+B08	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https:///gateway"	""	0
+B08	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https:///gateway"	""	0
+B08	direct.backup[0]	accept	""	"https:///gateway/v1/order"	2
+B08	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https:///gateway"	""	0
+B08	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https:///gateway"	""	0
+B08	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+B08	override.serverRoot	reject	"serverRoot 不是合法 URL: https:///gateway"	""	0
+B09	json.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: ftp://gw.example.com"	""	0
+B09	builder.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: ftp://gw.example.com"	""	0
+B09	direct.serverRoot	accept	""	"ftp://gw.example.com/v1/order"	1
+B09	json.backup[0]	reject	"backupServerRoots[0] 须为 HTTPS 绝对 URL: ftp://gw.example.com"	""	0
+B09	builder.backup[0]	reject	"backupServerRoots[0] 须为 HTTPS 绝对 URL: ftp://gw.example.com"	""	0
+B09	direct.backup[0]	accept	""	"ftp://gw.example.com/v1/order"	2
+B09	json.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: ftp://gw.example.com"	""	0
+B09	builder.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: ftp://gw.example.com"	""	0
+B09	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+B09	override.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: ftp://gw.example.com"	""	0
+B10	json.serverRoot	reject	"serverRoot 不是合法 URL: //gw.example.com/gateway"	""	0
+B10	builder.serverRoot	reject	"serverRoot 不是合法 URL: //gw.example.com/gateway"	""	0
+B10	direct.serverRoot	accept	""	"//gw.example.com/gateway/v1/order"	1
+B10	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: //gw.example.com/gateway"	""	0
+B10	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: //gw.example.com/gateway"	""	0
+B10	direct.backup[0]	accept	""	"//gw.example.com/gateway/v1/order"	2
+B10	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: //gw.example.com/gateway"	""	0
+B10	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: //gw.example.com/gateway"	""	0
+B10	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+B10	override.serverRoot	reject	"serverRoot 不是合法 URL: //gw.example.com/gateway"	""	0
+B11	json.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway?"	""	0
+B11	builder.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway?"	""	0
+B11	direct.serverRoot	accept	""	"https://gw.example.com/gateway?/v1/order"	1
+B11	json.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway?"	""	0
+B11	builder.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway?"	""	0
+B11	direct.backup[0]	accept	""	"https://gw.example.com/gateway?/v1/order"	2
+B11	json.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway?"	""	0
+B11	builder.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway?"	""	0
+B11	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+B11	override.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway?"	""	0
+B12	json.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway#"	""	0
+B12	builder.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway#"	""	0
+B12	direct.serverRoot	accept	""	"https://gw.example.com/gateway#/v1/order"	1
+B12	json.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway#"	""	0
+B12	builder.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway#"	""	0
+B12	direct.backup[0]	accept	""	"https://gw.example.com/gateway#/v1/order"	2
+B12	json.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway#"	""	0
+B12	builder.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway#"	""	0
+B12	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+B12	override.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway#"	""	0
+B13	json.serverRoot	reject	"serverRoot 不是合法 URL: https://gw.example.com:99999/gateway"	""	0
+B13	builder.serverRoot	reject	"serverRoot 不是合法 URL: https://gw.example.com:99999/gateway"	""	0
+B13	direct.serverRoot	accept	""	"https://gw.example.com:99999/gateway/v1/order"	1
+B13	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https://gw.example.com:99999/gateway"	""	0
+B13	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https://gw.example.com:99999/gateway"	""	0
+B13	direct.backup[0]	accept	""	"https://gw.example.com:99999/gateway/v1/order"	2
+B13	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https://gw.example.com:99999/gateway"	""	0
+B13	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https://gw.example.com:99999/gateway"	""	0
+B13	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+B13	override.serverRoot	reject	"serverRoot 不是合法 URL: https://gw.example.com:99999/gateway"	""	0
+B14	json.serverRoot	accept	""	"https://gw example.com/gateway"	0
+B14	builder.serverRoot	accept	""	"https://gw example.com/gateway"	0
+B14	direct.serverRoot	accept	""	"https://gw example.com/gateway/v1/order"	1
+B14	json.backup[0]	accept	""	"https://gw example.com/gateway"	0
+B14	builder.backup[0]	accept	""	"https://gw example.com/gateway"	0
+B14	direct.backup[0]	accept	""	"https://gw example.com/gateway/v1/order"	2
+B14	json.backup[1]	accept	""	"https://gw example.com/gateway"	0
+B14	builder.backup[1]	accept	""	"https://gw example.com/gateway"	0
+B14	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+B14	override.serverRoot	accept	""	"https://gw example.com/gateway/v1/order"	1
+B15	json.serverRoot	accept	""	"https://[::1/gateway"	0
+B15	builder.serverRoot	accept	""	"https://[::1/gateway"	0
+B15	direct.serverRoot	accept	""	"https://[::1/gateway/v1/order"	1
+B15	json.backup[0]	accept	""	"https://[::1/gateway"	0
+B15	builder.backup[0]	accept	""	"https://[::1/gateway"	0
+B15	direct.backup[0]	accept	""	"https://[::1/gateway/v1/order"	2
+B15	json.backup[1]	accept	""	"https://[::1/gateway"	0
+B15	builder.backup[1]	accept	""	"https://[::1/gateway"	0
+B15	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+B15	override.serverRoot	accept	""	"https://[::1/gateway/v1/order"	1
+B16	json.serverRoot	reject	"serverRoot 不得含 user-info: evil.example.com"	""	0
+B16	builder.serverRoot	reject	"serverRoot 不得含 user-info: evil.example.com"	""	0
+B16	direct.serverRoot	reject	"serverRoot 不得含 user-info: evil.example.com"	""	0
+B16	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: evil.example.com"	""	0
+B16	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: evil.example.com"	""	0
+B16	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: evil.example.com"	""	0
+B16	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: evil.example.com"	""	0
+B16	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: evil.example.com"	""	0
+B16	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: evil.example.com"	""	0
+B16	override.serverRoot	reject	"serverRoot 不得含 user-info: evil.example.com"	""	0
+B17	json.serverRoot	accept	""	"https://gw.example.com/pa th"	0
+B17	builder.serverRoot	accept	""	"https://gw.example.com/pa th"	0
+B17	direct.serverRoot	accept	""	"https://gw.example.com/pa th/v1/order"	1
+B17	json.backup[0]	accept	""	"https://gw.example.com/pa th"	0
+B17	builder.backup[0]	accept	""	"https://gw.example.com/pa th"	0
+B17	direct.backup[0]	accept	""	"https://gw.example.com/pa th/v1/order"	2
+B17	json.backup[1]	accept	""	"https://gw.example.com/pa th"	0
+B17	builder.backup[1]	accept	""	"https://gw.example.com/pa th"	0
+B17	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+B17	override.serverRoot	accept	""	"https://gw.example.com/pa th/v1/order"	1
+C01	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C01	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C01	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C01	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C01	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C01	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C01	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C01	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C01	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C01	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C02	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C02	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C02	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C02	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C02	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C02	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C02	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C02	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C02	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C02	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C03	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C03	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C03	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C03	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C03	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C03	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C03	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C03	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C03	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C03	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C04	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C04	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C04	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C04	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C04	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C04	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C04	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C04	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C04	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C04	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C05	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C05	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C05	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C05	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C05	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C05	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C05	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C05	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C05	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C05	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C06	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C06	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C06	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C06	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C06	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C06	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C06	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C06	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C06	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C06	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C07	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C07	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C07	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C07	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C07	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C07	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C07	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C07	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C07	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C07	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C08	json.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+C08	builder.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+C08	direct.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+C08	json.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+C08	builder.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+C08	direct.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+C08	json.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+C08	builder.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+C08	direct.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+C08	override.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+C09	json.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+C09	builder.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+C09	direct.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+C09	json.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+C09	builder.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+C09	direct.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+C09	json.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+C09	builder.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+C09	direct.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+C09	override.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+C10	json.serverRoot	reject	"serverRoot 不得含 user-info: 127.0.0.1"	""	0
+C10	builder.serverRoot	reject	"serverRoot 不得含 user-info: 127.0.0.1"	""	0
+C10	direct.serverRoot	reject	"serverRoot 不得含 user-info: 127.0.0.1"	""	0
+C10	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: 127.0.0.1"	""	0
+C10	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: 127.0.0.1"	""	0
+C10	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: 127.0.0.1"	""	0
+C10	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: 127.0.0.1"	""	0
+C10	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: 127.0.0.1"	""	0
+C10	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: 127.0.0.1"	""	0
+C10	override.serverRoot	reject	"serverRoot 不得含 user-info: 127.0.0.1"	""	0
+C11	json.serverRoot	reject	"serverRoot 不得含 user-info: [::1]"	""	0
+C11	builder.serverRoot	reject	"serverRoot 不得含 user-info: [::1]"	""	0
+C11	direct.serverRoot	reject	"serverRoot 不得含 user-info: [::1]"	""	0
+C11	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: [::1]"	""	0
+C11	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: [::1]"	""	0
+C11	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: [::1]"	""	0
+C11	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: [::1]"	""	0
+C11	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: [::1]"	""	0
+C11	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: [::1]"	""	0
+C11	override.serverRoot	reject	"serverRoot 不得含 user-info: [::1]"	""	0
+C12	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C12	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C12	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C12	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C12	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C12	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C12	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C12	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C12	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C12	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C13	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C13	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C13	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C13	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C13	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C13	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C13	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C13	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C13	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C13	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C14	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C14	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C14	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C14	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C14	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C14	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C14	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C14	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C14	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C14	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C15	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C15	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C15	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C15	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C15	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C15	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C15	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C15	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C15	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C15	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C16	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C16	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C16	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C16	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C16	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C16	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C16	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C16	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C16	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C16	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C17	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C17	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C17	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C17	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C17	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C17	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C17	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C17	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C17	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C17	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C18	json.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+C18	builder.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+C18	direct.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+C18	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+C18	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+C18	direct.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+C18	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+C18	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+C18	direct.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+C18	override.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+C19	json.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+C19	builder.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+C19	direct.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+C19	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+C19	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+C19	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+C19	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+C19	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+C19	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+C19	override.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+C20	json.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+C20	builder.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+C20	direct.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+C20	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+C20	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+C20	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+C20	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+C20	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+C20	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+C20	override.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+C21	json.serverRoot	reject	"serverRoot 不是合法 URL: https://u:p"	""	0
+C21	builder.serverRoot	reject	"serverRoot 不是合法 URL: https://u:p"	""	0
+C21	direct.serverRoot	accept	""	"https://u:p/v1/order"	1
+C21	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https://u:p"	""	0
+C21	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https://u:p"	""	0
+C21	direct.backup[0]	accept	""	"https://u:p/v1/order"	2
+C21	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https://u:p"	""	0
+C21	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https://u:p"	""	0
+C21	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+C21	override.serverRoot	reject	"serverRoot 不是合法 URL: https://u:p"	""	0
+C22	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C22	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C22	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C22	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C22	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C22	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C22	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C22	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C22	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C22	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C23	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C23	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C23	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C23	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C23	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C23	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C23	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C23	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C23	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C23	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C24	json.serverRoot	reject	"serverRoot 不得含 user-info: evil.example.com"	""	0
+C24	builder.serverRoot	reject	"serverRoot 不得含 user-info: evil.example.com"	""	0
+C24	direct.serverRoot	reject	"serverRoot 不得含 user-info: evil.example.com"	""	0
+C24	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: evil.example.com"	""	0
+C24	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: evil.example.com"	""	0
+C24	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: evil.example.com"	""	0
+C24	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: evil.example.com"	""	0
+C24	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: evil.example.com"	""	0
+C24	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: evil.example.com"	""	0
+C24	override.serverRoot	reject	"serverRoot 不得含 user-info: evil.example.com"	""	0
+C25	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C25	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C25	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C25	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C25	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C25	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C25	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C25	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C25	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C25	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C26	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C26	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C26	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C26	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C26	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C26	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C26	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C26	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C26	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C26	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C27	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C27	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C27	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C27	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C27	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C27	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C27	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C27	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C27	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C27	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C28	json.serverRoot	reject	"serverRoot 不得含 user-info: GW.Example.com"	""	0
+C28	builder.serverRoot	reject	"serverRoot 不得含 user-info: GW.Example.com"	""	0
+C28	direct.serverRoot	reject	"serverRoot 不得含 user-info: GW.Example.com"	""	0
+C28	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: GW.Example.com"	""	0
+C28	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: GW.Example.com"	""	0
+C28	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: GW.Example.com"	""	0
+C28	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: GW.Example.com"	""	0
+C28	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: GW.Example.com"	""	0
+C28	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: GW.Example.com"	""	0
+C28	override.serverRoot	reject	"serverRoot 不得含 user-info: GW.Example.com"	""	0
+C29	json.serverRoot	reject	"serverRoot 不得含 user-info: [::1]"	""	0
+C29	builder.serverRoot	reject	"serverRoot 不得含 user-info: [::1]"	""	0
+C29	direct.serverRoot	reject	"serverRoot 不得含 user-info: [::1]"	""	0
+C29	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: [::1]"	""	0
+C29	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: [::1]"	""	0
+C29	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: [::1]"	""	0
+C29	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: [::1]"	""	0
+C29	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: [::1]"	""	0
+C29	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: [::1]"	""	0
+C29	override.serverRoot	reject	"serverRoot 不得含 user-info: [::1]"	""	0
+C30	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C30	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C30	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C30	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C30	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C30	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C30	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C30	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C30	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C30	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C31	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C31	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C31	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C31	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C31	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C31	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C31	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C31	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C31	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C31	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C32	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C32	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C32	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C32	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C32	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C32	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+C32	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C32	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C32	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+C32	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+C33	json.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+C33	builder.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+C33	direct.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+C33	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+C33	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+C33	direct.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+C33	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+C33	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+C33	direct.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+C33	override.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+C34	json.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+C34	builder.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+C34	direct.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+C34	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+C34	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+C34	direct.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+C34	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+C34	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+C34	direct.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+C34	override.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+D01	json.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+D01	builder.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+D01	direct.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+D01	json.backup[0]	reject	"backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+D01	builder.backup[0]	reject	"backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+D01	direct.backup[0]	reject	"backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+D01	json.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+D01	builder.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+D01	direct.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+D01	override.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+D02	json.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com?x=1"	""	0
+D02	builder.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com?x=1"	""	0
+D02	direct.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com?x=1"	""	0
+D02	json.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com?x=1"	""	0
+D02	builder.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com?x=1"	""	0
+D02	direct.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com?x=1"	""	0
+D02	json.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com?x=1"	""	0
+D02	builder.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com?x=1"	""	0
+D02	direct.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com?x=1"	""	0
+D02	override.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com?x=1"	""	0
+D03	json.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+D03	builder.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+D03	direct.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+D03	json.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+D03	builder.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+D03	direct.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+D03	json.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+D03	builder.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+D03	direct.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+D03	override.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway#f"	""	0
+D04	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+D04	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+D04	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+D04	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+D04	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+D04	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+D04	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+D04	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+D04	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+D04	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+D05	json.serverRoot	reject	"serverRoot 不得含 user-info: 127.0.0.1"	""	0
+D05	builder.serverRoot	reject	"serverRoot 不得含 user-info: 127.0.0.1"	""	0
+D05	direct.serverRoot	reject	"serverRoot 不得含 user-info: 127.0.0.1"	""	0
+D05	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: 127.0.0.1"	""	0
+D05	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: 127.0.0.1"	""	0
+D05	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: 127.0.0.1"	""	0
+D05	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: 127.0.0.1"	""	0
+D05	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: 127.0.0.1"	""	0
+D05	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: 127.0.0.1"	""	0
+D05	override.serverRoot	reject	"serverRoot 不得含 user-info: 127.0.0.1"	""	0
+D06	json.serverRoot	reject	"serverRoot 不得含 user-info: [::1]"	""	0
+D06	builder.serverRoot	reject	"serverRoot 不得含 user-info: [::1]"	""	0
+D06	direct.serverRoot	reject	"serverRoot 不得含 user-info: [::1]"	""	0
+D06	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: [::1]"	""	0
+D06	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: [::1]"	""	0
+D06	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: [::1]"	""	0
+D06	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: [::1]"	""	0
+D06	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: [::1]"	""	0
+D06	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: [::1]"	""	0
+D06	override.serverRoot	reject	"serverRoot 不得含 user-info: [::1]"	""	0
+D07	json.serverRoot	reject	"serverRoot 不得含 user-info: GW.Example.com"	""	0
+D07	builder.serverRoot	reject	"serverRoot 不得含 user-info: GW.Example.com"	""	0
+D07	direct.serverRoot	reject	"serverRoot 不得含 user-info: GW.Example.com"	""	0
+D07	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: GW.Example.com"	""	0
+D07	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: GW.Example.com"	""	0
+D07	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: GW.Example.com"	""	0
+D07	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: GW.Example.com"	""	0
+D07	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: GW.Example.com"	""	0
+D07	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: GW.Example.com"	""	0
+D07	override.serverRoot	reject	"serverRoot 不得含 user-info: GW.Example.com"	""	0
+D08	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+D08	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+D08	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+D08	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+D08	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+D08	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+D08	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+D08	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+D08	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+D08	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+D09	json.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: HTTP://gw.example.com/gateway"	""	0
+D09	builder.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: HTTP://gw.example.com/gateway"	""	0
+D09	direct.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: HTTP://gw.example.com/gateway"	""	0
+D09	json.backup[0]	reject	"backupServerRoots[0] 须为 HTTPS 绝对 URL: HTTP://gw.example.com/gateway"	""	0
+D09	builder.backup[0]	reject	"backupServerRoots[0] 须为 HTTPS 绝对 URL: HTTP://gw.example.com/gateway"	""	0
+D09	direct.backup[0]	reject	"backupServerRoots[0] 须为 HTTPS 绝对 URL: HTTP://gw.example.com/gateway"	""	0
+D09	json.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: HTTP://gw.example.com/gateway"	""	0
+D09	builder.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: HTTP://gw.example.com/gateway"	""	0
+D09	direct.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: HTTP://gw.example.com/gateway"	""	0
+D09	override.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: HTTP://gw.example.com/gateway"	""	0
+D10	json.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+D10	builder.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+D10	direct.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+D10	json.backup[0]	reject	"backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+D10	builder.backup[0]	reject	"backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+D10	direct.backup[0]	reject	"backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+D10	json.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+D10	builder.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+D10	direct.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+D10	override.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway"	""	0
+D11	json.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+D11	builder.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+D11	direct.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+D11	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+D11	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+D11	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+D11	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+D11	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+D11	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+D11	override.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+D12	json.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+D12	builder.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+D12	direct.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+D12	json.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+D12	builder.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+D12	direct.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+D12	json.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+D12	builder.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+D12	direct.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+D12	override.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway?x=1"	""	0
+D13	json.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com:443/gateway?x=1"	""	0
+D13	builder.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com:443/gateway?x=1"	""	0
+D13	direct.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com:443/gateway?x=1"	""	0
+D13	json.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com:443/gateway?x=1"	""	0
+D13	builder.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com:443/gateway?x=1"	""	0
+D13	direct.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com:443/gateway?x=1"	""	0
+D13	json.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com:443/gateway?x=1"	""	0
+D13	builder.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com:443/gateway?x=1"	""	0
+D13	direct.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com:443/gateway?x=1"	""	0
+D13	override.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com:443/gateway?x=1"	""	0
+D14	json.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com?x=1"	""	0
+D14	builder.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com?x=1"	""	0
+D14	direct.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com?x=1"	""	0
+D14	json.backup[0]	reject	"backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com?x=1"	""	0
+D14	builder.backup[0]	reject	"backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com?x=1"	""	0
+D14	direct.backup[0]	reject	"backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com?x=1"	""	0
+D14	json.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com?x=1"	""	0
+D14	builder.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com?x=1"	""	0
+D14	direct.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com?x=1"	""	0
+D14	override.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com?x=1"	""	0
+D15	json.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+D15	builder.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+D15	direct.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+D15	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+D15	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+D15	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+D15	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+D15	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+D15	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+D15	override.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+D16	json.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: foo://gw.example.com"	""	0
+D16	builder.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: foo://gw.example.com"	""	0
+D16	direct.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: foo://gw.example.com"	""	0
+D16	json.backup[0]	reject	"backupServerRoots[0] 须为 HTTPS 绝对 URL: foo://gw.example.com"	""	0
+D16	builder.backup[0]	reject	"backupServerRoots[0] 须为 HTTPS 绝对 URL: foo://gw.example.com"	""	0
+D16	direct.backup[0]	reject	"backupServerRoots[0] 须为 HTTPS 绝对 URL: foo://gw.example.com"	""	0
+D16	json.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: foo://gw.example.com"	""	0
+D16	builder.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: foo://gw.example.com"	""	0
+D16	direct.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: foo://gw.example.com"	""	0
+D16	override.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: foo://gw.example.com"	""	0
+D17	json.serverRoot	reject	"serverRoot 不是合法 URL: foo://"	""	0
+D17	builder.serverRoot	reject	"serverRoot 不是合法 URL: foo://"	""	0
+D17	direct.serverRoot	accept	""	"foo:/v1/order"	1
+D17	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: foo://"	""	0
+D17	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: foo://"	""	0
+D17	direct.backup[0]	accept	""	"foo:/v1/order"	2
+D17	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: foo://"	""	0
+D17	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: foo://"	""	0
+D17	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+D17	override.serverRoot	reject	"serverRoot 不是合法 URL: foo://"	""	0
+D18	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+D18	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+D18	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+D18	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+D18	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+D18	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+D18	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+D18	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+D18	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+D18	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+X01	json.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+X01	builder.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+X01	direct.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+X01	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+X01	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+X01	direct.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+X01	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+X01	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+X01	direct.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+X01	override.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+X02	json.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+X02	builder.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+X02	direct.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+X02	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+X02	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+X02	direct.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+X02	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+X02	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+X02	direct.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+X02	override.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+X03	json.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+X03	builder.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+X03	direct.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+X03	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+X03	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+X03	direct.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+X03	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+X03	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+X03	direct.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+X03	override.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+X04	json.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+X04	builder.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+X04	direct.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+X04	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+X04	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+X04	direct.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+X04	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+X04	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+X04	direct.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+X04	override.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+X05	json.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X05	builder.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X05	direct.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X05	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X05	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X05	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X05	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X05	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X05	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X05	override.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X06	json.serverRoot	reject	"serverRoot 不得含 user-info: [:"	""	0
+X06	builder.serverRoot	reject	"serverRoot 不得含 user-info: [:"	""	0
+X06	direct.serverRoot	reject	"serverRoot 不得含 user-info: [:"	""	0
+X06	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: [:"	""	0
+X06	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: [:"	""	0
+X06	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: [:"	""	0
+X06	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: [:"	""	0
+X06	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: [:"	""	0
+X06	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: [:"	""	0
+X06	override.serverRoot	reject	"serverRoot 不得含 user-info: [:"	""	0
+X07	json.serverRoot	reject	"serverRoot 不得含 user-info: gw example.com"	""	0
+X07	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw example.com"	""	0
+X07	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw example.com"	""	0
+X07	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw example.com"	""	0
+X07	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw example.com"	""	0
+X07	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw example.com"	""	0
+X07	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw example.com"	""	0
+X07	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw example.com"	""	0
+X07	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw example.com"	""	0
+X07	override.serverRoot	reject	"serverRoot 不得含 user-info: gw example.com"	""	0
+X08	json.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X08	builder.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X08	direct.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X08	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X08	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X08	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X08	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X08	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X08	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X08	override.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X09	json.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X09	builder.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X09	direct.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X09	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X09	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X09	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X09	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X09	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X09	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X09	override.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X10	json.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X10	builder.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X10	direct.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X10	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: host"	""	0
+X10	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: host"	""	0
+X10	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: host"	""	0
+X10	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: host"	""	0
+X10	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: host"	""	0
+X10	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: host"	""	0
+X10	override.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X11	json.serverRoot	reject	"serverRoot 不是合法 URL: //gateway"	""	0
+X11	builder.serverRoot	reject	"serverRoot 不是合法 URL: //gateway"	""	0
+X11	direct.serverRoot	reject	"serverRoot 不是合法 URL: //gateway"	""	0
+X11	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: //gateway"	""	0
+X11	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: //gateway"	""	0
+X11	direct.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: //gateway"	""	0
+X11	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: //gateway"	""	0
+X11	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: //gateway"	""	0
+X11	direct.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: //gateway"	""	0
+X11	override.serverRoot	reject	"serverRoot 不是合法 URL: //gateway"	""	0
+X12	json.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+X12	builder.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+X12	direct.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+X12	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+X12	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+X12	direct.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+X12	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+X12	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+X12	direct.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+X12	override.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+X13	json.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+X13	builder.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+X13	direct.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+X13	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+X13	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+X13	direct.backup[0]	reject	"backupServerRoots[0] 不是合法 URL"	""	0
+X13	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+X13	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+X13	direct.backup[1]	reject	"backupServerRoots[1] 不是合法 URL"	""	0
+X13	override.serverRoot	reject	"serverRoot 不是合法 URL"	""	0
+X14	json.serverRoot	reject	"serverRoot 不得含 user-info: evil.example.com"	""	0
+X14	builder.serverRoot	reject	"serverRoot 不得含 user-info: evil.example.com"	""	0
+X14	direct.serverRoot	reject	"serverRoot 不得含 user-info: evil.example.com"	""	0
+X14	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: evil.example.com"	""	0
+X14	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: evil.example.com"	""	0
+X14	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: evil.example.com"	""	0
+X14	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: evil.example.com"	""	0
+X14	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: evil.example.com"	""	0
+X14	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: evil.example.com"	""	0
+X14	override.serverRoot	reject	"serverRoot 不得含 user-info: evil.example.com"	""	0
+X15	json.serverRoot	reject	"serverRoot 不得含 user-info: gateway"	""	0
+X15	builder.serverRoot	reject	"serverRoot 不得含 user-info: gateway"	""	0
+X15	direct.serverRoot	reject	"serverRoot 不得含 user-info: gateway"	""	0
+X15	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gateway"	""	0
+X15	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gateway"	""	0
+X15	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gateway"	""	0
+X15	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gateway"	""	0
+X15	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gateway"	""	0
+X15	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gateway"	""	0
+X15	override.serverRoot	reject	"serverRoot 不得含 user-info: gateway"	""	0
+X16	json.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X16	builder.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X16	direct.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X16	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X16	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X16	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X16	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X16	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X16	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X16	override.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X17	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+X17	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+X17	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+X17	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+X17	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+X17	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+X17	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+X17	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+X17	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+X17	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+X18	json.serverRoot	reject	"serverRoot 不得含 user-info: my_host"	""	0
+X18	builder.serverRoot	reject	"serverRoot 不得含 user-info: my_host"	""	0
+X18	direct.serverRoot	reject	"serverRoot 不得含 user-info: my_host"	""	0
+X18	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: my_host"	""	0
+X18	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: my_host"	""	0
+X18	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: my_host"	""	0
+X18	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: my_host"	""	0
+X18	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: my_host"	""	0
+X18	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: my_host"	""	0
+X18	override.serverRoot	reject	"serverRoot 不得含 user-info: my_host"	""	0
+X19	json.serverRoot	reject	"serverRoot 不得含 user-info: gw..example.com"	""	0
+X19	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw..example.com"	""	0
+X19	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw..example.com"	""	0
+X19	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw..example.com"	""	0
+X19	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw..example.com"	""	0
+X19	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw..example.com"	""	0
+X19	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw..example.com"	""	0
+X19	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw..example.com"	""	0
+X19	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw..example.com"	""	0
+X19	override.serverRoot	reject	"serverRoot 不得含 user-info: gw..example.com"	""	0
+X20	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+X20	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+X20	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+X20	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+X20	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+X20	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+X20	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+X20	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+X20	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+X20	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+X21	json.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X21	builder.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X21	direct.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X21	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X21	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X21	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X21	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X21	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X21	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X21	override.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X22	json.serverRoot	reject	"serverRoot 不得含 user-info: [:"	""	0
+X22	builder.serverRoot	reject	"serverRoot 不得含 user-info: [:"	""	0
+X22	direct.serverRoot	reject	"serverRoot 不得含 user-info: [:"	""	0
+X22	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: [:"	""	0
+X22	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: [:"	""	0
+X22	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: [:"	""	0
+X22	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: [:"	""	0
+X22	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: [:"	""	0
+X22	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: [:"	""	0
+X22	override.serverRoot	reject	"serverRoot 不得含 user-info: [:"	""	0
+X23	json.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X23	builder.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X23	direct.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X23	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: host"	""	0
+X23	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: host"	""	0
+X23	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: host"	""	0
+X23	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: host"	""	0
+X23	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: host"	""	0
+X23	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: host"	""	0
+X23	override.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X24	json.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X24	builder.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X24	direct.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X24	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: host"	""	0
+X24	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: host"	""	0
+X24	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: host"	""	0
+X24	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: host"	""	0
+X24	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: host"	""	0
+X24	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: host"	""	0
+X24	override.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X25	json.serverRoot	reject	"serverRoot 不得含 user-info: [:"	""	0
+X25	builder.serverRoot	reject	"serverRoot 不得含 user-info: [:"	""	0
+X25	direct.serverRoot	reject	"serverRoot 不得含 user-info: [:"	""	0
+X25	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: [:"	""	0
+X25	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: [:"	""	0
+X25	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: [:"	""	0
+X25	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: [:"	""	0
+X25	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: [:"	""	0
+X25	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: [:"	""	0
+X25	override.serverRoot	reject	"serverRoot 不得含 user-info: [:"	""	0
+X26	json.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X26	builder.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X26	direct.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X26	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X26	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X26	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X26	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X26	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X26	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X26	override.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X27	json.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X27	builder.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X27	direct.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X27	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X27	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X27	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X27	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X27	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X27	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X27	override.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X28	json.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X28	builder.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X28	direct.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X28	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: host"	""	0
+X28	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: host"	""	0
+X28	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: host"	""	0
+X28	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: host"	""	0
+X28	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: host"	""	0
+X28	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: host"	""	0
+X28	override.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X29	json.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X29	builder.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X29	direct.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X29	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: host"	""	0
+X29	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: host"	""	0
+X29	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: host"	""	0
+X29	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: host"	""	0
+X29	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: host"	""	0
+X29	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: host"	""	0
+X29	override.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X30	json.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X30	builder.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X30	direct.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X30	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: host"	""	0
+X30	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: host"	""	0
+X30	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: host"	""	0
+X30	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: host"	""	0
+X30	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: host"	""	0
+X30	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: host"	""	0
+X30	override.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X31	json.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://host?a=b@c"	""	0
+X31	builder.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://host?a=b@c"	""	0
+X31	direct.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://host?a=b@c"	""	0
+X31	json.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://host?a=b@c"	""	0
+X31	builder.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://host?a=b@c"	""	0
+X31	direct.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://host?a=b@c"	""	0
+X31	json.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://host?a=b@c"	""	0
+X31	builder.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://host?a=b@c"	""	0
+X31	direct.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://host?a=b@c"	""	0
+X31	override.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://host?a=b@c"	""	0
+X32	json.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X32	builder.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X32	direct.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X32	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: host"	""	0
+X32	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: host"	""	0
+X32	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: host"	""	0
+X32	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: host"	""	0
+X32	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: host"	""	0
+X32	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: host"	""	0
+X32	override.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X33	json.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://host#a@b"	""	0
+X33	builder.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://host#a@b"	""	0
+X33	direct.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://host#a@b"	""	0
+X33	json.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://host#a@b"	""	0
+X33	builder.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://host#a@b"	""	0
+X33	direct.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://host#a@b"	""	0
+X33	json.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://host#a@b"	""	0
+X33	builder.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://host#a@b"	""	0
+X33	direct.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://host#a@b"	""	0
+X33	override.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://host#a@b"	""	0
+X34	json.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://host?x=1#f"	""	0
+X34	builder.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://host?x=1#f"	""	0
+X34	direct.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://host?x=1#f"	""	0
+X34	json.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://host?x=1#f"	""	0
+X34	builder.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://host?x=1#f"	""	0
+X34	direct.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://host?x=1#f"	""	0
+X34	json.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://host?x=1#f"	""	0
+X34	builder.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://host?x=1#f"	""	0
+X34	direct.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://host?x=1#f"	""	0
+X34	override.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://host?x=1#f"	""	0
+X35	json.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X35	builder.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X35	direct.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X35	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: host"	""	0
+X35	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: host"	""	0
+X35	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: host"	""	0
+X35	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: host"	""	0
+X35	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: host"	""	0
+X35	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: host"	""	0
+X35	override.serverRoot	reject	"serverRoot 不得含 user-info: host"	""	0
+X36	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com\\\\evil.example.com\\\\gateway"	""	0
+X36	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com\\\\evil.example.com\\\\gateway"	""	0
+X36	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com\\\\evil.example.com\\\\gateway"	""	0
+X36	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com\\\\evil.example.com\\\\gateway"	""	0
+X36	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com\\\\evil.example.com\\\\gateway"	""	0
+X36	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com\\\\evil.example.com\\\\gateway"	""	0
+X36	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com\\\\evil.example.com\\\\gateway"	""	0
+X36	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com\\\\evil.example.com\\\\gateway"	""	0
+X36	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com\\\\evil.example.com\\\\gateway"	""	0
+X36	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com\\\\evil.example.com\\\\gateway"	""	0
+X37	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+X37	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+X37	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+X37	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+X37	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+X37	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+X37	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+X37	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+X37	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+X37	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+X38	json.serverRoot	reject	"serverRoot 不得含 user-info: evil.example.com"	""	0
+X38	builder.serverRoot	reject	"serverRoot 不得含 user-info: evil.example.com"	""	0
+X38	direct.serverRoot	reject	"serverRoot 不得含 user-info: evil.example.com"	""	0
+X38	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: evil.example.com"	""	0
+X38	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: evil.example.com"	""	0
+X38	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: evil.example.com"	""	0
+X38	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: evil.example.com"	""	0
+X38	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: evil.example.com"	""	0
+X38	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: evil.example.com"	""	0
+X38	override.serverRoot	reject	"serverRoot 不得含 user-info: evil.example.com"	""	0
+X39	json.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://host#"	""	0
+X39	builder.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://host#"	""	0
+X39	direct.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://host#"	""	0
+X39	json.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://host#"	""	0
+X39	builder.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://host#"	""	0
+X39	direct.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://host#"	""	0
+X39	json.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://host#"	""	0
+X39	builder.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://host#"	""	0
+X39	direct.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://host#"	""	0
+X39	override.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://host#"	""	0
+X40	json.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://host?"	""	0
+X40	builder.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://host?"	""	0
+X40	direct.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://host?"	""	0
+X40	json.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://host?"	""	0
+X40	builder.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://host?"	""	0
+X40	direct.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://host?"	""	0
+X40	json.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://host?"	""	0
+X40	builder.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://host?"	""	0
+X40	direct.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://host?"	""	0
+X40	override.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://host?"	""	0
+X41	json.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+X41	builder.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+X41	direct.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+X41	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+X41	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+X41	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: gw.example.com"	""	0
+X41	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+X41	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+X41	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: gw.example.com"	""	0
+X41	override.serverRoot	reject	"serverRoot 不得含 user-info: gw.example.com"	""	0
+X42	json.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X42	builder.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X42	direct.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X42	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X42	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X42	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X42	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X42	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X42	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X42	override.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X43	json.serverRoot	reject	"serverRoot 不得含 user-info: [::ffff:1.2.3.4]"	""	0
+X43	builder.serverRoot	reject	"serverRoot 不得含 user-info: [::ffff:1.2.3.4]"	""	0
+X43	direct.serverRoot	reject	"serverRoot 不得含 user-info: [::ffff:1.2.3.4]"	""	0
+X43	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: [::ffff:1.2.3.4]"	""	0
+X43	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: [::ffff:1.2.3.4]"	""	0
+X43	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: [::ffff:1.2.3.4]"	""	0
+X43	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: [::ffff:1.2.3.4]"	""	0
+X43	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: [::ffff:1.2.3.4]"	""	0
+X43	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: [::ffff:1.2.3.4]"	""	0
+X43	override.serverRoot	reject	"serverRoot 不得含 user-info: [::ffff:1.2.3.4]"	""	0
+X44	json.serverRoot	reject	"serverRoot 不得含 user-info: 0x7f.1"	""	0
+X44	builder.serverRoot	reject	"serverRoot 不得含 user-info: 0x7f.1"	""	0
+X44	direct.serverRoot	reject	"serverRoot 不得含 user-info: 0x7f.1"	""	0
+X44	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: 0x7f.1"	""	0
+X44	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: 0x7f.1"	""	0
+X44	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info: 0x7f.1"	""	0
+X44	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: 0x7f.1"	""	0
+X44	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: 0x7f.1"	""	0
+X44	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info: 0x7f.1"	""	0
+X44	override.serverRoot	reject	"serverRoot 不得含 user-info: 0x7f.1"	""	0
+X45	json.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X45	builder.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X45	direct.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+X45	json.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X45	builder.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X45	direct.backup[0]	reject	"backupServerRoots[0] 不得含 user-info"	""	0
+X45	json.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X45	builder.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X45	direct.backup[1]	reject	"backupServerRoots[1] 不得含 user-info"	""	0
+X45	override.serverRoot	reject	"serverRoot 不得含 user-info"	""	0
+Y01	json.serverRoot	reject	"serverRoot 不是合法 URL: foo://"	""	0
+Y01	builder.serverRoot	reject	"serverRoot 不是合法 URL: foo://"	""	0
+Y01	direct.serverRoot	accept	""	"foo:/v1/order"	1
+Y01	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: foo://"	""	0
+Y01	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: foo://"	""	0
+Y01	direct.backup[0]	accept	""	"foo:/v1/order"	2
+Y01	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: foo://"	""	0
+Y01	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: foo://"	""	0
+Y01	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y01	override.serverRoot	reject	"serverRoot 不是合法 URL: foo://"	""	0
+Y02	json.serverRoot	reject	"serverRoot 不是合法 URL: https://"	""	0
+Y02	builder.serverRoot	reject	"serverRoot 不是合法 URL: https://"	""	0
+Y02	direct.serverRoot	accept	""	"https:/v1/order"	1
+Y02	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https://"	""	0
+Y02	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https://"	""	0
+Y02	direct.backup[0]	accept	""	"https:/v1/order"	2
+Y02	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https://"	""	0
+Y02	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https://"	""	0
+Y02	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y02	override.serverRoot	reject	"serverRoot 不是合法 URL: https://"	""	0
+Y03	json.serverRoot	reject	"serverRoot 不是合法 URL: https:example.com/gateway"	""	0
+Y03	builder.serverRoot	reject	"serverRoot 不是合法 URL: https:example.com/gateway"	""	0
+Y03	direct.serverRoot	accept	""	"https:example.com/gateway/v1/order"	1
+Y03	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https:example.com/gateway"	""	0
+Y03	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https:example.com/gateway"	""	0
+Y03	direct.backup[0]	accept	""	"https:example.com/gateway/v1/order"	2
+Y03	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https:example.com/gateway"	""	0
+Y03	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https:example.com/gateway"	""	0
+Y03	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y03	override.serverRoot	reject	"serverRoot 不是合法 URL: https:example.com/gateway"	""	0
+Y04	json.serverRoot	reject	"serverRoot 不是合法 URL: https:\\\\gw.example.com\\gateway"	""	0
+Y04	builder.serverRoot	reject	"serverRoot 不是合法 URL: https:\\\\gw.example.com\\gateway"	""	0
+Y04	direct.serverRoot	accept	""	"https:\\\\gw.example.com\\gateway/v1/order"	1
+Y04	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https:\\\\gw.example.com\\gateway"	""	0
+Y04	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https:\\\\gw.example.com\\gateway"	""	0
+Y04	direct.backup[0]	accept	""	"https:\\\\gw.example.com\\gateway/v1/order"	2
+Y04	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https:\\\\gw.example.com\\gateway"	""	0
+Y04	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https:\\\\gw.example.com\\gateway"	""	0
+Y04	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y04	override.serverRoot	reject	"serverRoot 不是合法 URL: https:\\\\gw.example.com\\gateway"	""	0
+Y05	json.serverRoot	reject	"serverRoot 不是合法 URL: ht\ttps://gw.example.com/gateway"	""	0
+Y05	builder.serverRoot	reject	"serverRoot 不是合法 URL: ht\ttps://gw.example.com/gateway"	""	0
+Y05	direct.serverRoot	accept	""	"ht\ttps://gw.example.com/gateway/v1/order"	1
+Y05	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: ht\ttps://gw.example.com/gateway"	""	0
+Y05	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: ht\ttps://gw.example.com/gateway"	""	0
+Y05	direct.backup[0]	accept	""	"ht\ttps://gw.example.com/gateway/v1/order"	2
+Y05	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: ht\ttps://gw.example.com/gateway"	""	0
+Y05	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: ht\ttps://gw.example.com/gateway"	""	0
+Y05	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y05	override.serverRoot	reject	"serverRoot 不是合法 URL: ht\ttps://gw.example.com/gateway"	""	0
+Y06	json.serverRoot	reject	"serverRoot 不是合法 URL: \u0001https://gw.example.com/gateway"	""	0
+Y06	builder.serverRoot	reject	"serverRoot 不是合法 URL: \u0001https://gw.example.com/gateway"	""	0
+Y06	direct.serverRoot	accept	""	"\u0001https://gw.example.com/gateway/v1/order"	1
+Y06	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: \u0001https://gw.example.com/gateway"	""	0
+Y06	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: \u0001https://gw.example.com/gateway"	""	0
+Y06	direct.backup[0]	accept	""	"\u0001https://gw.example.com/gateway/v1/order"	2
+Y06	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: \u0001https://gw.example.com/gateway"	""	0
+Y06	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: \u0001https://gw.example.com/gateway"	""	0
+Y06	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y06	override.serverRoot	reject	"serverRoot 不是合法 URL: \u0001https://gw.example.com/gateway"	""	0
+Y07	json.serverRoot	accept	""	"https://my_host/gateway"	0
+Y07	builder.serverRoot	accept	""	"https://my_host/gateway"	0
+Y07	direct.serverRoot	accept	""	"https://my_host/gateway/v1/order"	1
+Y07	json.backup[0]	accept	""	"https://my_host/gateway"	0
+Y07	builder.backup[0]	accept	""	"https://my_host/gateway"	0
+Y07	direct.backup[0]	accept	""	"https://my_host/gateway/v1/order"	2
+Y07	json.backup[1]	accept	""	"https://my_host/gateway"	0
+Y07	builder.backup[1]	accept	""	"https://my_host/gateway"	0
+Y07	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y07	override.serverRoot	accept	""	"https://my_host/gateway/v1/order"	1
+Y08	json.serverRoot	accept	""	"https://gw..example.com/gateway"	0
+Y08	builder.serverRoot	accept	""	"https://gw..example.com/gateway"	0
+Y08	direct.serverRoot	accept	""	"https://gw..example.com/gateway/v1/order"	1
+Y08	json.backup[0]	accept	""	"https://gw..example.com/gateway"	0
+Y08	builder.backup[0]	accept	""	"https://gw..example.com/gateway"	0
+Y08	direct.backup[0]	accept	""	"https://gw..example.com/gateway/v1/order"	2
+Y08	json.backup[1]	accept	""	"https://gw..example.com/gateway"	0
+Y08	builder.backup[1]	accept	""	"https://gw..example.com/gateway"	0
+Y08	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y08	override.serverRoot	accept	""	"https://gw..example.com/gateway/v1/order"	1
+Y09	json.serverRoot	accept	""	"https://gw.example.com:8443:9/gateway"	0
+Y09	builder.serverRoot	accept	""	"https://gw.example.com:8443:9/gateway"	0
+Y09	direct.serverRoot	accept	""	"https://gw.example.com:8443:9/gateway/v1/order"	1
+Y09	json.backup[0]	accept	""	"https://gw.example.com:8443:9/gateway"	0
+Y09	builder.backup[0]	accept	""	"https://gw.example.com:8443:9/gateway"	0
+Y09	direct.backup[0]	accept	""	"https://gw.example.com:8443:9/gateway/v1/order"	2
+Y09	json.backup[1]	accept	""	"https://gw.example.com:8443:9/gateway"	0
+Y09	builder.backup[1]	accept	""	"https://gw.example.com:8443:9/gateway"	0
+Y09	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y09	override.serverRoot	accept	""	"https://gw.example.com:8443:9/gateway/v1/order"	1
+Y10	json.serverRoot	accept	""	"https://[::1/gateway"	0
+Y10	builder.serverRoot	accept	""	"https://[::1/gateway"	0
+Y10	direct.serverRoot	accept	""	"https://[::1/gateway/v1/order"	1
+Y10	json.backup[0]	accept	""	"https://[::1/gateway"	0
+Y10	builder.backup[0]	accept	""	"https://[::1/gateway"	0
+Y10	direct.backup[0]	accept	""	"https://[::1/gateway/v1/order"	2
+Y10	json.backup[1]	accept	""	"https://[::1/gateway"	0
+Y10	builder.backup[1]	accept	""	"https://[::1/gateway"	0
+Y10	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y10	override.serverRoot	accept	""	"https://[::1/gateway/v1/order"	1
+Y11	json.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://[::1/gateway?x=1"	""	0
+Y11	builder.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://[::1/gateway?x=1"	""	0
+Y11	direct.serverRoot	accept	""	"https://[::1/gateway?x=1/v1/order"	1
+Y11	json.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://[::1/gateway?x=1"	""	0
+Y11	builder.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://[::1/gateway?x=1"	""	0
+Y11	direct.backup[0]	accept	""	"https://[::1/gateway?x=1/v1/order"	2
+Y11	json.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://[::1/gateway?x=1"	""	0
+Y11	builder.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://[::1/gateway?x=1"	""	0
+Y11	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y11	override.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://[::1/gateway?x=1"	""	0
+Y12	json.serverRoot	reject	"serverRoot 不是合法 URL: http://gw.example.com:abc/gateway"	""	0
+Y12	builder.serverRoot	reject	"serverRoot 不是合法 URL: http://gw.example.com:abc/gateway"	""	0
+Y12	direct.serverRoot	accept	""	"http://gw.example.com:abc/gateway/v1/order"	1
+Y12	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: http://gw.example.com:abc/gateway"	""	0
+Y12	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: http://gw.example.com:abc/gateway"	""	0
+Y12	direct.backup[0]	accept	""	"http://gw.example.com:abc/gateway/v1/order"	2
+Y12	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: http://gw.example.com:abc/gateway"	""	0
+Y12	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: http://gw.example.com:abc/gateway"	""	0
+Y12	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y12	override.serverRoot	reject	"serverRoot 不是合法 URL: http://gw.example.com:abc/gateway"	""	0
+Y13	json.serverRoot	reject	"serverRoot 不是合法 URL: https://gw.example.com:abc"	""	0
+Y13	builder.serverRoot	reject	"serverRoot 不是合法 URL: https://gw.example.com:abc"	""	0
+Y13	direct.serverRoot	accept	""	"https://gw.example.com:abc/v1/order"	1
+Y13	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https://gw.example.com:abc"	""	0
+Y13	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https://gw.example.com:abc"	""	0
+Y13	direct.backup[0]	accept	""	"https://gw.example.com:abc/v1/order"	2
+Y13	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https://gw.example.com:abc"	""	0
+Y13	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https://gw.example.com:abc"	""	0
+Y13	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y13	override.serverRoot	reject	"serverRoot 不是合法 URL: https://gw.example.com:abc"	""	0
+Y14	json.serverRoot	reject	"serverRoot 不是合法 URL: https:///gateway"	""	0
+Y14	builder.serverRoot	reject	"serverRoot 不是合法 URL: https:///gateway"	""	0
+Y14	direct.serverRoot	accept	""	"https:///gateway/v1/order"	1
+Y14	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https:///gateway"	""	0
+Y14	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https:///gateway"	""	0
+Y14	direct.backup[0]	accept	""	"https:///gateway/v1/order"	2
+Y14	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https:///gateway"	""	0
+Y14	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https:///gateway"	""	0
+Y14	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y14	override.serverRoot	reject	"serverRoot 不是合法 URL: https:///gateway"	""	0
+Y15	json.serverRoot	reject	"serverRoot 不是合法 URL: https:///gateway"	""	0
+Y15	builder.serverRoot	reject	"serverRoot 不是合法 URL: https:///gateway"	""	0
+Y15	direct.serverRoot	accept	""	"https:///gateway/v1/order"	1
+Y15	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https:///gateway"	""	0
+Y15	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https:///gateway"	""	0
+Y15	direct.backup[0]	accept	""	"https:///gateway/v1/order"	2
+Y15	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https:///gateway"	""	0
+Y15	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https:///gateway"	""	0
+Y15	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y15	override.serverRoot	reject	"serverRoot 不是合法 URL: https:///gateway"	""	0
+Y16	json.serverRoot	reject	"serverRoot 不是合法 URL: https://////gateway"	""	0
+Y16	builder.serverRoot	reject	"serverRoot 不是合法 URL: https://////gateway"	""	0
+Y16	direct.serverRoot	accept	""	"https://////gateway/v1/order"	1
+Y16	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https://////gateway"	""	0
+Y16	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https://////gateway"	""	0
+Y16	direct.backup[0]	accept	""	"https://////gateway/v1/order"	2
+Y16	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https://////gateway"	""	0
+Y16	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https://////gateway"	""	0
+Y16	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y16	override.serverRoot	reject	"serverRoot 不是合法 URL: https://////gateway"	""	0
+Y17	json.serverRoot	reject	"serverRoot 不是合法 URL: ftp://"	""	0
+Y17	builder.serverRoot	reject	"serverRoot 不是合法 URL: ftp://"	""	0
+Y17	direct.serverRoot	accept	""	"ftp:/v1/order"	1
+Y17	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: ftp://"	""	0
+Y17	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: ftp://"	""	0
+Y17	direct.backup[0]	accept	""	"ftp:/v1/order"	2
+Y17	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: ftp://"	""	0
+Y17	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: ftp://"	""	0
+Y17	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y17	override.serverRoot	reject	"serverRoot 不是合法 URL: ftp://"	""	0
+Y18	json.serverRoot	reject	"serverRoot 不是合法 URL: https://gw.example.com:99999/gateway?"	""	0
+Y18	builder.serverRoot	reject	"serverRoot 不是合法 URL: https://gw.example.com:99999/gateway?"	""	0
+Y18	direct.serverRoot	accept	""	"https://gw.example.com:99999/gateway?/v1/order"	1
+Y18	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https://gw.example.com:99999/gateway?"	""	0
+Y18	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https://gw.example.com:99999/gateway?"	""	0
+Y18	direct.backup[0]	accept	""	"https://gw.example.com:99999/gateway?/v1/order"	2
+Y18	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https://gw.example.com:99999/gateway?"	""	0
+Y18	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https://gw.example.com:99999/gateway?"	""	0
+Y18	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y18	override.serverRoot	reject	"serverRoot 不是合法 URL: https://gw.example.com:99999/gateway?"	""	0
+Y19	json.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw example.com/gateway#f"	""	0
+Y19	builder.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw example.com/gateway#f"	""	0
+Y19	direct.serverRoot	accept	""	"https://gw example.com/gateway#f/v1/order"	1
+Y19	json.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw example.com/gateway#f"	""	0
+Y19	builder.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw example.com/gateway#f"	""	0
+Y19	direct.backup[0]	accept	""	"https://gw example.com/gateway#f/v1/order"	2
+Y19	json.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw example.com/gateway#f"	""	0
+Y19	builder.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw example.com/gateway#f"	""	0
+Y19	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y19	override.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw example.com/gateway#f"	""	0
+Y20	json.serverRoot	accept	""	"https://gw.example.com\\\\evil.example.com/gateway"	0
+Y20	builder.serverRoot	accept	""	"https://gw.example.com\\\\evil.example.com/gateway"	0
+Y20	direct.serverRoot	accept	""	"https://gw.example.com\\\\evil.example.com/gateway/v1/order"	1
+Y20	json.backup[0]	accept	""	"https://gw.example.com\\\\evil.example.com/gateway"	0
+Y20	builder.backup[0]	accept	""	"https://gw.example.com\\\\evil.example.com/gateway"	0
+Y20	direct.backup[0]	accept	""	"https://gw.example.com\\\\evil.example.com/gateway/v1/order"	2
+Y20	json.backup[1]	accept	""	"https://gw.example.com\\\\evil.example.com/gateway"	0
+Y20	builder.backup[1]	accept	""	"https://gw.example.com\\\\evil.example.com/gateway"	0
+Y20	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y20	override.serverRoot	accept	""	"https://gw.example.com\\\\evil.example.com/gateway/v1/order"	1
+Y21	json.serverRoot	accept	""	"https://gw.example.com:443:443/gateway"	0
+Y21	builder.serverRoot	accept	""	"https://gw.example.com:443:443/gateway"	0
+Y21	direct.serverRoot	accept	""	"https://gw.example.com:443/gateway/v1/order"	1
+Y21	json.backup[0]	accept	""	"https://gw.example.com:443:443/gateway"	0
+Y21	builder.backup[0]	accept	""	"https://gw.example.com:443:443/gateway"	0
+Y21	direct.backup[0]	accept	""	"https://gw.example.com:443/gateway/v1/order"	2
+Y21	json.backup[1]	accept	""	"https://gw.example.com:443:443/gateway"	0
+Y21	builder.backup[1]	accept	""	"https://gw.example.com:443:443/gateway"	0
+Y21	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y21	override.serverRoot	accept	""	"https://gw.example.com:443:443/gateway/v1/order"	1
+Y22	json.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: HTTP://gw.example.com/gateway"	""	0
+Y22	builder.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: HTTP://gw.example.com/gateway"	""	0
+Y22	direct.serverRoot	accept	""	"HTTP://gw.example.com/gateway/v1/order"	1
+Y22	json.backup[0]	reject	"backupServerRoots[0] 须为 HTTPS 绝对 URL: HTTP://gw.example.com/gateway"	""	0
+Y22	builder.backup[0]	reject	"backupServerRoots[0] 须为 HTTPS 绝对 URL: HTTP://gw.example.com/gateway"	""	0
+Y22	direct.backup[0]	accept	""	"HTTP://gw.example.com/gateway/v1/order"	2
+Y22	json.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: HTTP://gw.example.com/gateway"	""	0
+Y22	builder.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: HTTP://gw.example.com/gateway"	""	0
+Y22	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y22	override.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: HTTP://gw.example.com/gateway"	""	0
+Y23	json.serverRoot	accept	""	"https://gw.example.com/gateway"	0
+Y23	builder.serverRoot	accept	""	"https://gw.example.com/gateway"	0
+Y23	direct.serverRoot	accept	""	"https://gw.example.com/gateway/v1/order"	1
+Y23	json.backup[0]	accept	""	"https://gw.example.com/gateway"	0
+Y23	builder.backup[0]	accept	""	"https://gw.example.com/gateway"	0
+Y23	direct.backup[0]	accept	""	"https://gw.example.com/gateway/v1/order"	2
+Y23	json.backup[1]	accept	""	"https://gw.example.com/gateway"	0
+Y23	builder.backup[1]	accept	""	"https://gw.example.com/gateway"	0
+Y23	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y23	override.serverRoot	accept	""	"https://gw.example.com/gateway/v1/order"	1
+Y24	json.serverRoot	accept	""	"https://example.com/gateway"	0
+Y24	builder.serverRoot	accept	""	"https://example.com/gateway"	0
+Y24	direct.serverRoot	accept	""	"https://example.com/gateway/v1/order"	1
+Y24	json.backup[0]	accept	""	"https://example.com/gateway"	0
+Y24	builder.backup[0]	accept	""	"https://example.com/gateway"	0
+Y24	direct.backup[0]	accept	""	"https://example.com/gateway/v1/order"	2
+Y24	json.backup[1]	accept	""	"https://example.com/gateway"	0
+Y24	builder.backup[1]	accept	""	"https://example.com/gateway"	0
+Y24	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y24	override.serverRoot	accept	""	"https://example.com/gateway/v1/order"	1
+Y25	json.serverRoot	accept	""	"https://gw.example.com/../gateway"	0
+Y25	builder.serverRoot	accept	""	"https://gw.example.com/../gateway"	0
+Y25	direct.serverRoot	accept	""	"https://gw.example.com/../gateway/v1/order"	1
+Y25	json.backup[0]	accept	""	"https://gw.example.com/../gateway"	0
+Y25	builder.backup[0]	accept	""	"https://gw.example.com/../gateway"	0
+Y25	direct.backup[0]	accept	""	"https://gw.example.com/../gateway/v1/order"	2
+Y25	json.backup[1]	accept	""	"https://gw.example.com/../gateway"	0
+Y25	builder.backup[1]	accept	""	"https://gw.example.com/../gateway"	0
+Y25	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y25	override.serverRoot	accept	""	"https://gw.example.com/../gateway/v1/order"	1
+Y26	json.serverRoot	accept	""	"https://gw.example.com/./gateway"	0
+Y26	builder.serverRoot	accept	""	"https://gw.example.com/./gateway"	0
+Y26	direct.serverRoot	accept	""	"https://gw.example.com/./gateway/v1/order"	1
+Y26	json.backup[0]	accept	""	"https://gw.example.com/./gateway"	0
+Y26	builder.backup[0]	accept	""	"https://gw.example.com/./gateway"	0
+Y26	direct.backup[0]	accept	""	"https://gw.example.com/./gateway/v1/order"	2
+Y26	json.backup[1]	accept	""	"https://gw.example.com/./gateway"	0
+Y26	builder.backup[1]	accept	""	"https://gw.example.com/./gateway"	0
+Y26	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y26	override.serverRoot	accept	""	"https://gw.example.com/./gateway/v1/order"	1
+Y27	json.serverRoot	accept	""	"https://gw.example.com:8443/gateway"	0
+Y27	builder.serverRoot	accept	""	"https://gw.example.com:8443/gateway"	0
+Y27	direct.serverRoot	accept	""	"https://gw.example.com:8443/gateway/v1/order"	1
+Y27	json.backup[0]	accept	""	"https://gw.example.com:8443/gateway"	0
+Y27	builder.backup[0]	accept	""	"https://gw.example.com:8443/gateway"	0
+Y27	direct.backup[0]	accept	""	"https://gw.example.com:8443/gateway/v1/order"	2
+Y27	json.backup[1]	accept	""	"https://gw.example.com:8443/gateway"	0
+Y27	builder.backup[1]	accept	""	"https://gw.example.com:8443/gateway"	0
+Y27	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y27	override.serverRoot	accept	""	"https://gw.example.com:8443/gateway/v1/order"	1
+Y28	json.serverRoot	accept	""	"https://gw.example.com/gateway"	0
+Y28	builder.serverRoot	accept	""	"https://gw.example.com/gateway"	0
+Y28	direct.serverRoot	accept	""	"https://gw.example.com/gateway/v1/order"	1
+Y28	json.backup[0]	accept	""	"https://gw.example.com/gateway"	0
+Y28	builder.backup[0]	accept	""	"https://gw.example.com/gateway"	0
+Y28	direct.backup[0]	accept	""	"https://gw.example.com/gateway/v1/order"	2
+Y28	json.backup[1]	accept	""	"https://gw.example.com/gateway"	0
+Y28	builder.backup[1]	accept	""	"https://gw.example.com/gateway"	0
+Y28	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y28	override.serverRoot	accept	""	"https://gw.example.com/gateway/v1/order"	1
+Y29	json.serverRoot	accept	""	"https://gw.example.com/gw_yard"	0
+Y29	builder.serverRoot	accept	""	"https://gw.example.com/gw_yard"	0
+Y29	direct.serverRoot	accept	""	"https://gw.example.com/gw_yard/v1/order"	1
+Y29	json.backup[0]	accept	""	"https://gw.example.com/gw_yard"	0
+Y29	builder.backup[0]	accept	""	"https://gw.example.com/gw_yard"	0
+Y29	direct.backup[0]	accept	""	"https://gw.example.com/gw_yard/v1/order"	2
+Y29	json.backup[1]	accept	""	"https://gw.example.com/gw_yard"	0
+Y29	builder.backup[1]	accept	""	"https://gw.example.com/gw_yard"	0
+Y29	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y29	override.serverRoot	accept	""	"https://gw.example.com/gw_yard/v1/order"	1
+Y30	json.serverRoot	reject	"serverRoot 不是合法 URL: https://gw.example.com:abc/gateway"	""	0
+Y30	builder.serverRoot	reject	"serverRoot 不是合法 URL: https://gw.example.com:abc/gateway"	""	0
+Y30	direct.serverRoot	accept	""	"https://gw.example.com:abc/gateway/v1/order"	1
+Y30	json.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https://gw.example.com:abc/gateway"	""	0
+Y30	builder.backup[0]	reject	"backupServerRoots[0] 不是合法 URL: https://gw.example.com:abc/gateway"	""	0
+Y30	direct.backup[0]	accept	""	"https://gw.example.com:abc/gateway/v1/order"	2
+Y30	json.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https://gw.example.com:abc/gateway"	""	0
+Y30	builder.backup[1]	reject	"backupServerRoots[1] 不是合法 URL: https://gw.example.com:abc/gateway"	""	0
+Y30	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y30	override.serverRoot	reject	"serverRoot 不是合法 URL: https://gw.example.com:abc/gateway"	""	0
+Y31	json.serverRoot	accept	""	"https://gw.example.com/%2e%2e/gateway"	0
+Y31	builder.serverRoot	accept	""	"https://gw.example.com/%2e%2e/gateway"	0
+Y31	direct.serverRoot	accept	""	"https://gw.example.com/%2e%2e/gateway/v1/order"	1
+Y31	json.backup[0]	accept	""	"https://gw.example.com/%2e%2e/gateway"	0
+Y31	builder.backup[0]	accept	""	"https://gw.example.com/%2e%2e/gateway"	0
+Y31	direct.backup[0]	accept	""	"https://gw.example.com/%2e%2e/gateway/v1/order"	2
+Y31	json.backup[1]	accept	""	"https://gw.example.com/%2e%2e/gateway"	0
+Y31	builder.backup[1]	accept	""	"https://gw.example.com/%2e%2e/gateway"	0
+Y31	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y31	override.serverRoot	accept	""	"https://gw.example.com/%2e%2e/gateway/v1/order"	1
+Y32	json.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway?"	""	0
+Y32	builder.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway?"	""	0
+Y32	direct.serverRoot	accept	""	"https://gw.example.com/gateway?/v1/order"	1
+Y32	json.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway?"	""	0
+Y32	builder.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway?"	""	0
+Y32	direct.backup[0]	accept	""	"https://gw.example.com/gateway?/v1/order"	2
+Y32	json.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway?"	""	0
+Y32	builder.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway?"	""	0
+Y32	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y32	override.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway?"	""	0
+Y33	json.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway#"	""	0
+Y33	builder.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway#"	""	0
+Y33	direct.serverRoot	accept	""	"https://gw.example.com/gateway#/v1/order"	1
+Y33	json.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway#"	""	0
+Y33	builder.backup[0]	reject	"backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway#"	""	0
+Y33	direct.backup[0]	accept	""	"https://gw.example.com/gateway#/v1/order"	2
+Y33	json.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway#"	""	0
+Y33	builder.backup[1]	reject	"backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway#"	""	0
+Y33	direct.backup[1]	accept	""	"https://backup1.example.com/gateway/v1/order"	2
+Y33	override.serverRoot	reject	"serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway#"	""	0
