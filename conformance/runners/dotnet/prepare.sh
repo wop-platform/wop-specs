@@ -13,7 +13,8 @@ export DOTNET_NOLOGO=1 DOTNET_CLI_TELEMETRY_OPTOUT=1
 "$DOTNET" restore "$tree/src/Wop.Sdk/Wop.Sdk.csproj"
 "$DOTNET" build "$tree/src/Wop.Sdk/Wop.Sdk.csproj" --no-restore -warnaserror
 "$DOTNET" build "$here/probe/QaProbeR3.csproj" -f net8.0 \
-  "-p:WopSdkBin=$tree/src/Wop.Sdk/bin/Debug/net8.0" -o "$work/bin"
+  "-p:WopSdkBin=$tree/src/Wop.Sdk/bin/Debug/net8.0" \
+  "-p:BaseIntermediateOutputPath=$work/obj/" "-p:BaseOutputPath=$work/rawbin/" -o "$work/bin"
 echo "probe bin: $work/bin"
 
 # crypto-vectors.json 是 gitignore 生成物，仓内只在跑 dotnet test 时由 SpecsPinnedFetch 落盘；
