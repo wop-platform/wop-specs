@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""回归集入口：六个 SDK 各跑 runners/<lang>/prepare.sh + run.sh，再调 compare.py 比对金标、扫泄漏、出跨仓表。
+
+用法：conformance/run [--sdk <lang>=<path|ref>]...] [--out <dir>] [--jobs N]
+"""
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+import threading
+import time
+from datetime import datetime
+
+LANGS = ["ts", "python", "go", "java", "dotnet", "php"]
+REPO = {
+    "ts": "wop-typescript-sdk", "python": "wop-python-sdk", "go": "wop-go-sdk",
+    "java": "wop-java-sdk", "dotnet": "wop-dotnet-sdk", "php": "wop-php-sdk",
+}
+CONF_DIR = os.path.dirname(os.path.realpath(__file__))
+REPO_ROOT = os.path.dirname(CONF_DIR)
+CLONES_DIR = os.environ.get("CONFORMANCE_SDK_CLONES_DIR") or os.path.dirname(REPO_ROOT)
+
+
+def parse_args(argv):
+    p = argparse.ArgumentParser(
+        prog="conformance/run",
+        description="六个 SDK 各跑 runners/<lang>/prepare.sh + run.sh，再调 compare.py 比对金标、扫泄漏、出跨仓表。\n"
+                    "不传 --sdk 则六个 SDK 都跑，ref = origin/main。",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="--sdk <lang>=<path>  直接用该检出（不 fetch、不建 worktree、不清理）\n"
+               "--sdk <lang>=<ref>   用该 SDK 的主 clone（$CONFORMANCE_SDK_CLONES_DIR/<仓库名>，默认本仓上一级目录）：\n"
+               "                     fetch origin，建临时 detached worktree，跑完删除并 lefthook install\n"
+               "--out <dir>          输出目录，默认 $TMPDIR/conformance-out-<时间戳>\n"
+               "--jobs N             并发上限，默认 2",
+    )
+    p.add_argument("--sdk", action="append", default=[], metavar="LANG=PATH|REF",
+                   help="指定某 SDK 的检出路径或 ref，可重复")
+    p.add_argument("--out", metavar="DIR", help="输出目录（默认 $TMPDIR/conformance-out-<时间戳>）")
+    p.add_argument("--jobs", type=int, default=2, metavar="N", help="并发上限（默认 2）")
+    args = p.parse_args(argv)
+    if args.jobs < 1:
+        p.error("--jobs 必须 >= 1")
+    args.sdk_map = {}
+    for spec in args.sdk:
+        lang, _, target = spec.partition("=")
+        if lang not in LANGS:
+            p.error(f"未知语言 {lang!r}（可选：{' '.join(LANGS)}）")
+        target = target or "origin/main"
+        mode = "path" if os.path.isdir(target) else "ref"
+        args.sdk_map[lang] = (mode, target)
+    if not args.sdk_map:
+        for lang in LANGS:
+            args.sdk_map[lang] = ("ref", "origin/main")
+    return args
+
+
+def sh(cmd, **kw):
+    """跑命令，输出透传到日志；返回退出码。"""
+    return subprocess.run(cmd, shell=isinstance(cmd, str), **kw).returncode
+
+
+def run_one(lang, mode, target, out, results):
+    clone = os.path.join(CLONES_DIR, REPO[lang])
+    tree, made = target, False
+    run_sh = os.path.join(CONF_DIR, "runners", lang, "run.sh")
+    prep_sh = os.path.join(CONF_DIR, "runners", lang, "prepare.sh")
+    t0 = time.time()
+    rc = 0
+    log = open(os.path.join(out, f"{lang}.log"), "w", encoding="utf-8")
+    try:
+        if mode == "ref":
+            tree = os.path.join(os.environ.get("TMPDIR") or "/tmp", f"conformance-{lang}-{target}")
+            if not os.path.isdir(os.path.join(clone, ".git")):
+                print(f"[{lang}] 找不到主 clone：{clone}（可用 CONFORMANCE_SDK_CLONES_DIR 指定）", file=sys.stderr)
+                rc = 1
+                return
+            log.write(f"# fetch origin ({clone})\n"); log.flush()
+            if sh(["git", "-C", clone, "fetch", "origin"], stdout=log, stderr=subprocess.STDOUT):
+                print(f"[{lang}] fetch origin 失败：{clone}", file=sys.stderr); rc = 1; return
+            shutil.rmtree(tree, ignore_errors=True)
+            log.write(f"# worktree add --detach {tree} {target}\n"); log.flush()
+            if sh(["git", "-C", clone, "worktree", "add", "--detach", tree, target], stdout=log, stderr=subprocess.STDOUT):
+                print(f"[{lang}] worktree add 失败：{target}", file=sys.stderr); rc = 1
+                sh(["git", "-C", clone, "worktree", "prune"], stdout=log, stderr=subprocess.STDOUT); return
+            made = True
+        log.write(f"# prepare {tree}\n"); log.flush()
+        print(f"[{lang}] prepare {tree}")
+        if os.path.isfile(prep_sh):
+            rc = sh(["bash", prep_sh, tree], stdout=log, stderr=subprocess.STDOUT)
+        if rc == 0:
+            log.write(f"# run {tree} {out}\n"); log.flush()
+            print(f"[{lang}] run")
+            rc = sh(["bash", run_sh, tree, out], stdout=log, stderr=subprocess.STDOUT)
+    finally:
+        if made:
+            sh(["git", "-C", clone, "worktree", "remove", "--force", tree], stdout=log, stderr=subprocess.STDOUT)
+            sh(["git", "-C", clone, "worktree", "prune"], stdout=log, stderr=subprocess.STDOUT)
+            if shutil.which("lefthook"):
+                sh(["lefthook", "install"], cwd=clone, stdout=log, stderr=subprocess.STDOUT)
+            else:
+                print(f"[{lang}] lefthook 不在 PATH，跳过 lefthook install")
+        log.close()
+        elapsed = time.time() - t0
+        if rc == 0 and not os.path.isfile(os.path.join(out, f"{lang}.tsv")):
+            print(f"[{lang}] run.sh 退出 0 但没有产出 {out}/{lang}.tsv", file=sys.stderr)
+            rc = 1
+        if rc != 0:
+            print(f"[{lang}] 失败（exit {rc}），日志：{out}/{lang}.log", file=sys.stderr)
+        results[lang] = (rc, elapsed)
+
+
+def main(argv):
+    args = parse_args(argv)
+    out = args.out or os.path.join(os.environ.get("TMPDIR") or "/tmp", f"conformance-out-{datetime.now():%Y%m%d-%H%M%S}")
+    os.makedirs(out, exist_ok=True)
+    for lang in args.sdk_map:
+        if not os.path.isfile(os.path.join(CONF_DIR, "runners", lang, "run.sh")):
+            print(f"run: 缺少 conformance/runners/{lang}/run.sh，无法跑 {lang}", file=sys.stderr)
+            return 2
+
+    print(f"# conformance/run  {datetime.now():%Y-%m-%d %H:%M:%S}")
+    print(f"# {subprocess.run(['uptime'], capture_output=True, text=True).stdout.strip()}")
+    print(f"# 输出目录：{out}   并发上限：{args.jobs}")
+    for lang in LANGS:
+        if lang in args.sdk_map:
+            print(f"# sdk {lang}: {'='.join(args.sdk_map[lang])}")
+
+    sem = threading.Semaphore(args.jobs)
+    results = {}
+    threads = []
+
+    def worker(lang):
+        mode, target = args.sdk_map[lang]
+        with sem:
+            run_one(lang, mode, target, out, results)
+
+    t0 = time.time()
+    for lang in LANGS:
+        if lang in args.sdk_map:
+            t = threading.Thread(target=worker, args=(lang,))
+            t.start(); threads.append(t)
+    for t in threads:
+        t.join()
+    total = time.time() - t0
+
+    print("\n# 耗时")
+    for lang in LANGS:
+        if lang in results:
+            rc, el = results[lang]
+            print(f"# {lang:<7} {el:6.0f}s  {'ok' if rc == 0 else f'FAILED({rc})'}")
+    print(f"# {'total':<7} {total:6.0f}s")
+
+    print()
+    crc = sh([sys.executable, os.path.join(CONF_DIR, "compare.py"), "--golden", os.path.join(CONF_DIR, "golden"), "--actual", out])
+    return 1 if crc or any(rc for rc, _ in results.values()) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
