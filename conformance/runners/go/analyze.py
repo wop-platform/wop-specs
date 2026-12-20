@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""从 Go harness 的 raw jsonl 写六列 TSV（带表头，164 条探针 × 15 条路径）。
+"""从 Go harness 的 raw jsonl 写六列 TSV（带表头，235 条探针 × 15 条路径）。
 
 usage: analyze.py <raw.jsonl> <out.tsv>
 """
@@ -11,7 +11,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROBE_FILES = [
     os.path.join(HERE, '..', '..', 'probes', name)
-    for name in ('official-A-B-C.jsonl', 'D.tsv', 'probes-X.tsv', 'probes-Y.tsv')
+    for name in ('official-A-B-C.jsonl', 'D.tsv', 'probes-X.tsv', 'probes-Y.tsv', 'probes-STUZ.tsv')
 ]
 
 raw_path, out_path = sys.argv[1:3]

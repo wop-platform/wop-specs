@@ -1,6 +1,6 @@
-# conformance：164 条网关地址配置校验探针 × 六个 SDK
+# conformance：235 条网关地址配置校验探针 × 六个 SDK
 
-每个 SDK 把同一组 164 条地址配置（官方 A/B/C 组 68 条、D 组 18 条、X 组 45 条含 `@` 的畸形或带凭据地址、Y 组 33 条不含 `@` 的地址）走完全部入口（JSON 配置 `serverRoot`、程序化构造 `serverRoot`、`backupServerRoots[0]`、请求级覆盖、`backupServerRoots[1]`，Go/Java/PHP 另有各自的变体入口），每条记状态、消息全文、归一化地址、投递次数。一条命令跑完六个仓，和金标逐行比四列，再独立扫一遍凭据泄漏，最后出一张跨仓差异表。
+每个 SDK 把同一组 235 条地址配置（官方 A/B/C 组 68 条、D 组 18 条、X 组 45 条含 `@` 的畸形或带凭据地址、Y 组 33 条不含 `@` 的地址、STUZ 组 71 条：S 6、T 7、U 12、G 10、Z 36）走完全部入口（JSON 配置 `serverRoot`、程序化构造 `serverRoot`、`backupServerRoots[0]`、请求级覆盖、`backupServerRoots[1]`，Go/Java/PHP 另有各自的变体入口），每条记状态、消息全文、归一化地址、投递次数。一条命令跑完六个仓，和金标逐行比四列，再独立扫一遍凭据泄漏，最后出一张跨仓差异表。
 
 ## 结构
 
@@ -9,7 +9,7 @@ conformance/
 ├── run                 入口：调度六仓，跑完调 compare.py
 ├── compare.py          金标比对 + 泄漏扫描 + 跨仓差异表，报告写 <out>/report.md
 ├── entries.tsv         每个语言的入口 → 类别（1 JSON 配置、2 程序化构造、3 备用[0]、4 请求级、5 备用[1]、6 单仓独有）
-├── probes/             164 条探针，`id<TAB>JSON串`，不改写不重排
+├── probes/             235 条探针，`id<TAB>JSON串`，不改写不重排
 ├── runners/<lang>/
 │   ├── prepare.sh      装依赖、构建，幂等
 │   └── run.sh          跑探针，写 <out_dir>/<lang>.tsv
@@ -64,7 +64,7 @@ runner 里工具的默认路径和覆盖它的环境变量（以各脚本头部�
 
 ### 输出
 
-- `<out>/<lang>.tsv`：六列 `编号 入口 状态 消息全文 归一化地址 投递次数`，Tab 分隔，每条探针 × 该语言全部入口；Go 带表头行，其余五种无表头。行数（`wc -l`）：ts 820、python 820、dotnet 820、go 2461（含表头）、java 1476、php 1640。
+- `<out>/<lang>.tsv`：六列 `编号 入口 状态 消息全文 归一化地址 投递次数`，Tab 分隔，每条探针 × 该语言全部入口；Go 带表头行，其余五种无表头。行数（`wc -l`）：ts 1175、python 1175、dotnet 1175、go 3526（含表头）、java 2115、php 2350。
 - `<out>/<lang>.log`：该仓 prepare.sh / run.sh 的全部输出。
 - `<out>/report.md`：compare.py 的报告，下面三节各一段。
 
@@ -84,7 +84,7 @@ runner 里工具的默认路径和覆盖它的环境变量（以各脚本头部�
 
 ### 泄漏规则
 
-对 164 条里含 `@` 的探针取凭据：原串去首尾空白，去掉 scheme 前缀（正则 `^[A-Za-z][A-Za-z0-9+.\-]*:(//)?`；没有 `//` 且剥掉后 authority 里就没有 `@` 的，不剥——`u:p@gateway` 的 `u:` 是用户名不是 scheme），再去掉开头的 `/` 和 `\`，authority = 到第一个 `/`、`?`、`#`、`\` 之前，userinfo = authority 里第一个 `@` 之前的部分。按 `:` 拆分并 URL 解码，空片段丢弃；长度 ≥3 的片段逐个查，短于 3 的片段不单查、改查整个 userinfo（解码前后都查）。
+对 235 条里含 `@` 的探针取凭据：原串去首尾空白，去掉 scheme 前缀（正则 `^[A-Za-z][A-Za-z0-9+.\-]*:(//)?`；没有 `//` 且剥掉后 authority 里就没有 `@` 的，不剥——`u:p@gateway` 的 `u:` 是用户名不是 scheme），再去掉开头的 `/` 和 `\`，authority = 到第一个 `/`、`?`、`#`、`\` 之前，userinfo = authority 里第一个 `@` 之前的部分。按 `:` 拆分并 URL 解码，空片段丢弃；长度 ≥3 的片段逐个查，短于 3 的片段不单查、改查整个 userinfo（解码前后都查）。
 
 扫描列：状态、消息全文、归一化地址，全部行，不只 reject；列数不对的坏行整行也扫（凭据里的 TAB 把行切碎时，金标比对报坏行，泄漏扫描照样命中）。匹配前先掩掉固定措辞（`userinfo|user[ -]?info|user信息|用户信息|用户名|credential|凭据`，忽略大小写）。凭据片段里的 TAB / 换行 / 反斜杠，原样、JSON 转义（`\t`）、反斜杠转义（`\\t`）三种写法都查。这套规则以 QA R3 的 `leakscan.py` 为底，与它的差别只有三点：不止扫 reject 行；无 scheme 输入的 `u:` 不再被当作 scheme 剥掉（QA 版对 X12 `u:p@gateway` 取不到 `u:p`）；坏行和带 TAB 的凭据也查。
 
@@ -125,4 +125,4 @@ cp /tmp/cf/{ts,python,go,java,dotnet,php}.tsv conformance/golden/
 
 ## 怎么加探针
 
-加到 `conformance/probes/` 对应组的文件（合法地址进 `official-A-B-C.jsonl` A 组，不含 `@` 的异常进 B 或 `probes-Y.tsv`，含 `@` 的进 C、D 或 `probes-X.tsv`），一行 `编号<TAB>JSON串`，编号唯一，不改写不重排已有行。runner 不写死条数，只校验编号唯一、四份文件都非空；加完直接 `conformance/run`，六仓都会多出行，比对对每个仓报「多行」（见 PR #44 的复现记录），泄漏扫描和跨仓表照常。六个仓的金标都要重出（见上节），`run` 的行数会随之变。
+加到 `conformance/probes/` 对应组的文件（合法地址进 `official-A-B-C.jsonl` A 组，不含 `@` 的异常进 B 或 `probes-Y.tsv`，含 `@` 的进 C、D 或 `probes-X.tsv`，事项 60 复验新增的 S/T/U/G/Z 组在 `probes-STUZ.tsv`），一行 `编号<TAB>JSON串`，编号唯一，不改写不重排已有行。新增文件要同步补进六个 runner（`runners/<lang>/run.sh` 或 `probe.php`/`harness.py`/`QaProbeR3.cs`/`analyze.py`）和 `compare.py` 的 `PROBE_FILES` 清单。runner 不写死条数，只校验编号唯一、清单里每份文件都非空；加完直接 `conformance/run`，六仓都会多出行，比对对每个仓报「多行」（见 PR #44 的复现记录），泄漏扫描和跨仓表照常。六个仓的金标都要重出（见上节），`run` 的行数会随之变。

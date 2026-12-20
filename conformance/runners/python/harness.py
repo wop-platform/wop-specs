@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""QA R3 harness：164 条探针 × 5 条入口（config / builder / backup0 / override / backup1）。
+"""QA R3 harness：235 条探针 × 5 条入口（config / builder / backup0 / override / backup1）。
 
 usage: harness.py <src> <fixtures_dir> <out.tsv> <out_full.tsv>
 
-out.tsv     官方五列：编号 入口 状态 消息全文 归一化地址 投递次数（164×5=820 行）
+out.tsv     官方五列：编号 入口 状态 消息全文 归一化地址 投递次数（235×5=1175 行）
 out_full.tsv 附加列：原串(JSON)、异常类、wop_sdk 路径；并多跑 builder-b0 / builder-b1 两条补充入口
 
 转义：反斜杠、TAB、LF、CR 写成 \\ \t \n \r，其余 C0 控制字符写成 \\u00XX，保证 TSV 一行一条。
@@ -39,6 +39,7 @@ SOURCES = [
     os.path.join(PROBE_DIR, "D.tsv"),
     os.path.join(PROBE_DIR, "probes-X.tsv"),
     os.path.join(PROBE_DIR, "probes-Y.tsv"),
+    os.path.join(PROBE_DIR, "probes-STUZ.tsv"),
 ]
 ENTRIES = ["config-serverRoot", "builder-serverRoot", "backup0", "override", "backup1"]
 EXTRA_ENTRIES = ["builder-b0", "builder-b1"]

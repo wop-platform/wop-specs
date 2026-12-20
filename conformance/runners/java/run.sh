@@ -18,4 +18,4 @@ mkdir -p "$out_dir"
 "$JAVA_HOME/bin/java" -cp "$work/probe-classes:$tree/wop-sdk-core/target/classes:$BCP_JAR" \
   com.wanlianyida.wop.config.ProbeR3 \
   "$out_dir/java.tsv" "$work/java.detail.tsv" "$work/java.t5.tsv" \
-  "$probes/official-A-B-C.jsonl" "$probes/D.tsv" "$probes/probes-X.tsv" "$probes/probes-Y.tsv"
+  "$probes/official-A-B-C.jsonl" "$probes/D.tsv" "$probes/probes-X.tsv" "$probes/probes-Y.tsv" "$probes/probes-STUZ.tsv"

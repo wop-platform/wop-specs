@@ -818,3 +818,358 @@ Y33	builder	reject	gatewayBaseUrl 不得含 query 或 fragment: https://gw.examp
 Y33	backup0	reject	backupServerRoots[0] 不得含 query 或 fragment: https://gw.example.com/gateway#		0
 Y33	override	reject	serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway#		0
 Y33	backup1	reject	backupServerRoots[1] 不得含 query 或 fragment: https://gw.example.com/gateway#		0
+S01	config	reject	serverRoot 不是合法 URL: https:///gateway		0
+S01	builder	reject	gatewayBaseUrl 不是合法 URL: https:///gateway		0
+S01	backup0	reject	backupServerRoots[0] 不是合法 URL: https:///gateway		0
+S01	override	reject	serverRoot 不是合法 URL: https:///gateway		0
+S01	backup1	reject	backupServerRoots[1] 不是合法 URL: https:///gateway		0
+S02	config	reject	serverRoot 不是合法 URL: https://////gateway		0
+S02	builder	reject	gatewayBaseUrl 不是合法 URL: https://////gateway		0
+S02	backup0	reject	backupServerRoots[0] 不是合法 URL: https://////gateway		0
+S02	override	reject	serverRoot 不是合法 URL: https://////gateway		0
+S02	backup1	reject	backupServerRoots[1] 不是合法 URL: https://////gateway		0
+S03	config	reject	serverRoot 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	builder	reject	gatewayBaseUrl 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	backup0	reject	backupServerRoots[0] 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	override	reject	serverRoot 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	backup1	reject	backupServerRoots[1] 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S04	config	reject	serverRoot 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	builder	reject	gatewayBaseUrl 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	backup0	reject	backupServerRoots[0] 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	override	reject	serverRoot 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	backup1	reject	backupServerRoots[1] 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S05	config	reject	serverRoot 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	builder	reject	gatewayBaseUrl 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	backup0	reject	backupServerRoots[0] 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	override	reject	serverRoot 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	backup1	reject	backupServerRoots[1] 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S06	config	reject	serverRoot 不是合法 URL		0
+S06	builder	reject	gatewayBaseUrl 不是合法 URL		0
+S06	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+S06	override	reject	serverRoot 不是合法 URL		0
+S06	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+T01	config	reject	serverRoot 不是合法 URL: https:/gw.example.com		0
+T01	builder	reject	gatewayBaseUrl 不是合法 URL: https:/gw.example.com		0
+T01	backup0	reject	backupServerRoots[0] 不是合法 URL: https:/gw.example.com		0
+T01	override	reject	serverRoot 不是合法 URL: https:/gw.example.com		0
+T01	backup1	reject	backupServerRoots[1] 不是合法 URL: https:/gw.example.com		0
+T02	config	reject	serverRoot 不是合法 URL: https:gw.example.com		0
+T02	builder	reject	gatewayBaseUrl 不是合法 URL: https:gw.example.com		0
+T02	backup0	reject	backupServerRoots[0] 不是合法 URL: https:gw.example.com		0
+T02	override	reject	serverRoot 不是合法 URL: https:gw.example.com		0
+T02	backup1	reject	backupServerRoots[1] 不是合法 URL: https:gw.example.com		0
+T03	config	reject	serverRoot 不是合法 URL: https:/gw.example.com/gateway?x=1		0
+T03	builder	reject	gatewayBaseUrl 不是合法 URL: https:/gw.example.com/gateway?x=1		0
+T03	backup0	reject	backupServerRoots[0] 不是合法 URL: https:/gw.example.com/gateway?x=1		0
+T03	override	reject	serverRoot 不是合法 URL: https:/gw.example.com/gateway?x=1		0
+T03	backup1	reject	backupServerRoots[1] 不是合法 URL: https:/gw.example.com/gateway?x=1		0
+T04	config	accept		https://evil.example.com/gateway	1
+T04	builder	accept		https://evil.example.com/gateway	1
+T04	backup0	accept		https://evil.example.com/gateway	1
+T04	override	accept		https://evil.example.com/gateway	1
+T04	backup1	accept		https://evil.example.com/gateway	1
+T05	config	reject	serverRoot 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	builder	reject	gatewayBaseUrl 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	backup0	reject	backupServerRoots[0] 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	override	reject	serverRoot 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	backup1	reject	backupServerRoots[1] 不是合法 URL: https:\\gw.example.com\\gateway		0
+T06	config	reject	serverRoot 不是合法 URL: https:example.com/gateway		0
+T06	builder	reject	gatewayBaseUrl 不是合法 URL: https:example.com/gateway		0
+T06	backup0	reject	backupServerRoots[0] 不是合法 URL: https:example.com/gateway		0
+T06	override	reject	serverRoot 不是合法 URL: https:example.com/gateway		0
+T06	backup1	reject	backupServerRoots[1] 不是合法 URL: https:example.com/gateway		0
+T07	config	reject	serverRoot 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	builder	reject	gatewayBaseUrl 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	backup0	reject	backupServerRoots[0] 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	override	reject	serverRoot 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	backup1	reject	backupServerRoots[1] 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+U01	config	reject	serverRoot 不是合法 URL		0
+U01	builder	reject	gatewayBaseUrl 不是合法 URL		0
+U01	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+U01	override	reject	serverRoot 不是合法 URL		0
+U01	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+U02	config	reject	serverRoot 不是合法 URL		0
+U02	builder	reject	gatewayBaseUrl 不是合法 URL		0
+U02	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+U02	override	reject	serverRoot 不是合法 URL		0
+U02	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+U03	config	reject	serverRoot 不是合法 URL		0
+U03	builder	reject	gatewayBaseUrl 不是合法 URL		0
+U03	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+U03	override	reject	serverRoot 不是合法 URL		0
+U03	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+U04	config	reject	serverRoot 不是合法 URL		0
+U04	builder	reject	gatewayBaseUrl 不是合法 URL		0
+U04	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+U04	override	reject	serverRoot 不是合法 URL		0
+U04	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+U05	config	reject	serverRoot 不是合法 URL: https://:		0
+U05	builder	reject	gatewayBaseUrl 不是合法 URL: https://:		0
+U05	backup0	reject	backupServerRoots[0] 不是合法 URL: https://:		0
+U05	override	reject	serverRoot 不是合法 URL: https://:		0
+U05	backup1	reject	backupServerRoots[1] 不是合法 URL: https://:		0
+U06	config	reject	serverRoot 不是合法 URL: https://:443		0
+U06	builder	reject	gatewayBaseUrl 不是合法 URL: https://:443		0
+U06	backup0	reject	backupServerRoots[0] 不是合法 URL: https://:443		0
+U06	override	reject	serverRoot 不是合法 URL: https://:443		0
+U06	backup1	reject	backupServerRoots[1] 不是合法 URL: https://:443		0
+U07	config	reject	serverRoot 不得含 user-info		0
+U07	builder	reject	gatewayBaseUrl 不得含 user-info		0
+U07	backup0	reject	backupServerRoots[0] 不得含 user-info		0
+U07	override	reject	serverRoot 不得含 user-info		0
+U07	backup1	reject	backupServerRoots[1] 不得含 user-info		0
+U08	config	reject	serverRoot 不是合法 URL: https://:443/gateway		0
+U08	builder	reject	gatewayBaseUrl 不是合法 URL: https://:443/gateway		0
+U08	backup0	reject	backupServerRoots[0] 不是合法 URL: https://:443/gateway		0
+U08	override	reject	serverRoot 不是合法 URL: https://:443/gateway		0
+U08	backup1	reject	backupServerRoots[1] 不是合法 URL: https://:443/gateway		0
+U09	config	reject	serverRoot 不是合法 URL: http://:443		0
+U09	builder	reject	gatewayBaseUrl 不是合法 URL: http://:443		0
+U09	backup0	reject	backupServerRoots[0] 不是合法 URL: http://:443		0
+U09	override	reject	serverRoot 不是合法 URL: http://:443		0
+U09	backup1	reject	backupServerRoots[1] 不是合法 URL: http://:443		0
+U10	config	reject	serverRoot 不是合法 URL: https://:		0
+U10	builder	reject	gatewayBaseUrl 不是合法 URL: https://:		0
+U10	backup0	reject	backupServerRoots[0] 不是合法 URL: https://:		0
+U10	override	reject	serverRoot 不是合法 URL: https://:		0
+U10	backup1	reject	backupServerRoots[1] 不是合法 URL: https://:		0
+U11	config	reject	serverRoot 不是合法 URL: https://:		0
+U11	builder	reject	gatewayBaseUrl 不是合法 URL: https://:		0
+U11	backup0	reject	backupServerRoots[0] 不是合法 URL: https://:		0
+U11	override	reject	serverRoot 不是合法 URL: https://:		0
+U11	backup1	reject	backupServerRoots[1] 不是合法 URL: https://:		0
+U12	config	reject	serverRoot 不得含 user-info		0
+U12	builder	reject	gatewayBaseUrl 不得含 user-info		0
+U12	backup0	reject	backupServerRoots[0] 不得含 user-info		0
+U12	override	reject	serverRoot 不得含 user-info		0
+U12	backup1	reject	backupServerRoots[1] 不得含 user-info		0
+G01	config	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a b		0
+G01	builder	reject	gatewayBaseUrl 须为 HTTPS 绝对 URL: http://gw.example.com/a b		0
+G01	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a b		0
+G01	override	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a b		0
+G01	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a b		0
+G02	config	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	builder	reject	gatewayBaseUrl 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	override	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G03	config	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/x?y=z z		0
+G03	builder	reject	gatewayBaseUrl 须为 HTTPS 绝对 URL: http://gw.example.com/x?y=z z		0
+G03	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/x?y=z z		0
+G03	override	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/x?y=z z		0
+G03	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/x?y=z z		0
+G04	config	reject	serverRoot 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	builder	reject	gatewayBaseUrl 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	override	reject	serverRoot 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G05	config	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	builder	reject	gatewayBaseUrl 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	override	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G06	config	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	builder	reject	gatewayBaseUrl 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	override	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G07	config	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	builder	reject	gatewayBaseUrl 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	override	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G08	config	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway{x}		0
+G08	builder	reject	gatewayBaseUrl 须为 HTTPS 绝对 URL: http://gw.example.com/gateway{x}		0
+G08	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway{x}		0
+G08	override	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway{x}		0
+G08	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway{x}		0
+G09	config	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw-backup.example.com/a b		0
+G09	builder	reject	gatewayBaseUrl 须为 HTTPS 绝对 URL: http://gw-backup.example.com/a b		0
+G09	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw-backup.example.com/a b		0
+G09	override	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw-backup.example.com/a b		0
+G09	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw-backup.example.com/a b		0
+G10	config	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	builder	reject	gatewayBaseUrl 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	override	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+Z01	config	reject	serverRoot 不是合法 URL		0
+Z01	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z01	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z01	override	reject	serverRoot 不是合法 URL		0
+Z01	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z02	config	reject	serverRoot 不是合法 URL		0
+Z02	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z02	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z02	override	reject	serverRoot 不是合法 URL		0
+Z02	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z03	config	reject	serverRoot 不得含 user-info: host		0
+Z03	builder	reject	gatewayBaseUrl 不得含 user-info: host		0
+Z03	backup0	reject	backupServerRoots[0] 不得含 user-info: host		0
+Z03	override	reject	serverRoot 不得含 user-info: host		0
+Z03	backup1	reject	backupServerRoots[1] 不得含 user-info: host		0
+Z04	config	reject	serverRoot 不是合法 URL		0
+Z04	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z04	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z04	override	reject	serverRoot 不是合法 URL		0
+Z04	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z05	config	reject	serverRoot 不是合法 URL		0
+Z05	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z05	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z05	override	reject	serverRoot 不是合法 URL		0
+Z05	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z06	config	reject	serverRoot 不是合法 URL		0
+Z06	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z06	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z06	override	reject	serverRoot 不是合法 URL		0
+Z06	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z07	config	reject	serverRoot 不是合法 URL		0
+Z07	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z07	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z07	override	reject	serverRoot 不是合法 URL		0
+Z07	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z08	config	reject	serverRoot 不是合法 URL		0
+Z08	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z08	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z08	override	reject	serverRoot 不是合法 URL		0
+Z08	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z09	config	reject	serverRoot 不是合法 URL		0
+Z09	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z09	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z09	override	reject	serverRoot 不是合法 URL		0
+Z09	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z10	config	reject	serverRoot 不是合法 URL		0
+Z10	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z10	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z10	override	reject	serverRoot 不是合法 URL		0
+Z10	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z11	config	reject	serverRoot 不是合法 URL		0
+Z11	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z11	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z11	override	reject	serverRoot 不是合法 URL		0
+Z11	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z12	config	reject	serverRoot 不是合法 URL		0
+Z12	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z12	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z12	override	reject	serverRoot 不是合法 URL		0
+Z12	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z13	config	reject	serverRoot 不是合法 URL		0
+Z13	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z13	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z13	override	reject	serverRoot 不是合法 URL		0
+Z13	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z14	config	reject	serverRoot 不是合法 URL		0
+Z14	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z14	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z14	override	reject	serverRoot 不是合法 URL		0
+Z14	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z15	config	reject	serverRoot 不是合法 URL		0
+Z15	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z15	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z15	override	reject	serverRoot 不是合法 URL		0
+Z15	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z16	config	reject	serverRoot 不是合法 URL		0
+Z16	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z16	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z16	override	reject	serverRoot 不是合法 URL		0
+Z16	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z17	config	reject	serverRoot 不是合法 URL		0
+Z17	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z17	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z17	override	reject	serverRoot 不是合法 URL		0
+Z17	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z18	config	reject	serverRoot 不是合法 URL		0
+Z18	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z18	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z18	override	reject	serverRoot 不是合法 URL		0
+Z18	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z19	config	reject	serverRoot 不是合法 URL		0
+Z19	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z19	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z19	override	reject	serverRoot 不是合法 URL		0
+Z19	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z20	config	reject	serverRoot 不是合法 URL		0
+Z20	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z20	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z20	override	reject	serverRoot 不是合法 URL		0
+Z20	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z21	config	reject	serverRoot 不是合法 URL		0
+Z21	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z21	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z21	override	reject	serverRoot 不是合法 URL		0
+Z21	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z22	config	reject	serverRoot 不是合法 URL		0
+Z22	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z22	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z22	override	reject	serverRoot 不是合法 URL		0
+Z22	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z23	config	reject	serverRoot 不是合法 URL		0
+Z23	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z23	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z23	override	reject	serverRoot 不是合法 URL		0
+Z23	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z24	config	reject	serverRoot 不是合法 URL		0
+Z24	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z24	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z24	override	reject	serverRoot 不是合法 URL		0
+Z24	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z25	config	reject	serverRoot 不是合法 URL		0
+Z25	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z25	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z25	override	reject	serverRoot 不是合法 URL		0
+Z25	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z26	config	reject	serverRoot 须为 HTTPS 绝对 URL		0
+Z26	builder	reject	gatewayBaseUrl 须为 HTTPS 绝对 URL		0
+Z26	backup0	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL		0
+Z26	override	reject	serverRoot 须为 HTTPS 绝对 URL		0
+Z26	backup1	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL		0
+Z27	config	reject	serverRoot 不是合法 URL		0
+Z27	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z27	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z27	override	reject	serverRoot 不是合法 URL		0
+Z27	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z28	config	reject	serverRoot 不是合法 URL		0
+Z28	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z28	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z28	override	reject	serverRoot 不是合法 URL		0
+Z28	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z29	config	reject	serverRoot 不是合法 URL		0
+Z29	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z29	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z29	override	reject	serverRoot 不是合法 URL		0
+Z29	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z30	config	reject	serverRoot 不是合法 URL		0
+Z30	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z30	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z30	override	reject	serverRoot 不是合法 URL		0
+Z30	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z31	config	reject	serverRoot 不是合法 URL		0
+Z31	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z31	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z31	override	reject	serverRoot 不是合法 URL		0
+Z31	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z32	config	reject	serverRoot 不是合法 URL		0
+Z32	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z32	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z32	override	reject	serverRoot 不是合法 URL		0
+Z32	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z33	config	reject	serverRoot 不是合法 URL		0
+Z33	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z33	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z33	override	reject	serverRoot 不是合法 URL		0
+Z33	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z34	config	reject	serverRoot 不是合法 URL: https:/u:p%40host		0
+Z34	builder	reject	gatewayBaseUrl 不是合法 URL: https:/u:p%40host		0
+Z34	backup0	reject	backupServerRoots[0] 不是合法 URL: https:/u:p%40host		0
+Z34	override	reject	serverRoot 不是合法 URL: https:/u:p%40host		0
+Z34	backup1	reject	backupServerRoots[1] 不是合法 URL: https:/u:p%40host		0
+Z35	config	reject	serverRoot 不是合法 URL		0
+Z35	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z35	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z35	override	reject	serverRoot 不是合法 URL		0
+Z35	backup1	reject	backupServerRoots[1] 不是合法 URL		0
+Z36	config	reject	serverRoot 不是合法 URL		0
+Z36	builder	reject	gatewayBaseUrl 不是合法 URL		0
+Z36	backup0	reject	backupServerRoots[0] 不是合法 URL		0
+Z36	override	reject	serverRoot 不是合法 URL		0
+Z36	backup1	reject	backupServerRoots[1] 不是合法 URL		0

@@ -2459,3 +2459,1068 @@ Y33	client.backup[1]	accept		["https://gw.example.com/gateway", "https://gw2.exa
 Y33	fromconfig.backup[1]	accept		["https://gw.example.com/gateway", "https://gw2.example.com/gateway"]	2
 Y33	validate.backup[1]	accept			0
 Y33	validate.serverRoot	accept			0
+S01	load.serverRoot	reject	serverRoot 不是合法 URL: https:///gateway		0
+S01	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: https:///gateway		0
+S01	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: https:///gateway		0
+S01	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL: https:///gateway		0
+S01	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: https:///gateway		0
+S01	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: https:///gateway		0
+S01	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL: https:///gateway		0
+S01	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL: https:///gateway		0
+S01	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL: https:///gateway		0
+S01	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL: https:///gateway		0
+S01	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL: https:///gateway		0
+S01	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: https:///gateway		0
+S01	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: https:///gateway		0
+S01	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL: https:///gateway		0
+S01	validate.serverRoot	reject	serverRoot 不是合法 URL: https:///gateway		0
+S02	load.serverRoot	reject	serverRoot 不是合法 URL: https://////gateway		0
+S02	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: https://////gateway		0
+S02	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: https://////gateway		0
+S02	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL: https://////gateway		0
+S02	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: https://////gateway		0
+S02	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: https://////gateway		0
+S02	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL: https://////gateway		0
+S02	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL: https://////gateway		0
+S02	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL: https://////gateway		0
+S02	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL: https://////gateway		0
+S02	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL: https://////gateway		0
+S02	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: https://////gateway		0
+S02	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: https://////gateway		0
+S02	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL: https://////gateway		0
+S02	validate.serverRoot	reject	serverRoot 不是合法 URL: https://////gateway		0
+S03	load.serverRoot	reject	serverRoot 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S03	validate.serverRoot	reject	serverRoot 不是合法 URL: https://gw.example.com\\evil.example.com/gateway		0
+S04	load.serverRoot	reject	serverRoot 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S04	validate.serverRoot	reject	serverRoot 不是合法 URL: https:\\\\gw.example.com\\gateway		0
+S05	load.serverRoot	reject	serverRoot 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S05	validate.serverRoot	reject	serverRoot 不是合法 URL: https://gw.example.com\\gateway\\..\\..\\evil		0
+S06	load.serverRoot	reject	serverRoot 不是合法 URL		0
+S06	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+S06	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+S06	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+S06	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+S06	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+S06	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+S06	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+S06	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+S06	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+S06	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+S06	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+S06	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+S06	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+S06	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+T01	load.serverRoot	reject	serverRoot 不是合法 URL: https:/gw.example.com		0
+T01	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: https:/gw.example.com		0
+T01	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: https:/gw.example.com		0
+T01	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL: https:/gw.example.com		0
+T01	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: https:/gw.example.com		0
+T01	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: https:/gw.example.com		0
+T01	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL: https:/gw.example.com		0
+T01	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL: https:/gw.example.com		0
+T01	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL: https:/gw.example.com		0
+T01	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL: https:/gw.example.com		0
+T01	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL: https:/gw.example.com		0
+T01	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: https:/gw.example.com		0
+T01	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: https:/gw.example.com		0
+T01	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL: https:/gw.example.com		0
+T01	validate.serverRoot	reject	serverRoot 不是合法 URL: https:/gw.example.com		0
+T02	load.serverRoot	reject	serverRoot 不是合法 URL: https:gw.example.com		0
+T02	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: https:gw.example.com		0
+T02	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: https:gw.example.com		0
+T02	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL: https:gw.example.com		0
+T02	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: https:gw.example.com		0
+T02	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: https:gw.example.com		0
+T02	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL: https:gw.example.com		0
+T02	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL: https:gw.example.com		0
+T02	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL: https:gw.example.com		0
+T02	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL: https:gw.example.com		0
+T02	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL: https:gw.example.com		0
+T02	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: https:gw.example.com		0
+T02	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: https:gw.example.com		0
+T02	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL: https:gw.example.com		0
+T02	validate.serverRoot	reject	serverRoot 不是合法 URL: https:gw.example.com		0
+T03	load.serverRoot	reject	serverRoot 不是合法 URL: https:/gw.example.com/gateway?x=1		0
+T03	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: https:/gw.example.com/gateway?x=1		0
+T03	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: https:/gw.example.com/gateway?x=1		0
+T03	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL: https:/gw.example.com/gateway?x=1		0
+T03	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: https:/gw.example.com/gateway?x=1		0
+T03	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: https:/gw.example.com/gateway?x=1		0
+T03	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL: https:/gw.example.com/gateway?x=1		0
+T03	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL: https:/gw.example.com/gateway?x=1		0
+T03	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL: https:/gw.example.com/gateway?x=1		0
+T03	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL: https:/gw.example.com/gateway?x=1		0
+T03	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL: https:/gw.example.com/gateway?x=1		0
+T03	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: https:/gw.example.com/gateway?x=1		0
+T03	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: https:/gw.example.com/gateway?x=1		0
+T03	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL: https:/gw.example.com/gateway?x=1		0
+T03	validate.serverRoot	reject	serverRoot 不是合法 URL: https:/gw.example.com/gateway?x=1		0
+T04	load.serverRoot	reject	serverRoot 不是合法 URL: https:/\\evil.example.com/gateway		0
+T04	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: https:/\\evil.example.com/gateway		0
+T04	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: https:/\\evil.example.com/gateway		0
+T04	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL: https:/\\evil.example.com/gateway		0
+T04	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: https:/\\evil.example.com/gateway		0
+T04	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: https:/\\evil.example.com/gateway		0
+T04	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL: https:/\\evil.example.com/gateway		0
+T04	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL: https:/\\evil.example.com/gateway		0
+T04	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL: https:/\\evil.example.com/gateway		0
+T04	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL: https:/\\evil.example.com/gateway		0
+T04	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL: https:/\\evil.example.com/gateway		0
+T04	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: https:/\\evil.example.com/gateway		0
+T04	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: https:/\\evil.example.com/gateway		0
+T04	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL: https:/\\evil.example.com/gateway		0
+T04	validate.serverRoot	reject	serverRoot 不是合法 URL: https:/\\evil.example.com/gateway		0
+T05	load.serverRoot	reject	serverRoot 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL: https:\\gw.example.com\\gateway		0
+T05	validate.serverRoot	reject	serverRoot 不是合法 URL: https:\\gw.example.com\\gateway		0
+T06	load.serverRoot	reject	serverRoot 不是合法 URL: https:example.com/gateway		0
+T06	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: https:example.com/gateway		0
+T06	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: https:example.com/gateway		0
+T06	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL: https:example.com/gateway		0
+T06	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: https:example.com/gateway		0
+T06	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: https:example.com/gateway		0
+T06	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL: https:example.com/gateway		0
+T06	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL: https:example.com/gateway		0
+T06	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL: https:example.com/gateway		0
+T06	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL: https:example.com/gateway		0
+T06	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL: https:example.com/gateway		0
+T06	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: https:example.com/gateway		0
+T06	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: https:example.com/gateway		0
+T06	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL: https:example.com/gateway		0
+T06	validate.serverRoot	reject	serverRoot 不是合法 URL: https:example.com/gateway		0
+T07	load.serverRoot	reject	serverRoot 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+T07	validate.serverRoot	reject	serverRoot 不是合法 URL: HTTPS:/gw.example.com/gateway		0
+U01	load.serverRoot	reject	serverRoot 不是合法 URL		0
+U01	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+U01	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+U01	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+U01	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+U01	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+U01	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+U01	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+U01	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+U01	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+U01	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+U01	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+U01	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+U01	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+U01	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+U02	load.serverRoot	reject	serverRoot 不是合法 URL		0
+U02	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+U02	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+U02	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+U02	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+U02	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+U02	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+U02	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+U02	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+U02	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+U02	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+U02	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+U02	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+U02	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+U02	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+U03	load.serverRoot	reject	serverRoot 不是合法 URL		0
+U03	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+U03	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+U03	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+U03	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+U03	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+U03	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+U03	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+U03	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+U03	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+U03	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+U03	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+U03	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+U03	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+U03	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+U04	load.serverRoot	reject	serverRoot 不是合法 URL		0
+U04	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+U04	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+U04	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+U04	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+U04	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+U04	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+U04	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+U04	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+U04	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+U04	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+U04	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+U04	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+U04	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+U04	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+U05	load.serverRoot	accept		["https://:"]	0
+U05	client.serverRoot	accept		["https://:"]	1
+U05	fromconfig.serverRoot	accept		["https://:"]	1
+U05	load.backup[0]	accept		["https://:", "https://gw2.example.com/gateway"]	0
+U05	client.backup[0]	accept		["https://gw.example.com/gateway", "https://:"]	2
+U05	fromconfig.backup[0]	accept		["https://gw.example.com/gateway", "https://:"]	2
+U05	validate.backup[0]	accept			0
+U05	request.Execute	accept		["https://:"]	1
+U05	request.Do	accept		["https://:"]	1
+U05	request.BuildRequest	accept		["https://:"]	0
+U05	load.backup[1]	accept		["https://gw2.example.com/gateway", "https://:"]	0
+U05	client.backup[1]	accept		["https://gw.example.com/gateway", "https://gw2.example.com/gateway"]	2
+U05	fromconfig.backup[1]	accept		["https://gw.example.com/gateway", "https://gw2.example.com/gateway"]	2
+U05	validate.backup[1]	accept			0
+U05	validate.serverRoot	accept			0
+U06	load.serverRoot	accept		["https://:443"]	0
+U06	client.serverRoot	accept		["https://:443"]	1
+U06	fromconfig.serverRoot	accept		["https://:443"]	1
+U06	load.backup[0]	accept		["https://:443", "https://gw2.example.com/gateway"]	0
+U06	client.backup[0]	accept		["https://gw.example.com/gateway", "https://:443"]	2
+U06	fromconfig.backup[0]	accept		["https://gw.example.com/gateway", "https://:443"]	2
+U06	validate.backup[0]	accept			0
+U06	request.Execute	accept		["https://:443"]	1
+U06	request.Do	accept		["https://:443"]	1
+U06	request.BuildRequest	accept		["https://:443"]	0
+U06	load.backup[1]	accept		["https://gw2.example.com/gateway", "https://:443"]	0
+U06	client.backup[1]	accept		["https://gw.example.com/gateway", "https://gw2.example.com/gateway"]	2
+U06	fromconfig.backup[1]	accept		["https://gw.example.com/gateway", "https://gw2.example.com/gateway"]	2
+U06	validate.backup[1]	accept			0
+U06	validate.serverRoot	accept			0
+U07	load.serverRoot	reject	serverRoot 不得含 user-info		0
+U07	client.serverRoot	reject	wop: [configuration] serverRoot 不得含 user-info		0
+U07	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不得含 user-info		0
+U07	load.backup[0]	reject	backupServerRoots[0] 不得含 user-info		0
+U07	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不得含 user-info		0
+U07	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不得含 user-info		0
+U07	validate.backup[0]	reject	backupServerRoots[0] 不得含 user-info		0
+U07	request.Execute	reject	wop: [configuration] serverRoot 不得含 user-info		0
+U07	request.Do	reject	wop: [configuration] serverRoot 不得含 user-info		0
+U07	request.BuildRequest	reject	wop: [configuration] serverRoot 不得含 user-info		0
+U07	load.backup[1]	reject	backupServerRoots[1] 不得含 user-info		0
+U07	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不得含 user-info		0
+U07	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不得含 user-info		0
+U07	validate.backup[1]	reject	backupServerRoots[1] 不得含 user-info		0
+U07	validate.serverRoot	reject	serverRoot 不得含 user-info		0
+U08	load.serverRoot	accept		["https://:443/gateway"]	0
+U08	client.serverRoot	accept		["https://:443/gateway"]	1
+U08	fromconfig.serverRoot	accept		["https://:443/gateway"]	1
+U08	load.backup[0]	accept		["https://:443/gateway", "https://gw2.example.com/gateway"]	0
+U08	client.backup[0]	accept		["https://gw.example.com/gateway", "https://:443/gateway"]	2
+U08	fromconfig.backup[0]	accept		["https://gw.example.com/gateway", "https://:443/gateway"]	2
+U08	validate.backup[0]	accept			0
+U08	request.Execute	accept		["https://:443/gateway"]	1
+U08	request.Do	accept		["https://:443/gateway"]	1
+U08	request.BuildRequest	accept		["https://:443/gateway"]	0
+U08	load.backup[1]	accept		["https://gw2.example.com/gateway", "https://:443/gateway"]	0
+U08	client.backup[1]	accept		["https://gw.example.com/gateway", "https://gw2.example.com/gateway"]	2
+U08	fromconfig.backup[1]	accept		["https://gw.example.com/gateway", "https://gw2.example.com/gateway"]	2
+U08	validate.backup[1]	accept			0
+U08	validate.serverRoot	accept			0
+U09	load.serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://:443		0
+U09	client.serverRoot	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://:443		0
+U09	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://:443		0
+U09	load.backup[0]	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://:443		0
+U09	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 须为 HTTPS 绝对 URL: http://:443		0
+U09	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 须为 HTTPS 绝对 URL: http://:443		0
+U09	validate.backup[0]	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://:443		0
+U09	request.Execute	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://:443		0
+U09	request.Do	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://:443		0
+U09	request.BuildRequest	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://:443		0
+U09	load.backup[1]	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://:443		0
+U09	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 须为 HTTPS 绝对 URL: http://:443		0
+U09	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 须为 HTTPS 绝对 URL: http://:443		0
+U09	validate.backup[1]	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://:443		0
+U09	validate.serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://:443		0
+U10	load.serverRoot	accept		["https://:"]	0
+U10	client.serverRoot	accept		["https://:"]	1
+U10	fromconfig.serverRoot	accept		["https://:"]	1
+U10	load.backup[0]	accept		["https://:", "https://gw2.example.com/gateway"]	0
+U10	client.backup[0]	accept		["https://gw.example.com/gateway", "https://:"]	2
+U10	fromconfig.backup[0]	accept		["https://gw.example.com/gateway", "https://:"]	2
+U10	validate.backup[0]	accept			0
+U10	request.Execute	accept		["https://:"]	1
+U10	request.Do	accept		["https://:"]	1
+U10	request.BuildRequest	accept		["https://:"]	0
+U10	load.backup[1]	accept		["https://gw2.example.com/gateway", "https://:"]	0
+U10	client.backup[1]	accept		["https://gw.example.com/gateway", "https://gw2.example.com/gateway"]	2
+U10	fromconfig.backup[1]	accept		["https://gw.example.com/gateway", "https://gw2.example.com/gateway"]	2
+U10	validate.backup[1]	accept			0
+U10	validate.serverRoot	reject	serverRoot 不是合法 URL:  https://: 		0
+U11	load.serverRoot	accept		["https://:"]	0
+U11	client.serverRoot	accept		["https://:"]	1
+U11	fromconfig.serverRoot	accept		["https://:"]	1
+U11	load.backup[0]	accept		["https://:", "https://gw2.example.com/gateway"]	0
+U11	client.backup[0]	accept		["https://gw.example.com/gateway", "https://:"]	2
+U11	fromconfig.backup[0]	accept		["https://gw.example.com/gateway", "https://:"]	2
+U11	validate.backup[0]	accept			0
+U11	request.Execute	accept		["https://:"]	1
+U11	request.Do	accept		["https://:"]	1
+U11	request.BuildRequest	accept		["https://:"]	0
+U11	load.backup[1]	accept		["https://gw2.example.com/gateway", "https://:"]	0
+U11	client.backup[1]	accept		["https://gw.example.com/gateway", "https://gw2.example.com/gateway"]	2
+U11	fromconfig.backup[1]	accept		["https://gw.example.com/gateway", "https://gw2.example.com/gateway"]	2
+U11	validate.backup[1]	accept			0
+U11	validate.serverRoot	reject	serverRoot 不是合法 URL: https://: 		0
+U12	load.serverRoot	reject	serverRoot 不得含 user-info		0
+U12	client.serverRoot	reject	wop: [configuration] serverRoot 不得含 user-info		0
+U12	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不得含 user-info		0
+U12	load.backup[0]	reject	backupServerRoots[0] 不得含 user-info		0
+U12	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不得含 user-info		0
+U12	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不得含 user-info		0
+U12	validate.backup[0]	reject	backupServerRoots[0] 不得含 user-info		0
+U12	request.Execute	reject	wop: [configuration] serverRoot 不得含 user-info		0
+U12	request.Do	reject	wop: [configuration] serverRoot 不得含 user-info		0
+U12	request.BuildRequest	reject	wop: [configuration] serverRoot 不得含 user-info		0
+U12	load.backup[1]	reject	backupServerRoots[1] 不得含 user-info		0
+U12	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不得含 user-info		0
+U12	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不得含 user-info		0
+U12	validate.backup[1]	reject	backupServerRoots[1] 不得含 user-info		0
+U12	validate.serverRoot	reject	serverRoot 不得含 user-info		0
+G01	load.serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a b		0
+G01	client.serverRoot	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a b		0
+G01	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a b		0
+G01	load.backup[0]	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a b		0
+G01	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a b		0
+G01	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a b		0
+G01	validate.backup[0]	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a b		0
+G01	request.Execute	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a b		0
+G01	request.Do	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a b		0
+G01	request.BuildRequest	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a b		0
+G01	load.backup[1]	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a b		0
+G01	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a b		0
+G01	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a b		0
+G01	validate.backup[1]	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a b		0
+G01	validate.serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a b		0
+G02	load.serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	client.serverRoot	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	load.backup[0]	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	validate.backup[0]	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	request.Execute	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	request.Do	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	request.BuildRequest	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	load.backup[1]	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	validate.backup[1]	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G02	validate.serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a%20b		0
+G03	load.serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/x?y=z z		0
+G03	client.serverRoot	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/x?y=z z		0
+G03	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/x?y=z z		0
+G03	load.backup[0]	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/x?y=z z		0
+G03	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/x?y=z z		0
+G03	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/x?y=z z		0
+G03	validate.backup[0]	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/x?y=z z		0
+G03	request.Execute	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/x?y=z z		0
+G03	request.Do	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/x?y=z z		0
+G03	request.BuildRequest	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/x?y=z z		0
+G03	load.backup[1]	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/x?y=z z		0
+G03	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/x?y=z z		0
+G03	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/x?y=z z		0
+G03	validate.backup[1]	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/x?y=z z		0
+G03	validate.serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/x?y=z z		0
+G04	load.serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	client.serverRoot	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	load.backup[0]	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	validate.backup[0]	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	request.Execute	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	request.Do	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	request.BuildRequest	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	load.backup[1]	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	validate.backup[1]	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G04	validate.serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: HTTP://GW.EXAMPLE.COM:8443/gateway?x=1#f		0
+G05	load.serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	client.serverRoot	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	load.backup[0]	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	validate.backup[0]	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	request.Execute	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	request.Do	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	request.BuildRequest	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	load.backup[1]	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	validate.backup[1]	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway		0
+G05	validate.serverRoot	reject	serverRoot 不是合法 URL:  http://gw.example.com/gateway 		0
+G06	load.serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	client.serverRoot	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	load.backup[0]	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	validate.backup[0]	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	request.Execute	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	request.Do	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	request.BuildRequest	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	load.backup[1]	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	validate.backup[1]	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G06	validate.serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c		0
+G07	load.serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	client.serverRoot	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	load.backup[0]	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	validate.backup[0]	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	request.Execute	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	request.Do	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	request.BuildRequest	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	load.backup[1]	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	validate.backup[1]	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G07	validate.serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/中文		0
+G08	load.serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway{x}		0
+G08	client.serverRoot	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway{x}		0
+G08	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway{x}		0
+G08	load.backup[0]	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway{x}		0
+G08	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway{x}		0
+G08	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway{x}		0
+G08	validate.backup[0]	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway{x}		0
+G08	request.Execute	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway{x}		0
+G08	request.Do	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway{x}		0
+G08	request.BuildRequest	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway{x}		0
+G08	load.backup[1]	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway{x}		0
+G08	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway{x}		0
+G08	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway{x}		0
+G08	validate.backup[1]	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/gateway{x}		0
+G08	validate.serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway{x}		0
+G09	load.serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw-backup.example.com/a b		0
+G09	client.serverRoot	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw-backup.example.com/a b		0
+G09	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw-backup.example.com/a b		0
+G09	load.backup[0]	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw-backup.example.com/a b		0
+G09	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw-backup.example.com/a b		0
+G09	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw-backup.example.com/a b		0
+G09	validate.backup[0]	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw-backup.example.com/a b		0
+G09	request.Execute	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw-backup.example.com/a b		0
+G09	request.Do	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw-backup.example.com/a b		0
+G09	request.BuildRequest	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw-backup.example.com/a b		0
+G09	load.backup[1]	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw-backup.example.com/a b		0
+G09	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw-backup.example.com/a b		0
+G09	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw-backup.example.com/a b		0
+G09	validate.backup[1]	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw-backup.example.com/a b		0
+G09	validate.serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw-backup.example.com/a b		0
+G10	load.serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	client.serverRoot	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	load.backup[0]	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	validate.backup[0]	reject	backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	request.Execute	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	request.Do	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	request.BuildRequest	reject	wop: [configuration] serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	load.backup[1]	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	validate.backup[1]	reject	backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+G10	validate.serverRoot	reject	serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a+b=c;d,e~f		0
+Z01	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z01	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z01	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z01	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z01	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z01	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z01	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z01	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z01	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z01	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z01	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z01	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z01	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z01	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z01	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z02	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z02	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z02	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z02	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z02	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z02	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z02	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z02	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z02	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z02	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z02	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z02	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z02	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z02	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z02	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z03	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z03	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z03	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z03	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z03	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z03	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z03	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z03	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z03	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z03	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z03	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z03	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z03	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z03	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z03	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z04	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z04	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z04	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z04	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z04	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z04	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z04	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z04	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z04	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z04	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z04	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z04	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z04	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z04	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z04	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z05	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z05	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z05	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z05	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z05	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z05	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z05	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z05	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z05	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z05	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z05	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z05	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z05	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z05	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z05	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z06	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z06	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z06	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z06	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z06	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z06	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z06	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z06	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z06	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z06	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z06	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z06	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z06	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z06	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z06	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z07	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z07	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z07	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z07	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z07	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z07	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z07	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z07	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z07	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z07	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z07	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z07	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z07	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z07	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z07	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z08	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z08	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z08	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z08	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z08	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z08	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z08	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z08	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z08	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z08	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z08	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z08	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z08	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z08	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z08	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z09	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z09	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z09	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z09	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z09	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z09	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z09	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z09	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z09	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z09	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z09	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z09	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z09	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z09	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z09	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z10	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z10	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z10	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z10	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z10	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z10	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z10	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z10	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z10	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z10	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z10	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z10	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z10	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z10	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z10	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z11	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z11	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z11	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z11	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z11	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z11	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z11	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z11	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z11	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z11	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z11	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z11	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z11	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z11	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z11	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z12	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z12	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z12	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z12	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z12	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z12	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z12	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z12	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z12	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z12	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z12	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z12	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z12	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z12	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z12	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z13	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z13	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z13	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z13	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z13	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z13	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z13	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z13	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z13	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z13	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z13	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z13	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z13	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z13	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z13	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z14	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z14	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z14	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z14	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z14	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z14	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z14	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z14	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z14	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z14	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z14	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z14	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z14	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z14	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z14	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z15	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z15	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z15	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z15	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z15	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z15	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z15	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z15	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z15	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z15	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z15	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z15	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z15	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z15	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z15	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z16	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z16	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z16	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z16	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z16	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z16	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z16	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z16	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z16	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z16	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z16	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z16	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z16	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z16	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z16	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z17	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z17	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z17	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z17	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z17	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z17	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z17	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z17	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z17	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z17	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z17	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z17	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z17	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z17	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z17	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z18	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z18	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z18	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z18	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z18	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z18	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z18	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z18	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z18	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z18	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z18	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z18	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z18	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z18	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z18	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z19	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z19	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z19	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z19	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z19	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z19	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z19	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z19	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z19	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z19	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z19	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z19	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z19	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z19	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z19	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z20	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z20	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z20	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z20	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z20	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z20	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z20	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z20	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z20	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z20	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z20	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z20	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z20	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z20	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z20	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z21	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z21	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z21	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z21	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z21	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z21	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z21	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z21	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z21	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z21	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z21	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z21	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z21	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z21	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z21	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z22	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z22	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z22	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z22	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z22	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z22	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z22	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z22	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z22	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z22	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z22	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z22	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z22	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z22	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z22	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z23	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z23	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z23	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z23	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z23	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z23	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z23	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z23	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z23	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z23	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z23	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z23	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z23	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z23	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z23	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z24	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z24	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z24	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z24	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z24	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z24	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z24	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z24	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z24	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z24	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z24	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z24	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z24	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z24	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z24	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z25	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z25	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z25	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z25	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z25	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z25	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z25	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z25	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z25	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z25	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z25	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z25	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z25	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z25	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z25	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z26	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z26	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z26	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z26	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z26	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z26	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z26	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z26	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z26	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z26	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z26	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z26	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z26	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z26	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z26	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z27	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z27	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z27	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z27	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z27	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z27	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z27	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z27	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z27	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z27	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z27	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z27	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z27	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z27	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z27	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z28	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z28	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z28	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z28	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z28	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z28	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z28	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z28	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z28	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z28	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z28	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z28	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z28	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z28	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z28	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z29	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z29	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z29	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z29	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z29	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z29	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z29	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z29	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z29	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z29	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z29	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z29	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z29	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z29	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z29	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z30	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z30	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z30	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z30	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z30	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z30	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z30	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z30	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z30	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z30	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z30	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z30	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z30	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z30	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z30	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z31	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z31	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z31	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z31	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z31	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z31	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z31	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z31	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z31	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z31	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z31	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z31	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z31	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z31	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z31	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z32	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z32	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z32	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z32	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z32	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z32	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z32	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z32	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z32	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z32	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z32	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z32	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z32	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z32	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z32	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z33	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z33	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z33	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z33	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z33	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z33	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z33	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z33	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z33	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z33	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z33	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z33	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z33	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z33	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z33	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z34	load.serverRoot	reject	serverRoot 不是合法 URL: https:/u:p%40host		0
+Z34	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: https:/u:p%40host		0
+Z34	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL: https:/u:p%40host		0
+Z34	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL: https:/u:p%40host		0
+Z34	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: https:/u:p%40host		0
+Z34	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL: https:/u:p%40host		0
+Z34	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL: https:/u:p%40host		0
+Z34	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL: https:/u:p%40host		0
+Z34	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL: https:/u:p%40host		0
+Z34	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL: https:/u:p%40host		0
+Z34	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL: https:/u:p%40host		0
+Z34	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: https:/u:p%40host		0
+Z34	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL: https:/u:p%40host		0
+Z34	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL: https:/u:p%40host		0
+Z34	validate.serverRoot	reject	serverRoot 不是合法 URL: https:/u:p%40host		0
+Z35	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z35	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z35	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z35	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z35	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z35	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z35	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z35	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z35	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z35	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z35	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z35	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z35	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z35	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z35	validate.serverRoot	reject	serverRoot 不是合法 URL		0
+Z36	load.serverRoot	reject	serverRoot 不是合法 URL		0
+Z36	client.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z36	fromconfig.serverRoot	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z36	load.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z36	client.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z36	fromconfig.backup[0]	reject	wop: [configuration] backupServerRoots[0] 不是合法 URL		0
+Z36	validate.backup[0]	reject	backupServerRoots[0] 不是合法 URL		0
+Z36	request.Execute	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z36	request.Do	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z36	request.BuildRequest	reject	wop: [configuration] serverRoot 不是合法 URL		0
+Z36	load.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z36	client.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z36	fromconfig.backup[1]	reject	wop: [configuration] backupServerRoots[1] 不是合法 URL		0
+Z36	validate.backup[1]	reject	backupServerRoots[1] 不是合法 URL		0
+Z36	validate.serverRoot	reject	serverRoot 不是合法 URL		0

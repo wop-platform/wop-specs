@@ -14,7 +14,7 @@ from urllib.parse import unquote
 CONF_DIR = os.path.dirname(os.path.realpath(__file__))
 LANGS = ["ts", "python", "go", "java", "dotnet", "php"]
 COLS = ["状态", "消息全文", "归一化地址", "投递次数"]
-PROBE_FILES = ["official-A-B-C.jsonl", "D.tsv", "probes-X.tsv", "probes-Y.tsv"]
+PROBE_FILES = ["official-A-B-C.jsonl", "D.tsv", "probes-X.tsv", "probes-Y.tsv", "probes-STUZ.tsv"]
 HEADER = ("编号", "入口", "状态", "消息全文", "归一化地址", "投递次数")
 
 

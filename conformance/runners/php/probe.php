@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // 用法: php probe.php <repo-root> <out.tsv> [probes-dir]
 //   probes-dir 缺省为 conformance/probes/（相对本脚本位置）。
-// 164 条探针（A/B/C 68 + D 18 + X 45 + Y 33）× 入口：
+// 235 条探针（A/B/C 68 + D 18 + X 45 + Y 33 + STUZ 71）× 入口：
 //   json.serverRoot / json.backup[0] / json.backup[1]   — WopConfigLoader::load
 //   builder.serverRoot / builder.backup[0] / builder.backup[1] — WopSdkConfig::builder()->build()
 //   direct.serverRoot / direct.backup[0] / direct.backup[1] — 绕开校验直接 new WopClient(...) 后 execute 一次
@@ -34,7 +34,7 @@ $BACKUP2 = 'https://backup2.example.com/gateway';
 function loadProbes(string $dir): array
 {
     $out = [];
-    foreach (['official-A-B-C.jsonl', 'D.tsv', 'probes-X.tsv', 'probes-Y.tsv'] as $name) {
+    foreach (['official-A-B-C.jsonl', 'D.tsv', 'probes-X.tsv', 'probes-Y.tsv', 'probes-STUZ.tsv'] as $name) {
         $file = $dir . '/' . $name;
         foreach (file($file, FILE_IGNORE_NEW_LINES) as $line) {
             if ($line === '') {
