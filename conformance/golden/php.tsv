@@ -1948,16 +1948,16 @@ G06	json.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: http://
 G06	builder.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c"	""	0
 G06	direct.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c"	""	0
 G06	override.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/a/../b/./c"	""	0
-G07	json.serverRoot	reject		""	0
-G07	builder.serverRoot	reject		""	0
-G07	direct.serverRoot	reject		""	0
-G07	json.backup[0]	reject		""	0
-G07	builder.backup[0]	reject		""	0
-G07	direct.backup[0]	reject		""	0
-G07	json.backup[1]	reject		""	0
-G07	builder.backup[1]	reject		""	0
-G07	direct.backup[1]	reject		""	0
-G07	override.serverRoot	reject		""	0
+G07	json.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/中文"	""	0
+G07	builder.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/中文"	""	0
+G07	direct.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/中文"	""	0
+G07	json.backup[0]	reject	"backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/中文"	""	0
+G07	builder.backup[0]	reject	"backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/中文"	""	0
+G07	direct.backup[0]	reject	"backupServerRoots[0] 须为 HTTPS 绝对 URL: http://gw.example.com/中文"	""	0
+G07	json.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/中文"	""	0
+G07	builder.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/中文"	""	0
+G07	direct.backup[1]	reject	"backupServerRoots[1] 须为 HTTPS 绝对 URL: http://gw.example.com/中文"	""	0
+G07	override.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/中文"	""	0
 G08	json.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway{x}"	""	0
 G08	builder.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway{x}"	""	0
 G08	direct.serverRoot	reject	"serverRoot 须为 HTTPS 绝对 URL: http://gw.example.com/gateway{x}"	""	0

@@ -7,7 +7,7 @@ CONFORMANCE_SDK_CLONES_DIR=<六个 SDK 主 clone 所在目录> conformance/run -
 cp "$TMPDIR"/conformance-golden-full/{ts,python,go,java,dotnet,php}.tsv conformance/golden/
 ```
 
-跑的日期：2026-12-20 13:09:41–13:12:40（CST），并发 2。跑时 `uptime`：`13:09  up 25 days, 16:28, 27 users, load averages: 12.90 18.39 18.61`。首轮跑 ts/python/go/java/dotnet（ts 主 clone fetch 瞬时失败未产出），随后补跑 ts 与 php。
+跑的日期：2026-12-20 13:09:41–13:12:40（CST），并发 2；PHP 金标在 wop-php-sdk#48 合入后先于 13:33:19–13:33:41 按 origin/main 重跑（21s），再于 13:48 用 CI 同版 PHP 8.4.29（Linux 容器 `php:8.4-cli`）复跑定稿（2350 行；本机 macOS PHP 8.4/8.5/8.6 的 `parse_url` 会把非 ASCII path 字节替换成 `_`，G07 中文路径拒绝消息会因 `json_encode` 失败写成空串，与 CI Linux 不一致）。跑时 `uptime`：首轮 `13:09  up 25 days, 16:28, 27 users, load averages: 12.90 18.39 18.61`；PHP 重跑 `13:33  up 25 days, 16:52, 26 users, load averages: 17.03 18.89 18.43`。首轮跑 ts/python/go/java/dotnet（ts 主 clone fetch 瞬时失败未产出），随后补跑 ts 与 php。
 
 ## 各仓 main 提交
 
@@ -18,7 +18,7 @@ cp "$TMPDIR"/conformance-golden-full/{ts,python,go,java,dotnet,php}.tsv conforma
 | go | wop-go-sdk | `9ef649fa` | fix(config): 网关地址拒绝消息照旧回显不含 @ 的原串 (#53) |
 | java | wop-java-sdk | `b2641f30` | Merge pull request #71 from wop-platform/fix/20261219-userinfo-host-only |
 | dotnet | wop-dotnet-sdk | `27ac0026` | Merge pull request #75 from wop-platform/fix-gateway-url-reject |
-| php | wop-php-sdk | `fc73c7bb` | fix(config): 直接构造入口仅保留回环 HTTP 地址回退（PR #48 head，合入后按 origin/main 重跑定稿；合入前 origin/main 为 26451b5） |
+| php | wop-php-sdk | `6065ca2f` | fix(config): 直接构造入口仅保留回环 HTTP 地址回退 (#48) |
 
 ## 耗时（并发 2）
 
@@ -46,7 +46,7 @@ python、dotnet 的 run 时间与机器负载强相关（load 60 时 dotnet run 
 | java | OpenJDK 21.0.13.1——runner 跟 `JAVA_HOME` 走，这是出金标这台机器的 `JAVA_HOME`（`/opt/homebrew/opt/openjdk@21`）；没设 `JAVA_HOME` 时 prepare.sh 默认也是这个路径 |
 | mvn | Apache Maven 3.10.3（`-o` 离线） |
 | dotnet | SDK 9.0.317、8.0.424（`~/.dotnet`，探针按 net8.0 构建） |
-| php | 8.6.0 (cli) NTS |
+| php | 8.6.0 (cli) NTS；最终 PHP 金标用 CI 同版 PHP 8.4.29（Linux 容器 `php:8.4-cli`）生成，本机 PHP 8.4.29/8.5.13/8.6.0 的 `parse_url` 对非 ASCII path 行为不同（见上） |
 | composer | 2.10.3（`~/bin/composer.phar`） |
 | OS | macOS 27.2.0 arm64 |
 
@@ -59,7 +59,7 @@ python、dotnet 的 run 时间与机器负载强相关（load 60 时 dotnet run 
 - go：新增 1065 行；旧行零差异。
 - java：新增 639 行；旧行零差异。
 - dotnet：新增 355 行；旧行零差异。
-- php：新增 710 行；旧行变化来自 wop-php-sdk#46 与 follow-up #48。新增 71 条中 T01–T07、G01–G10、Z34 的 3 个 direct 入口由 #46 的 accept 改为 #48 的 reject（54 行），与 QA R8（`/tmp/qa-r8/item60/php/extra-head.tsv`，#46 head 852b5d1）相比只有这 54 行 direct 变化；非 direct 行全部一致，回环地址 direct 仍 accept。
+- php：新增 710 行；旧行变化来自 wop-php-sdk#46 与 #48。按 origin/main `6065ca2f` 重跑：相对上一版金标仅 G07 的 10 个消息全文单元格由空串变为「serverRoot / backupServerRoots[i] 须为 HTTPS 绝对 URL: http://…/中文」。与 QA R8（`/tmp/qa-r8/item60/php/extra-head.tsv`，#46 head 852b5d1，本机 PHP 8.6 实测）相比：T01–T07、G01–G10、Z34 的 3 个 direct 入口由 accept 改为 reject（18 条 × 3 = 54 行，符合 #48 预期）；其余行状态一致，另有 G07 的 7 个非 direct 行因 PHP 8.4 Linux 保留中文消息、本机 PHP 8.6 空串而消息不同；回环地址（A09/A10 等）direct 仍 accept。
 
 ## 与 QA R3 合并后表的差异（历史，164 条时）
 
