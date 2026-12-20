@@ -231,7 +231,7 @@ JSON 字段名与各语言配置模型均使用 **camelCase**。
 | `expiredSeconds` > 86400 | `expiredSeconds 须在 (0, 86400] 秒内`（网关签名窗口上限） |
 | `httpClient.maxRetryCount` < 0 或非整数 | `配置字段 httpClient 类型非法: 超时须为正整数，maxRetryCount 须非负` |
 
-> 网关 URL 校验消息不得回显 user-info：含非空 user-info 的拒绝只报 host（见上两行）；其余回显地址的拒绝（非法 URL / 非 HTTPS / query 或 fragment）回显剥离 user-info 后的地址，如 `https://user:pw@gw.example.com/path?x=1` → `serverRoot 不得含 query 或 fragment: https://gw.example.com/path?x=1`；解析不出非空 host 的地址（解析器抛错、scheme 后没有 `//`、host 为空）：原串含 `@` 时不回显地址、只报类别（如 `https:/user:pw@host`），原串不含 `@` 时照旧回显原地址（任何带地址回显都剥离 user-info；如 `gw.example.com/gateway`、`https:///gateway`、`foo://`）；类别按现有判定顺序（Java 基准）。
+> 网关 URL 校验消息不得回显 user-info：含非空 user-info 的拒绝只报 host（见上两行）；其余回显地址的拒绝（非法 URL / 非 HTTPS / query 或 fragment）回显剥离 user-info 后的地址，如 `https://user:pw@gw.example.com/path?x=1` → `serverRoot 不得含 query 或 fragment: https://gw.example.com/path?x=1`；解析不出非空 host 的地址（解析器抛错、scheme 后没有 `//`、host 为空）：原串含 `@` 时不回显地址、只报类别（如 `https:/user:pw@host`），原串不含 `@` 时照旧回显原地址（任何带地址回显都剥离 user-info；如 `gw.example.com/gateway`、`https:///gateway`、`foo://`）；authority 里出现反斜杠按解析不出非空 host 处理（拒绝；原串含 `@` 不回显，不含照旧回显原串）；类别按现有判定顺序（Java 基准）。
 >
 > `backupServerRoots[i]` 的 `i` 是数组下标，从 0 起，首项报 `backupServerRoots[0]`，六个 SDK 一致；类型错误沿用各 SDK 现有的解析失败文案，不要求带数组下标。
 
