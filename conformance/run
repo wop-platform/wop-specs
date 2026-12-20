@@ -66,11 +66,13 @@ def run_one(lang, mode, target, out, results):
     run_sh = os.path.join(CONF_DIR, "runners", lang, "run.sh")
     prep_sh = os.path.join(CONF_DIR, "runners", lang, "prepare.sh")
     t0 = time.time()
+    t_prep = t_run = 0.0
     rc = 0
     log = open(os.path.join(out, f"{lang}.log"), "w", encoding="utf-8")
     try:
         if mode == "ref":
-            tree = os.path.join(os.environ.get("TMPDIR") or "/tmp", f"conformance-{lang}-{target}")
+            # ref 里的 / 换成 -，worktree 目录是平的一层，remove 后不留空壳
+            tree = os.path.join(os.environ.get("TMPDIR") or "/tmp", f"conformance-{lang}-{target.replace('/', '-')}")
             if not os.path.isdir(os.path.join(clone, ".git")):
                 print(f"[{lang}] 找不到主 clone：{clone}（可用 CONFORMANCE_SDK_CLONES_DIR 指定）", file=sys.stderr)
                 rc = 1
@@ -86,12 +88,16 @@ def run_one(lang, mode, target, out, results):
             made = True
         log.write(f"# prepare {tree}\n"); log.flush()
         print(f"[{lang}] prepare {tree}")
+        t1 = time.time()
         if os.path.isfile(prep_sh):
             rc = sh(["bash", prep_sh, tree], stdout=log, stderr=subprocess.STDOUT)
+        t_prep = time.time() - t1
         if rc == 0:
             log.write(f"# run {tree} {out}\n"); log.flush()
             print(f"[{lang}] run")
+            t1 = time.time()
             rc = sh(["bash", run_sh, tree, out], stdout=log, stderr=subprocess.STDOUT)
+            t_run = time.time() - t1
     finally:
         if made:
             sh(["git", "-C", clone, "worktree", "remove", "--force", tree], stdout=log, stderr=subprocess.STDOUT)
@@ -107,7 +113,7 @@ def run_one(lang, mode, target, out, results):
             rc = 1
         if rc != 0:
             print(f"[{lang}] 失败（exit {rc}），日志：{out}/{lang}.log", file=sys.stderr)
-        results[lang] = (rc, elapsed)
+        results[lang] = (rc, elapsed, t_prep, t_run)
 
 
 def main(argv):
@@ -147,13 +153,13 @@ def main(argv):
     print("\n# 耗时")
     for lang in LANGS:
         if lang in results:
-            rc, el = results[lang]
-            print(f"# {lang:<7} {el:6.0f}s  {'ok' if rc == 0 else f'FAILED({rc})'}")
+            rc, el, tp, tr = results[lang]
+            print(f"# {lang:<7} {el:6.0f}s  (prepare {tp:.0f}s, run {tr:.0f}s)  {'ok' if rc == 0 else f'FAILED({rc})'}")
     print(f"# {'total':<7} {total:6.0f}s")
 
     print()
     crc = sh([sys.executable, os.path.join(CONF_DIR, "compare.py"), "--golden", os.path.join(CONF_DIR, "golden"), "--actual", out])
-    return 1 if crc or any(rc for rc, _ in results.values()) else 0
+    return 1 if crc or any(r[0] for r in results.values()) else 0
 
 
 if __name__ == "__main__":
