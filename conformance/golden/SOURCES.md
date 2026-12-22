@@ -9,6 +9,8 @@ cp "$TMPDIR"/conformance-golden-full/{ts,python,go,java,dotnet,php}.tsv conforma
 
 跑的日期：2026-12-20 13:09:41–13:12:40（CST），并发 2；PHP 金标在 wop-php-sdk#48 合入后先于 13:33:19–13:33:41 按 origin/main 重跑（21s），再于 13:48 用 CI 同版 PHP 8.4.29（Linux 容器 `php:8.4-cli`）复跑定稿（2350 行；本机 macOS PHP 8.4/8.5/8.6 的 `parse_url` 会把非 ASCII path 字节替换成 `_`，G07 中文路径拒绝消息会因 `json_encode` 失败写成空串，与 CI Linux 不一致）。跑时 `uptime`：首轮 `13:09  up 25 days, 16:28, 27 users, load averages: 12.90 18.39 18.61`；PHP 重跑 `13:33  up 25 days, 16:52, 26 users, load averages: 17.03 18.89 18.43`。首轮跑 ts/python/go/java/dotnet（ts 主 clone fetch 瞬时失败未产出），随后补跑 ts 与 php。
 
+java 金标 2026-12-22 按 wop-java-sdk PR #74（`nonts-fix-java` head `c222f7331a`，`fix(config): 网关 URL 校验保留路径原始百分号编码`）在本地重跑更新：仅 A11 9 行（`https://gw.example.com/path x` → `...path%20x`）与 Y31 9 行（`https://gw.example.com/../gateway` → `.../%2e%2e/gateway`）变化，其余 2097 行逐字节不变，运行 `conformance/run --sdk java=<pr74 tree>` 得绿（无跨仓不一致）。
+
 ## 各仓 main 提交
 
 | lang | 仓库 | origin/main | 标题 |
@@ -16,7 +18,7 @@ cp "$TMPDIR"/conformance-golden-full/{ts,python,go,java,dotnet,php}.tsv conforma
 | ts | wop-typescript-sdk | `f125d500` | fix(config): 网关 URL 拒绝空主机与 authority 反斜杠 (#96) |
 | python | wop-python-sdk | `25f29960` | fix(config): 拒绝 authority 含反斜杠的网关地址，核心破坏性变更补空主机记录 (#67) |
 | go | wop-go-sdk | `9ef649fa` | fix(config): 网关地址拒绝消息照旧回显不含 @ 的原串 (#53) |
-| java | wop-java-sdk | `b2641f30` | Merge pull request #71 from wop-platform/fix/20261219-userinfo-host-only |
+| java | wop-java-sdk | `c222f7331a` | fix(config): 网关 URL 校验保留路径原始百分号编码（PR #74 head；A11/Y31 两探针 18 行按修复后行为更新） |
 | dotnet | wop-dotnet-sdk | `27ac0026` | Merge pull request #75 from wop-platform/fix-gateway-url-reject |
 | php | wop-php-sdk | `6065ca2f` | fix(config): 直接构造入口仅保留回环 HTTP 地址回退 (#48) |
 

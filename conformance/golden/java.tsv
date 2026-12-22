@@ -88,15 +88,15 @@ A10	request-buildRequest	accept		https://[::1]:8443/gateway	0
 A10	request-execute	accept		https://[::1]:8443/gateway	1
 A10	json-backup1	accept		https://[::1]:8443/gateway	0
 A10	builder-backup1	accept		https://[::1]:8443/gateway	0
-A11	json-serverRoot	accept		https://gw.example.com/path x	0
-A11	builder-serverRoot	accept		https://gw.example.com/path x	0
-A11	client-builder-serverRoot	accept		https://gw.example.com/path x	0
-A11	json-backup0	accept		https://gw.example.com/path x	0
-A11	builder-backup0	accept		https://gw.example.com/path x	0
-A11	request-buildRequest	accept		https://gw.example.com/path x	0
-A11	request-execute	accept		https://gw.example.com/path x	1
-A11	json-backup1	accept		https://gw.example.com/path x	0
-A11	builder-backup1	accept		https://gw.example.com/path x	0
+A11	json-serverRoot	accept		https://gw.example.com/path%20x	0
+A11	builder-serverRoot	accept		https://gw.example.com/path%20x	0
+A11	client-builder-serverRoot	accept		https://gw.example.com/path%20x	0
+A11	json-backup0	accept		https://gw.example.com/path%20x	0
+A11	builder-backup0	accept		https://gw.example.com/path%20x	0
+A11	request-buildRequest	accept		https://gw.example.com/path%20x	0
+A11	request-execute	accept		https://gw.example.com/path%20x	1
+A11	json-backup1	accept		https://gw.example.com/path%20x	0
+A11	builder-backup1	accept		https://gw.example.com/path%20x	0
 A12	json-serverRoot	accept		https://gw.example.com/a@b	0
 A12	builder-serverRoot	accept		https://gw.example.com/a@b	0
 A12	client-builder-serverRoot	accept		https://gw.example.com/a@b	0
@@ -1447,15 +1447,15 @@ Y30	request-buildRequest	reject	serverRoot 不是合法 URL: https://gw.example.
 Y30	request-execute	reject	serverRoot 不是合法 URL: https://gw.example.com:abc/gateway		0
 Y30	json-backup1	reject	backupServerRoots[1] 不是合法 URL: https://gw.example.com:abc/gateway		0
 Y30	builder-backup1	reject	backupServerRoots[1] 不是合法 URL: https://gw.example.com:abc/gateway		0
-Y31	json-serverRoot	accept		https://gw.example.com/../gateway	0
-Y31	builder-serverRoot	accept		https://gw.example.com/../gateway	0
-Y31	client-builder-serverRoot	accept		https://gw.example.com/../gateway	0
-Y31	json-backup0	accept		https://gw.example.com/../gateway	0
-Y31	builder-backup0	accept		https://gw.example.com/../gateway	0
-Y31	request-buildRequest	accept		https://gw.example.com/../gateway	0
-Y31	request-execute	accept		https://gw.example.com/../gateway	1
-Y31	json-backup1	accept		https://gw.example.com/../gateway	0
-Y31	builder-backup1	accept		https://gw.example.com/../gateway	0
+Y31	json-serverRoot	accept		https://gw.example.com/%2e%2e/gateway	0
+Y31	builder-serverRoot	accept		https://gw.example.com/%2e%2e/gateway	0
+Y31	client-builder-serverRoot	accept		https://gw.example.com/%2e%2e/gateway	0
+Y31	json-backup0	accept		https://gw.example.com/%2e%2e/gateway	0
+Y31	builder-backup0	accept		https://gw.example.com/%2e%2e/gateway	0
+Y31	request-buildRequest	accept		https://gw.example.com/%2e%2e/gateway	0
+Y31	request-execute	accept		https://gw.example.com/%2e%2e/gateway	1
+Y31	json-backup1	accept		https://gw.example.com/%2e%2e/gateway	0
+Y31	builder-backup1	accept		https://gw.example.com/%2e%2e/gateway	0
 Y32	json-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway?		0
 Y32	builder-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway?		0
 Y32	client-builder-serverRoot	reject	serverRoot 不得含 query 或 fragment: https://gw.example.com/gateway?		0
